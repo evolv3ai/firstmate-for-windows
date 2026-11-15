@@ -1,0 +1,11 @@
+== fixed (3acb9c5) ==
+ok - a live watcher keeps its lock when Windows moves the start time it reports
+ok - a different process that reuses the watcher's pid does not match its lock
+ok - nor does one made in the same second with the same command line
+ok - a proc tree without winpid keeps upstream's identity
+ok - a real process has one identity, and its twin another
+ok - an exited process has no identity
+exit=0
+== same test against base overlay (7890a2b) ==
+not ok - a live watcher stopped matching its lock when its reported start time drifted (recorded 'proc-starttime=976306 cmdline-hex=62617368002f632f55736572732f4f776e65722f2e6e6f2d6d697374616b65732f776f726b74726565732f6665346461323435383365372f30314d3746374b3445484438354a385953334b395a45304657462f62696e2f666d2d77617463682e736800', now 'proc-starttime=977806 cmdline-hex=62617368002f632f55736572732f4f776e65722f2e6e6f2d6d697374616b65732f776f726b74726565732f6665346461323435383365372f30314d3746374b3445484438354a385953334b395a45304657462f62696e2f666d2d77617463682e736800')
+exit=1

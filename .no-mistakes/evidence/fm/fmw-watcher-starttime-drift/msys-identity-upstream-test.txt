@@ -1,0 +1,9 @@
+== bare upstream body (no overlay) ==
+ok - MSYS process identity uses compatible /proc fields
+exit=0
+== under the Windows overlay ==
+ok - MSYS process identity uses compatible /proc fields
+exit=0
+== identity strings read from the real /proc for one live process ==
+upstream: proc-starttime=21275226 cmdline-hex=736c6565700033303000
+overlay:  msys-made=1794734339 winpid=66976 cmdline-hex=736c6565700033303000

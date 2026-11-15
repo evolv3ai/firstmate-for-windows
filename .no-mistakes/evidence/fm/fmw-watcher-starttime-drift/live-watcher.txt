@@ -1,0 +1,25 @@
+# real bin/fm-watch.sh running in disposable lab home /c/Users/Owner/AppData/Local/Temp/fm-lab.h7BBBS (overlay active)
+09:19:47 lock pid=225435
+09:19:47 recorded identity: msys-made=1794734351 winpid=55860 cmdline-hex=626173680062696e2f666d2d77617463682e736800
+09:19:47 ps:    225435       1  225433      55860  ?         197608 03:19:11 /usr/bin/bash
+09:19:47 health check from a separate shell: HEALTHY pid=225435
+09:19:49 upstream-form identity of same pid (what base would have recorded): proc-starttime=21288068 cmdline-hex=626173680062696e2f666d2d77617463682e736800
+09:19:50 /proc/stat btime 1794713064
+09:19:50 re-arm against the live watcher (20s window):
+    watcher: attached pid=225435 (beacon 11s)
+09:20:17 lock pid after re-arm=225435 (unchanged means no second watcher)
+09:20:17 watcher processes for this home: (count dropped: the ps match also counted watchers of other homes on this machine, which were not touched)
+09:21:18 later: health=HEALTHY pid=225435; overlay identity unchanged=yes
+09:21:20 later: upstream-form identity: proc-starttime=21288068; /proc/stat btime 1794713064
+# adversarial: lock pid pointed at a different live process, watcher's identity left in place
+09:21:21 lock pid=232865 (a sleep): health=DOWN
+09:21:22 lock pid restored: health=HEALTHY pid=225435
+# adversarial: recorded identity names a different Windows process made in the same second
+09:21:24 recorded=msys-made=1794734351 winpid=1: health=DOWN
+09:21:26 recorded identity restored: health=HEALTHY pid=225435
+# the watcher really stops
+09:21:31 after kill 225435: alive=no health=DOWN
+# where the new stamp comes from: MSYS's own record of when it made the pid, next to Windows' creation time for the same process
+msys pid 233736 winpid 58192: stat -c %Y /proc/233736 = 1794734506 (2026-11-15T09:21:46Z)
+Windows creation time of winpid 58192: 2026-11-15T09:21:46.624Z
+# no Windows clock step happened during this run (btime and stat field 22 did not move), so the drift itself was exercised only through the fake /proc in platform/windows/pid-identity.test.sh
