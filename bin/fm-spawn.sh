@@ -3992,17 +3992,26 @@ spawn_enter_recorded_worktree() {
 # Verify the endpoint's cwd after the explicit handoff but before any harness
 # starts. Zellij and cmux implement this read with a shell probe, so keeping it
 # before launch prevents the probe from becoming input to a live worker.
+# A fresh launch's pane was created moments ago, so its shell may still be
+# starting when the cd is typed and only runs it once it is up; on a slow host
+# that start takes several seconds. A fresh launch therefore waits up to 60
+# seconds, the window the pane-driven acquisition this replaced allowed for the
+# same start, while a relaunch's adopted shell is already up and keeps 10.
 spawn_assert_agent_worktree() {
-  local expected seen i
+  local expected seen i reads=20 pause=0.5
   [ "$KIND" = secondmate ] && return 0
   [ "$BACKEND" = orca ] && return 0
+  if [ "$RELAUNCH" -eq 0 ]; then
+    reads=60
+    pause=1
+  fi
   expected=$(real_path_or_raw "$WT")
-  for i in $(seq 1 20); do
+  for i in $(seq 1 "$reads"); do
     seen=$(spawn_current_path "$WT_TARGET" || true)
     if [ -n "$seen" ] && [ "$(real_path_or_raw "$seen")" = "$expected" ]; then
       return 0
     fi
-    [ "$i" -ge 20 ] || sleep 0.5
+    [ "$i" -ge "$reads" ] || sleep "$pause"
   done
   echo "error: task $ID's worker started in '${seen:-unknown}', not its recorded worktree '$WT'; refusing to continue outside the copy holding its work" >&2
   exit 1

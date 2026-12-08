@@ -128,6 +128,7 @@ make_lease_world() {
   printf '{"worktrees":[]}\n' > "$POOL_DIR/treehouse-state.json"
   : > "$POOL_DIR/calls.log"
   (cd "$PROJ_DIR" && pwd -P) > "$PANE_CWD"
+  : > "$PANE_CWD.sent"
 }
 
 lease_env() {  # <command...>
