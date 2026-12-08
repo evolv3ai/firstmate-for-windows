@@ -1,0 +1,22 @@
+== holder first (must refuse while superseded record names its slot)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-unmatched-deal-folders --force
+REFUSED: task prop-mgmt-unmatched-deal-folders's recorded worktree <world>/pool/1/project is also task prop-mgmt-transactions-deal-types's recorded worktree.
+Returning that pool slot would kill prop-mgmt-transactions-deal-types's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh prop-mgmt-unmatched-deal-folders; bin/fm-crew-state.sh prop-mgmt-transactions-deal-types), then re-run teardown.
+[exit=1] records: prop-mgmt-transactions-deal-types.meta prop-mgmt-unmatched-deal-folders.meta | claim: task=prop-mgmt-unmatched-deal-folders home=/tmp/fm-lab.tkg8Cf  | sentinel: present | treehouse return: 0
+== superseded record (should finish own cleanup, leave slot alone)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-transactions-deal-types --force
+REFUSED: task prop-mgmt-transactions-deal-types's recorded worktree <world>/pool/1/project is also task prop-mgmt-unmatched-deal-folders's recorded worktree.
+Returning that pool slot would kill prop-mgmt-unmatched-deal-folders's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh prop-mgmt-transactions-deal-types; bin/fm-crew-state.sh prop-mgmt-unmatched-deal-folders), then re-run teardown.
+[exit=1] records: prop-mgmt-transactions-deal-types.meta prop-mgmt-unmatched-deal-folders.meta | claim: task=prop-mgmt-unmatched-deal-folders home=/tmp/fm-lab.tkg8Cf  | sentinel: present | treehouse return: 0
+holder worker process in slot: still alive
+== holder last (should return the slot)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-unmatched-deal-folders --force
+REFUSED: task prop-mgmt-unmatched-deal-folders's recorded worktree <world>/pool/1/project is also task prop-mgmt-transactions-deal-types's recorded worktree.
+Returning that pool slot would kill prop-mgmt-transactions-deal-types's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh prop-mgmt-unmatched-deal-folders; bin/fm-crew-state.sh prop-mgmt-transactions-deal-types), then re-run teardown.
+[exit=1] records: prop-mgmt-transactions-deal-types.meta prop-mgmt-unmatched-deal-folders.meta | claim: task=prop-mgmt-unmatched-deal-folders home=/tmp/fm-lab.tkg8Cf  | sentinel: present | treehouse return: 0

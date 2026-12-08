@@ -1,0 +1,4 @@
+not ok - teardown of a superseded record refused while the holder's record was visible: WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: task superseded-task's recorded worktree /tmp/fm-teardown-endpoint-safety.rJWlWr/slot-shared-two/pool/1/project is also task holder-task's recorded worktree.
+Returning that pool slot would kill holder-task's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh superseded-task; bin/fm-crew-state.sh holder-task), then re-run teardown.

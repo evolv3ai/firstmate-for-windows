@@ -1,0 +1,73 @@
+######## pair
+== holder first (must refuse while superseded record names its slot)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-unmatched-deal-folders --force
+REFUSED: task prop-mgmt-unmatched-deal-folders's recorded worktree <world>/pool/1/project is also task prop-mgmt-transactions-deal-types's recorded worktree.
+Returning that pool slot would kill prop-mgmt-transactions-deal-types's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh prop-mgmt-unmatched-deal-folders; bin/fm-crew-state.sh prop-mgmt-transactions-deal-types), then re-run teardown.
+[exit=1] records: prop-mgmt-transactions-deal-types.meta prop-mgmt-unmatched-deal-folders.meta | claim: task=prop-mgmt-unmatched-deal-folders home=/tmp/fm-lab.i1jZeg  | sentinel: present | treehouse return: 0
+== superseded record (should finish own cleanup, leave slot alone)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-transactions-deal-types --force
+warning: task prop-mgmt-transactions-deal-types's recorded worktree <world>/pool/1/project was reassigned to task prop-mgmt-unmatched-deal-folders (home <lab>), which claimed that pool slot after this record was written; that slot is no longer prop-mgmt-transactions-deal-types's, so its processes, copy, and claim are left untouched and only prop-mgmt-transactions-deal-types's own cleanup runs.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown prop-mgmt-transactions-deal-types complete (window firstmate:fm-prop-mgmt-transactions-deal-types; pool slot <world>/pool/1/project left to task prop-mgmt-unmatched-deal-folders (home <lab>), which it was reassigned to)
+Backlog: prop-mgmt-transactions-deal-types just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move prop-mgmt-transactions-deal-types to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: prop-mgmt-unmatched-deal-folders.meta | claim: task=prop-mgmt-unmatched-deal-folders home=/tmp/fm-lab.i1jZeg  | sentinel: present | treehouse return: 0
+holder worker process in slot: still alive
+== holder last (should return the slot)
+
+$ FM_HOME=$LAB bin/fm-teardown.sh prop-mgmt-unmatched-deal-folders --force
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown prop-mgmt-unmatched-deal-folders complete (window firstmate:fm-prop-mgmt-unmatched-deal-folders, worktree <world>/pool/1/project)
+Backlog: prop-mgmt-unmatched-deal-folders just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move prop-mgmt-unmatched-deal-folders to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: | claim: <none> | sentinel: present | treehouse return: 1
+######## three
+
+$ FM_HOME=$LAB bin/fm-teardown.sh trust-work-credit-card-summary --force
+warning: task trust-work-credit-card-summary's recorded worktree <world>/pool/1/project was reassigned to task trust-work-management-fees (home <lab>), which claimed that pool slot after this record was written; that slot is no longer trust-work-credit-card-summary's, so its processes, copy, and claim are left untouched and only trust-work-credit-card-summary's own cleanup runs.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown trust-work-credit-card-summary complete (window firstmate:fm-trust-work-credit-card-summary; pool slot <world>/pool/1/project left to task trust-work-management-fees (home <lab>), which it was reassigned to)
+Backlog: trust-work-credit-card-summary just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move trust-work-credit-card-summary to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: trust-work-credit-card-company.meta trust-work-management-fees.meta | claim: task=trust-work-management-fees home=/tmp/fm-lab.jR0ulI  | sentinel: present | treehouse return: 0
+
+$ FM_HOME=$LAB bin/fm-teardown.sh trust-work-credit-card-company --force
+warning: task trust-work-credit-card-company's recorded worktree <world>/pool/1/project was reassigned to task trust-work-management-fees (home <lab>), which claimed that pool slot after this record was written; that slot is no longer trust-work-credit-card-company's, so its processes, copy, and claim are left untouched and only trust-work-credit-card-company's own cleanup runs.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown trust-work-credit-card-company complete (window firstmate:fm-trust-work-credit-card-company; pool slot <world>/pool/1/project left to task trust-work-management-fees (home <lab>), which it was reassigned to)
+Backlog: trust-work-credit-card-company just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move trust-work-credit-card-company to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: trust-work-management-fees.meta | claim: task=trust-work-management-fees home=/tmp/fm-lab.jR0ulI  | sentinel: present | treehouse return: 0
+
+$ FM_HOME=$LAB bin/fm-teardown.sh trust-work-management-fees --force
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown trust-work-management-fees complete (window firstmate:fm-trust-work-management-fees, worktree <world>/pool/1/project)
+Backlog: trust-work-management-fees just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move trust-work-management-fees to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: | claim: <none> | sentinel: present | treehouse return: 1
+######## noclaim
+
+$ FM_HOME=$LAB bin/fm-teardown.sh task-a --force
+REFUSED: task task-a's recorded worktree <world>/pool/1/project is also task task-b's recorded worktree.
+Returning that pool slot would kill task-b's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh task-a; bin/fm-crew-state.sh task-b), then re-run teardown.
+[exit=1] records: task-a.meta task-b.meta | claim: <none> | sentinel: present | treehouse return: 0
+
+$ FM_HOME=$LAB bin/fm-teardown.sh task-b --force
+REFUSED: task task-b's recorded worktree <world>/pool/1/project is also task task-a's recorded worktree.
+Returning that pool slot would kill task-a's processes and reset its copy, so nothing was changed - not even with --force.
+Reconcile whichever record is wrong (bin/fm-crew-state.sh task-b; bin/fm-crew-state.sh task-a), then re-run teardown.
+[exit=1] records: task-a.meta task-b.meta | claim: <none> | sentinel: present | treehouse return: 0
+######## foreign
+
+$ FM_HOME=$LAB bin/fm-teardown.sh task-a --force
+warning: task task-a's recorded worktree <world>/pool/1/project was reassigned to task someone-else (home <lab>), which claimed that pool slot after this record was written; that slot is no longer task-a's, so its processes, copy, and claim are left untouched and only task-a's own cleanup runs.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown task-a complete (window firstmate:fm-task-a; pool slot <world>/pool/1/project left to task someone-else (home <lab>), which it was reassigned to)
+Backlog: task-a just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move task-a to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: task-b.meta | claim: task=someone-else home=/tmp/fm-lab.WSSITZ  | sentinel: present | treehouse return: 0
+
+$ FM_HOME=$LAB bin/fm-teardown.sh task-b --force
+warning: task task-b's recorded worktree <world>/pool/1/project was reassigned to task someone-else (home <lab>), which claimed that pool slot after this record was written; that slot is no longer task-b's, so its processes, copy, and claim are left untouched and only task-b's own cleanup runs.
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown task-b complete (window firstmate:fm-task-b; pool slot <world>/pool/1/project left to task someone-else (home <lab>), which it was reassigned to)
+Backlog: task-b just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move task-b to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+[exit=0] records: | claim: task=someone-else home=/tmp/fm-lab.WSSITZ  | sentinel: present | treehouse return: 0

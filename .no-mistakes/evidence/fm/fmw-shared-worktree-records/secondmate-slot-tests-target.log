@@ -1,0 +1,2 @@
+ok - forced secondmate teardown refuses duplicated descendant pool slots
+ok - forced secondmate teardown clears a child superseded on a slot its visible holder claims

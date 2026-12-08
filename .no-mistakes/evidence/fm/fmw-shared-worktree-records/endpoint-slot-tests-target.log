@@ -1,0 +1,6 @@
+ok - fm-teardown: a pool slot named by a second task record is never returned, killed, or reset
+ok - fm-teardown: a pool slot held by another firstmate home is never returned
+ok - fm-teardown: a task that solely holds its slot still returns it
+ok - fm-teardown: a pool slot claimed by another task is left alone while the task's own cleanup finishes
+ok - fm-teardown: records superseded on a shared pool slot clear without touching it, and its holder then returns it
+ok - fm-teardown: a task's own slot claim, and an unclaimed slot, both still tear down
