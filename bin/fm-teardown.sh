@@ -129,9 +129,8 @@
 # been cleaned up, or it may live in a home this machine does not register -
 # which is how a released-then-reassigned slot was returned out from under a
 # live worker (observed 2026-09-07); the claim is what answers that.
-# Why Treehouse's own state cannot answer this for crewmate slots, and why the
-# claim file sits on top of it, is owned by bin/fm-wake-lib.sh's slot-owner
-# claim comment.
+# Why the claim file is kept on top of Treehouse's own lease state is owned by
+# bin/fm-wake-lib.sh's slot-owner claim comment.
 # The recorded endpoint's exact task identity and the record's spawn incarnation
 # are validated separately
 # before cleanup. Its current working directory is only incidental process

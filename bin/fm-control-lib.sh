@@ -242,8 +242,9 @@ fm_control_exit_command() {  # <harness>
 # This exists for one runtime failure, not as a general resume feature. Herdr
 # gives a pane one status authority, and for Pi with its installed integration
 # that authority is the lifecycle hooks, which also suppress Herdr's screen
-# detection for the pane. That registration outlives its agent process in the
-# crew shape - a nested worktree shell under the pane's top shell - and Herdr
+# detection for the pane. That registration outlives its agent process in a
+# pane launched before the durable worktree lease - a nested worktree shell
+# under the pane's top shell - and Herdr
 # then applies only reports carrying the session identity it bound. A
 # replacement agent started fresh in that same pane reports a NEW session, so
 # its state reports are ignored and the pane stays frozen at whatever the
