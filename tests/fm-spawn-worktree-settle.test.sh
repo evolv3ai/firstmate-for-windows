@@ -153,19 +153,23 @@ test_already_settled_pane_costs_one_confirm_read() {
 # the pane transiently reports is that repository's PRIMARY checkout. The
 # primary is not the spawning project, so a launch that adopted a pane read
 # after comparing it only against the project took the primary for the
-# worktree. The leased slot is a second linked worktree of the same repository.
+# worktree. The leased slot is a second linked worktree of the same repository,
+# laid out as a Treehouse pool slot (<pool>/<n>/<slot> beside the pool's state
+# file) so an aborted launch treats it as a slot it may return.
 make_primary_case() {
   local name=$1 id=$2 stale_reads=$3 case_dir home primary proj wt fakebin countfile
   case_dir="$TMP_ROOT/$name"
   home="$case_dir/home"
   primary="$case_dir/primary"
   proj="$case_dir/mate"
-  wt="$case_dir/slot"
+  wt="$case_dir/pool/1/slot"
   countfile="$case_dir/pane-call-count"
   fakebin=$(make_settle_fakebin "$case_dir/fake")
   fm_test_spawn_home "$home" codex
   fm_git_worktree "$primary" "$proj" "mate-$name"
+  mkdir -p "$case_dir/pool/1"
   git -C "$primary" worktree add --quiet -b "slot-$name" "$wt"
+  printf '{"worktrees":[]}\n' > "$case_dir/pool/treehouse-state.json"
   fm_test_spawn_brief "$home" "$id" "Exercise primary-checkout transient detection for $id."
   printf '%s\n' "$case_dir|$home|$proj|$wt|$primary|$fakebin|$countfile|$stale_reads"
 }
