@@ -1,0 +1,4 @@
+not ok - opted-out anchor spawn failed: warning: /tmp/fm-herdr-presentation.Sf8S0l/home/data/anchor/launch-brief.md records no ship branch; defaulting to legacy branch fm/anchor
+warning: /tmp/fm-herdr-presentation.Sf8S0l/home/data/anchor/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+error: treehouse get did not enter an isolated worktree within 60s (last seen 'none': the pane reported no path; spawning project '/tmp/fm-herdr-presentation.Sf8S0l/project'); inspect window fm-lab-fm-herdr-present-2316645-16849:w2:p2
+base exit=1

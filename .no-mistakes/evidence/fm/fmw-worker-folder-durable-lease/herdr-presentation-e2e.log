@@ -1,0 +1,9 @@
+not ok - opted-out anchor spawn failed: warning: /tmp/fm-herdr-presentation.vGpL7D/home/data/anchor/launch-brief.md records no ship branch; defaulting to legacy branch fm/anchor
+warning: /tmp/fm-herdr-presentation.vGpL7D/home/data/anchor/launch-brief.md records no delivery contract line (scaffolded before ship briefs recorded one); launching on the explicit --mode no-mistakes - confirm its definition of done matches
+A new version of treehouse is available: v2.0.1 → v3.1.8
+Run "treehouse update" to update
+
+🌳 Setting up worktree...
+🌳 Leased worktree at ~\.treehouse\project-3a967c\1\project. Run 'treehouse return ~\.treehouse\project-3a967c\1\project' to release it.
+error: task anchor's worker started in 'unknown', not its recorded worktree '/c/Users/Owner/.treehouse/project-3a967c/1/project'; refusing to continue outside the copy holding its work
+fm-spawn: returned task anchor's leased pool slot /c/Users/Owner/.treehouse/project-3a967c/1/project after the aborted launch

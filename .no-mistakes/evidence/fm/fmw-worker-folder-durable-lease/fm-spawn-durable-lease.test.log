@@ -1,0 +1,10 @@
+ok - a slot leased to one task is never handed to another while its record stands
+ok - cleanup returns a task's leased slot and leaves every other lease alone
+ok - a fresh launch over a task's own record reports the earlier slot it leaves leased
+ok - a full pool refuses the launch and leaves every lease as it was
+ok - a pool tool without the lease flags refuses the launch and names the upgrade
+ok - an aborted launch never force-returns a path outside the pool
+ok - a record from before the durable lease cleans up with no migration
+# all fm-spawn-durable-lease tests passed
+
+[exited with code 0]

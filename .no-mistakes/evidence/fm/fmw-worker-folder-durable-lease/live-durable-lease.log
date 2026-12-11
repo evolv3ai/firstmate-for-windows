@@ -1,0 +1,86 @@
+lab session: fm-lab-lease-live-2302453-24933  treehouse: v2.0.1
+
+=== S1 spawn task-a: worker takes its slot with a durable lease held by task-a
+exit=0
+
+🌳 Setting up worktree...
+🌳 Leased worktree at ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project. Run 'treehouse return ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project' to release it.
+task-a worktree: /tmp/fm-lease-live.f4x98c/project/.treehouse/project-a2711b/1/project
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool:                    sh.exe (38076), sleep.exe (51924), bash.exe (57100)
+PASS: task-a's slot is leased in Treehouse state
+herdr_workspace_id=w2
+herdr_tab_id=w2:t3
+herdr_pane_id=w2:p3
+
+=== S2 end task-a's worker process (pane closed, as at a reboot); record stays
+closed pane w2:p3
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+PASS: task-a record still names its slot
+
+=== S3 spawn task-b: pool must NOT hand task-a's slot on
+exit=0
+
+🌳 Setting up worktree...
+🌳 Leased worktree at ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project. Run 'treehouse return ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project' to release it.
+task-b worktree: /tmp/fm-lease-live.f4x98c/project/.treehouse/project-a2711b/2/project
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool: 2     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project  (held by task-b)
+  pool:                    sh.exe (37696), bash.exe (57428), sleep.exe (59232)
+PASS: task-b got a different slot from finished task-a
+
+=== S4 spawn task-c with pool full (max_trees=2, both leased): launch refused
+exit=1
+
+🌳 Setting up worktree...
+all 2 worktrees are in use or dirty (max_trees = 2). Run 'treehouse status' to see details, or increase max_trees in treehouse.toml
+error: treehouse get --lease could not lease a worktree for task task-c from /tmp/fm-lease-live.f4x98c/project; a full pool is freed by cleaning up finished tasks, which is the only thing that returns their slots
+PASS: full pool refuses task-c
+PASS: refusal names cleanup as the way to free slots
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool: 2     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project  (held by task-b)
+  pool:                    sh.exe (37696), bash.exe (57428), sleep.exe (65416)
+
+=== S5 teardown task-a returns its slot; task-c then leases it
+teardown exit=1
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+error: herdr session presentation lock could not be resolved for task-a; nothing was changed - rerun teardown once the session is reachable and unambiguous
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool: 2     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project  (held by task-b)
+  pool:                    sh.exe (37696), bash.exe (57428), sleep.exe (59460)
+exit=1
+🌳 Setting up worktree...
+all 2 worktrees are in use or dirty (max_trees = 2). Run 'treehouse status' to see details, or increase max_trees in treehouse.toml
+error: treehouse get --lease could not lease a worktree for task task-c from /tmp/fm-lease-live.f4x98c/project; a full pool is freed by cleaning up finished tasks, which is the only thing that returns their slots
+task-c worktree: 
+FAIL: task-c reuses the slot teardown returned
+  pool: A new version of treehouse is available: v2.0.1 → v3.1.8
+  pool: Run "treehouse update" to update
+  pool: 
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool: 2     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project  (held by task-b)
+  pool:                    sh.exe (37696), bash.exe (57428), sleep.exe (60432)
+
+OVERALL: FAIL
+
+=== cleanup
+  pool: 1     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\1\project  (held by task-a)
+  pool: 2     leased       ~\AppData\Local\Temp\fm-lease-live.f4x98c\project\.treehouse\project-a2711b\2\project  (held by task-b)
+  pool:                    sh.exe (37696), bash.exe (57428), sleep.exe (64052)
+lab session fm-lab-lease-live-2302453-24933 torn down
