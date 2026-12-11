@@ -281,7 +281,7 @@ test_tool_without_the_lease_flags_refuses_the_launch() {
 # A pool that reports a path which is not one of its slots - here the project
 # checkout itself - must fail the isolation check, and the aborted launch must
 # never point the forced return, which stops processes and resets the folder,
-# at that checkout. It names the path and the release command instead.
+# at that checkout, nor suggest one. It names the path and the pool's status.
 test_abort_never_force_returns_a_path_outside_the_pool() {
   local id=lease-notslot-f1 out status proj_real
   make_lease_world not-a-slot 1
@@ -296,8 +296,12 @@ test_abort_never_force_returns_a_path_outside_the_pool() {
     "the aborted launch force-returned a path that is not a pool slot"
   assert_contains "$out" "not a Treehouse pool slot" \
     "the abort did not say why it left the path alone"
-  assert_contains "$out" "treehouse return --force '$proj_real'" \
-    "the abort did not name the path and the release command"
+  assert_contains "$out" "given $proj_real by treehouse get --lease" \
+    "the abort did not name the path it left alone"
+  assert_contains "$out" "inspect 'treehouse status'" \
+    "the abort did not point at the pool's own status"
+  assert_not_contains "$out" "treehouse return --force" \
+    "the abort suggested a forced return on a path that is not a pool slot"
   [ ! -e "$HOME_DIR/state/$id.meta" ] || fail "a refused launch published a task record"
   pass "an aborted launch never force-returns a path outside the pool"
 }
