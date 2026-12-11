@@ -1314,7 +1314,9 @@ spawn_warn_superseded_slot() {
 # publication has already released that lock and takes it again without waiting.
 spawn_abort_return_leased_slot() {
   local reason out
-  if [ "$SPAWN_LAUNCH_SENT" = 1 ] && [ "$SPAWN_ENDPOINT_CLOSED" != 1 ]; then
+  if ! fm_treehouse_pool_slot "$PROJ_ABS" "$WT"; then
+    reason="it is not a Treehouse pool slot of $PROJ_ABS, so it is never force-returned from here"
+  elif [ "$SPAWN_LAUNCH_SENT" = 1 ] && [ "$SPAWN_ENDPOINT_CLOSED" != 1 ]; then
     reason="a worker was launched in it and its endpoint is still open"
   elif [ "$SPAWN_TREEHOUSE_PROJECT_LOCK_HELD" != 1 ] &&
     ! fm_lock_try_acquire "$SPAWN_TREEHOUSE_PROJECT_LOCK"; then

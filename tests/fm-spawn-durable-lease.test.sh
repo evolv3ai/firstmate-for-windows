@@ -51,6 +51,10 @@ case "${1:-} ${2:-}" in
       printf '%s\n' 'fake pool: expected --lease-holder <holder>' >&2
       exit 1
     }
+    if [ -n "${FM_FAKE_POOL_REPORT:-}" ]; then
+      printf '%s\n' "$FM_FAKE_POOL_REPORT"
+      exit 0
+    fi
     total=0
     for slot in "$pool"/[0-9]*; do
       [ -d "$slot/project" ] || continue
@@ -274,6 +278,30 @@ test_tool_without_the_lease_flags_refuses_the_launch() {
   pass "a pool tool without the lease flags refuses the launch and names the upgrade"
 }
 
+# A pool that reports a path which is not one of its slots - here the project
+# checkout itself - must fail the isolation check, and the aborted launch must
+# never point the forced return, which stops processes and resets the folder,
+# at that checkout. It names the path and the release command instead.
+test_abort_never_force_returns_a_path_outside_the_pool() {
+  local id=lease-notslot-f1 out status proj_real
+  make_lease_world not-a-slot 1
+  proj_real=$(cd "$PROJ_DIR" && pwd -P)
+
+  out=$(FM_FAKE_POOL_REPORT="$proj_real" run_lease_spawn "$id")
+  status=$?
+  [ "$status" -ne 0 ] || fail "a launch succeeded in the project checkout"$'\n'"$out"
+  assert_contains "$out" "did not yield an isolated worktree" \
+    "the launch was not refused by the isolation check"
+  assert_no_grep "treehouse return" "$POOL_DIR/calls.log" \
+    "the aborted launch force-returned a path that is not a pool slot"
+  assert_contains "$out" "not a Treehouse pool slot" \
+    "the abort did not say why it left the path alone"
+  assert_contains "$out" "treehouse return --force '$proj_real'" \
+    "the abort did not name the path and the release command"
+  [ ! -e "$HOME_DIR/state/$id.meta" ] || fail "a refused launch published a task record"
+  pass "an aborted launch never force-returns a path outside the pool"
+}
+
 # A record written before workers took the durable lease names a slot no lease
 # holds. It needs no migration: its cleanup returns the slot exactly as before.
 test_record_from_before_the_lease_still_cleans_up() {
@@ -298,6 +326,7 @@ test_leased_slot_is_never_handed_to_another_task
 test_fresh_launch_over_a_record_reports_the_slot_it_leaves_leased
 test_full_pool_refuses_the_launch
 test_tool_without_the_lease_flags_refuses_the_launch
+test_abort_never_force_returns_a_path_outside_the_pool
 test_record_from_before_the_lease_still_cleans_up
 
 echo "# all fm-spawn-durable-lease tests passed"
