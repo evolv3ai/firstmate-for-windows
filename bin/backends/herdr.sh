@@ -2296,10 +2296,11 @@ fm_backend_herdr_pane_agent_state() {  # <session> <pane_id>
 # with its integration installed that authority is the lifecycle hooks, so
 # Herdr also skips screen detection for the pane (docs/herdr-backend.md
 # "Agent status authority and relaunch"). The registration survives its agent
-# process in the crew shape (a nested worktree shell under the pane's top
-# shell), and Herdr then applies only reports carrying the session identity it
-# bound: an agent started fresh in that pane reports a new session and its
-# state reports are ignored, leaving the pane frozen at its pre-relaunch value
+# process in a pane launched before the durable worktree lease (a nested
+# worktree shell under the pane's top shell), and Herdr then applies only
+# reports carrying the session identity it bound: an agent started fresh in
+# that pane reports a new session and its state reports are ignored, leaving
+# the pane frozen at its pre-relaunch value
 # (measured 2026-09-21: herdr 0.9.1, `pane report-agent-session` and
 # `report-agent` accepted with rc=0 but never applied, and `pane release-agent`
 # ineffective from outside the agent process). Handing the bound reference back
