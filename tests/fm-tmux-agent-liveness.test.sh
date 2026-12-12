@@ -23,7 +23,6 @@ fail() { printf 'not ok - %s\n' "$1" >&2; cleanup_all; exit 1; }
 pass() { printf 'ok - %s\n' "$1"; }
 
 command -v tmux >/dev/null 2>&1 || { echo "skip: tmux not found"; exit 0; }
-SLEEP_BIN=$(command -v sleep) || { echo "skip: sleep not found"; exit 0; }
 
 REAL_TMUX=$(command -v tmux)
 SOCKET="fm-liveness-$$"
@@ -53,36 +52,12 @@ export PATH
 # The symlink name is what the kernel records as the executable identity, which
 # is exactly the signal under test.
 #
-# The target must not dispatch on its own argv[0]. The host's `sleep` used to be
-# a single-purpose binary, but a multicall coreutils binary (uutils or busybox)
-# resolves the applet from argv[0]: invoked through a symlink named after a
-# harness it runs the wrong applet and exits immediately, so no foreground
-# process exists and every positive case reads as not-alive. Build a dedicated
-# spinner the same way the version-string case below builds its executable, and
-# fall back to the host's `sleep` only when it demonstrably survives the rename.
-standin_alive() {  # <path>
-  local pid
-  "$1" 60 >/dev/null 2>&1 &
-  pid=$!
-  sleep 0.2
-  kill -0 "$pid" 2>/dev/null || { wait "$pid" 2>/dev/null; return 1; }
-  kill "$pid" 2>/dev/null || true
-  wait "$pid" 2>/dev/null || true
-}
-
-STANDIN_BIN=
+# The target must not dispatch on its own argv[0];
+# tests/standin-binary-fixture.sh owns why and the choice of binary.
+# shellcheck source=tests/standin-binary-fixture.sh
+. "$(dirname "${BASH_SOURCE[0]}")/standin-binary-fixture.sh"
 CC_BIN=$(command -v cc 2>/dev/null || command -v gcc 2>/dev/null || true)
-if [ -n "$CC_BIN" ] &&
-  printf '%s\n' '#include <unistd.h>' 'int main(void){int i;for(i=0;i<600;i++)sleep(1);return 0;}' > "$LAB/standin.c" &&
-  "$CC_BIN" -o "$LAB/bin/standin" "$LAB/standin.c" 2>/dev/null &&
-  standin_alive "$LAB/bin/standin"; then
-  STANDIN_BIN="$LAB/bin/standin"
-else
-  rm -f "$LAB/bin/standin"
-  ln -s "$SLEEP_BIN" "$LAB/bin/standin" 2>/dev/null || true
-  standin_alive "$LAB/bin/standin" && STANDIN_BIN="$LAB/bin/standin"
-fi
-if [ -z "$STANDIN_BIN" ]; then
+if ! STANDIN_BIN=$(fm_test_standin_binary "$LAB/standin"); then
   echo "skip: no long-running stand-in binary survives a rename (multicall coreutils, no C compiler)"
   exit 0
 fi
