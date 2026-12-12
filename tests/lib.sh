@@ -476,6 +476,39 @@ SH
   done
 }
 
+# fm_fake_treehouse <fakebin> [slot]
+# The pool tool as a spawn suite needs it: a durable lease answers with one slot
+# path on stdout. `treehouse get --lease [--lease-holder <holder>]` prints the
+# slot the test world designates - FM_FAKE_TREEHOUSE_SLOT, else the optional
+# <slot> argument, else FM_FAKE_PANE_PATH, the path those suites' fake panes
+# report once told to enter it - and prints nothing when none is set.
+# `get --help` lists both lease flags. Every call is appended to FM_TREEHOUSE_LOG when that is set, one line
+# per call with the arguments joined by single spaces, and every other command
+# exits 0. It keeps no lease state: a suite that asserts which slot is held by
+# whom builds its own pool fake.
+fm_fake_treehouse() {
+  local fakebin=$1 slot=${2:-}
+  rm -f "$fakebin/.treehouse-slot"
+  [ -z "$slot" ] || printf '%s\n' "$slot" > "$fakebin/.treehouse-slot"
+  cat > "$fakebin/treehouse" <<'SH'
+#!/usr/bin/env bash
+[ -z "${FM_TREEHOUSE_LOG:-}" ] || printf 'treehouse %s\n' "$*" >> "$FM_TREEHOUSE_LOG"
+case "${1:-} ${2:-}" in
+  'get --help')
+    printf '%s\n' 'Usage: treehouse get [--lease] [--lease-holder <holder>]'
+    ;;
+  'get --lease')
+    slot=${FM_FAKE_TREEHOUSE_SLOT:-}
+    [ -n "$slot" ] || [ ! -f "$(dirname "$0")/.treehouse-slot" ] || slot=$(cat "$(dirname "$0")/.treehouse-slot")
+    slot=${slot:-${FM_FAKE_PANE_PATH:-}}
+    [ -z "$slot" ] || printf '%s\n' "$slot"
+    ;;
+esac
+exit 0
+SH
+  chmod +x "$fakebin/treehouse"
+}
+
 # fm_fake_crash_injector <fakebin>
 # Drops an `fm-crash-inject <pid>` shim that a PATH fake calls to simulate a
 # hard crash of the process under test. It SIGKILLs <pid> and then returns only

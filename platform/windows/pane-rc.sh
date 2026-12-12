@@ -2,9 +2,10 @@
 # The rcfile of the Git Bash that herdr.sh starts in every herdr pane, in
 # place of the ~/.bashrc an interactive bash would read.
 #
-# `treehouse get` in a pane opens a subshell with $SHELL, and fm-spawn waits
-# for the pane's cwd to move into that subshell's worktree. Herdr sets SHELL
-# to pwsh.exe, which treehouse starts and which exits at once, so the cwd
+# An interactive `treehouse get` in a pane opens a subshell with $SHELL; every
+# worker pane ran one before fm-spawn took the durable worktree lease, and
+# waited for the pane's cwd to move into that subshell's worktree. Herdr sets
+# SHELL to pwsh.exe, which treehouse starts and which exits at once, so the cwd
 # never moves. SHELL is therefore this bash, and the prompt command is
 # exported and self-contained: a nested bash reads no pane-rc, so the prompt
 # command itself sources env.sh once per shell and reports the cwd.

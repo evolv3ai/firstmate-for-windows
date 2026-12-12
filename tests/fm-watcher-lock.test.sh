@@ -385,7 +385,11 @@ wait_for_absence() {
   [ ! -e "$path" ] && [ ! -L "$path" ]
 }
 
-if mkdir "$FM_TEST_GATE/first" 2>/dev/null; then
+# Exactly one contender may take the first role. The shell's own exclusive
+# create decides it: a mkdir that reports success for a directory another
+# process created at the same moment would put both in the first role, each
+# waiting for a second that never comes.
+if (set -o noclobber; : > "$FM_TEST_GATE/first") 2>/dev/null; then
   wait_for_path "$FM_TEST_GATE/second-ready" || exit 90
   "$FM_TEST_REAL_LN" "$@" || exit $?
   : > "$FM_TEST_GATE/published"

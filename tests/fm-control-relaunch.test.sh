@@ -180,6 +180,14 @@ SH
 exit 0
 SH
   chmod +x "$fb/sleep"
+  # A relaunch enters the worktree its record names and takes nothing from the
+  # pool, so every pool-tool call it makes is recorded for the tests to refuse.
+  cat > "$fb/treehouse" <<'SH'
+#!/usr/bin/env bash
+printf 'treehouse %s\n' "$*" >> "$FM_FAKE_DIR/treehouse-calls"
+exit 0
+SH
+  chmod +x "$fb/treehouse"
 }
 
 # new_case <name> [id] -> echoes a case dir with a live claude ship task.
@@ -387,6 +395,8 @@ test_same_harness_relaunch_keeps_identity_and_reuses_the_endpoint() {
   assert_grep "/exit" "$dir/fake/literal" "the previous agent should have been exited"
   assert_grep "cd -- '$dir/wt'" "$dir/fake/keys" "the replacement launch must enter the recorded worktree"
   assert_grep "Firstmate operational input waiting: read" "$dir/fake/literal" "the replacement should have been launched"
+  [ ! -e "$dir/fake/treehouse-calls" ] \
+    || fail "a relaunch must take nothing from the pool and return nothing to it: $(cat "$dir/fake/treehouse-calls")"
   pass "fm-control relaunch: a same-harness relaunch replaces the agent in the same endpoint and worktree"
 }
 

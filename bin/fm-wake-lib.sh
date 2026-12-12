@@ -1433,23 +1433,40 @@ fm_treehouse_pool_slot() {  # <project-dir> <worktree>
   [ "$project_common" = "$slot_common" ]
 }
 
+# Durable worker-slot lease: the Treehouse flags a ship or scout launch relies on.
+#
+# bin/fm-spawn.sh takes a worker's pool slot with `treehouse get --lease
+# --lease-holder <task-id>`, the same durable lease bin/fm-home-seed.sh takes for
+# a secondmate home, and bin/fm-teardown.sh's `treehouse return --force <path>`
+# is the one path that releases it. Both flags ship together from Treehouse
+# v1.8.0 and are unchanged through v3.1.8, as is a plain forced return releasing
+# a lease; `treehouse return --if-lease-holder` is newer than the v2.0.1 this
+# project pins for CI, so nothing here depends on it. This probe is the positive
+# check a failed lease consults, so a tool that predates the flags is named as
+# the cause rather than reported as a generic acquisition failure.
+fm_treehouse_durable_lease_supported() {
+  local help
+  help=$(treehouse get --help 2>&1) || return 1
+  printf '%s\n' "$help" | grep -Eq '(^|[^[:alnum:]_-])--lease([^[:alnum:]_-]|$)' || return 1
+  printf '%s\n' "$help" | grep -Eq '(^|[^[:alnum:]_-])--lease-holder([^[:alnum:]_-]|$)'
+}
+
 # Slot-owner claim: which task a Treehouse pool slot currently belongs to.
 #
-# Treehouse can record ownership durably: `treehouse get --lease --lease-holder`
-# reserves a slot under a label until `treehouse return --if-lease-holder`
-# releases it, and Firstmate uses exactly that for secondmate homes
-# (bin/fm-home-seed.sh). Crewmate spawns do not take that path: they acquire
-# their slot through the interactive pane-driven `treehouse get`, whose state
-# entry is a live process lease (owner_pid plus owner_started_at, and `treehouse
-# status` reports in-use from the processes actually running under the path).
-# That answers "is anything running here", never "which task owns this", and it
-# is released by the very event that makes a task record stale - the worker
-# exiting - so a slot whose lease has lapsed reads identical whether it is still
-# this task's or has since been handed to another one. Firstmate therefore keeps
-# its own claim on top: one file naming the task that took the slot, written by
-# bin/fm-spawn.sh under the same project lock that allocates the slot and
-# released by bin/fm-teardown.sh when the slot goes back to the pool. Moving
-# crewmate spawns onto the durable lease is separate follow-up work.
+# A worker's slot is held by Treehouse's durable lease under its task id (see the
+# probe above), so the pool never hands a recorded slot to another task while its
+# record stands, whether or not any process is still running in it. The claim is
+# Firstmate's own record of that same ownership, kept for two reasons. Teardown
+# has to read ownership without the pool tool: Treehouse's state file is its
+# private format, and `treehouse status` rewrites that state rather than only
+# reading it. And a task record written before workers took the durable lease
+# holds nothing but a live process lease (owner_pid plus owner_started_at), which
+# ends with the worker's launch process, so the pool may since have handed that
+# slot to another task while the older record still names it; for those records
+# the claim is the only evidence of which task holds the slot now. It is one file
+# naming the task that took the slot, written by bin/fm-spawn.sh under the same
+# project lock that allocates the slot and released by bin/fm-teardown.sh when
+# the slot goes back to the pool.
 #
 # The claim lives at <pool>/<slot>/.fm-slot-owner - a sibling of the repo
 # checkout rather than a file inside it - so claiming a slot can never dirty the
