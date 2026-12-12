@@ -1,0 +1,38 @@
+================ S1: answered call, then retired by Done retention (default archive)
+
+$ grep decision inv-one.meta
+decisions_reviewed=1
+decision_keys=inv-one-call
+$ fm-captain-hold.sh answer inv-one-call --decision-file /tmp/fm-drive.uFxj9D/base/fm-lab.s1/decision.txt
+answered: inv-one-call
+[exit 0]
+
+$ tasks-axi show inv-one-call   (active backlog)
+error: "Task \"inv-one-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-one-call
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md:3:- [x] inv-one-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/base/fm-lab.s1/data/done-archive.md-9-  Captain chose option B.
+
+$ fm-captain-hold.sh verify inv-one
+fm-captain-hold: no captain-held task inv-one-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/base/fm-lab.s1/data); the nearest legacy identity inv-one-decision-inv-one-call also resolves to nothing
+[exit 1]
+
+$ fm-captain-hold.sh complete inv-one inv-one-call
+fm-captain-hold: no captain-held task inv-one-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/base/fm-lab.s1/data); the nearest legacy identity inv-one-decision-inv-one-call also resolves to nothing
+[exit 1]
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-captain-hold: no captain-held task inv-one-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/base/fm-lab.s1/data); the nearest legacy identity inv-one-decision-inv-one-call also resolves to nothing
+REFUSED: scout task inv-one has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+[exit 1]
+[record state/inv-one.meta: STILL PRESENT]
+[scratch data/inv-one: present: report.md ]

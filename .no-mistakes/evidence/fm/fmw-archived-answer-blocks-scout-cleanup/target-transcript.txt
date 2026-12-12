@@ -1,0 +1,205 @@
+================ S1: answered call, then retired by Done retention (default archive)
+
+$ grep decision inv-one.meta
+decisions_reviewed=1
+decision_keys=inv-one-call
+$ fm-captain-hold.sh answer inv-one-call --decision-file /tmp/fm-drive.uFxj9D/target/fm-lab.s1/decision.txt
+answered: inv-one-call
+[exit 0]
+
+$ tasks-axi show inv-one-call   (active backlog)
+error: "Task \"inv-one-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-one-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md:3:- [x] inv-one-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/done-archive.md-9-  Captain chose option B.
+
+$ fm-captain-hold.sh verify inv-one
+verified: inv-one captain-call inventory
+[exit 0]
+
+$ fm-captain-hold.sh complete inv-one inv-one-call
+complete: inv-one captain-call inventory reviewed (inv-one-call)
+[exit 0]
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-remote-job-reap-orphans: cannot scan this account's processes for remote job workers
+teardown inv-one complete (window firstmate:fm-inv-one, worktree /tmp/fm-drive.uFxj9D/target/fm-lab.s1/projects/missing-inv-one)
+Backlog: inv-one is closed in /tmp/fm-drive.uFxj9D/target/fm-lab.s1/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+[record state/inv-one.meta: removed]
+[scratch data/inv-one: present: report.md ]
+
+================ S2: archive relocated by [markdown] archive = cold/finished.md
+
+$ grep decision inv-two.meta
+decisions_reviewed=1
+decision_keys=inv-two-call
+$ fm-captain-hold.sh answer inv-two-call --decision-file /tmp/fm-drive.uFxj9D/target/fm-lab.s2/decision.txt
+answered: inv-two-call
+[exit 0]
+
+$ tasks-axi show inv-two-call   (active backlog)
+error: "Task \"inv-two-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-two-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md:3:- [x] inv-two-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/target/fm-lab.s2/cold/finished.md-9-  Captain chose option B.
+[default archive] ls: cannot access '/tmp/fm-drive.uFxj9D/target/fm-lab.s2/data/done-archive.md': No such file or directory
+
+$ fm-captain-hold.sh verify inv-two
+verified: inv-two captain-call inventory
+[exit 0]
+teardown inv-two complete (window firstmate:fm-inv-two, worktree /tmp/fm-drive.uFxj9D/target/fm-lab.s2/projects/missing-inv-two)
+Backlog: inv-two is closed in /tmp/fm-drive.uFxj9D/target/fm-lab.s2/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+[exit 0]
+[record state/inv-two.meta: removed]
+[scratch data/inv-two: present: report.md ]
+
+================ S3 (adversarial): call closed with NO recorded answer, then archived
+
+$ grep decision inv-three.meta
+decisions_reviewed=1
+decision_keys=inv-three-call
+
+$ tasks-axi show inv-three-call   (active backlog)
+error: "Task \"inv-three-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-three-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md:3:- [x] inv-three-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-4-  Captain hold set: 2026-12-12T06:43:24Z
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-5-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-6-  Origin: inv-three
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-8-## Archived 2026-12-12
+/tmp/fm-drive.uFxj9D/target/fm-lab.s3/data/done-archive.md-9-- [x] filler-01 - Filler 01 (repo: sample) (done 2026-12-12)
+
+$ fm-captain-hold.sh verify inv-three
+fm-captain-hold: no captain-held task inv-three-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/target/fm-lab.s3/data); the nearest legacy identity inv-three-decision-inv-three-call also resolves to nothing
+[exit 1]
+fm-captain-hold: no captain-held task inv-three-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/target/fm-lab.s3/data); the nearest legacy identity inv-three-decision-inv-three-call also resolves to nothing
+REFUSED: scout task inv-three has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+[exit 1]
+[record state/inv-three.meta: STILL PRESENT]
+[scratch data/inv-three: present: report.md ]
+
+================ S4 (adversarial): inventory names an id in neither backlog nor archive (prefix of a real archived id)
+
+$ grep decision inv-four.meta
+decisions_reviewed=1
+decision_keys=inv-four-call
+$ fm-captain-hold.sh answer inv-four-call --decision-file /tmp/fm-drive.uFxj9D/target/fm-lab.s4/decision.txt
+answered: inv-four-call
+[exit 0]
+
+$ tasks-axi show inv-four-call   (active backlog)
+error: "Task \"inv-four-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-four-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md:3:- [x] inv-four-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/target/fm-lab.s4/data/done-archive.md-9-  Captain chose option B.
+
+$ fm-captain-hold.sh verify inv-four
+fm-captain-hold: captain-held task inv-four is neither held for the captain nor closed with a recorded captain answer
+[exit 1]
+fm-captain-hold: captain-held task inv-four is neither held for the captain nor closed with a recorded captain answer
+REFUSED: scout task inv-four has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+[exit 1]
+[record state/inv-four.meta: STILL PRESENT]
+[scratch data/inv-four: present: report.md ]
+
+================ S5 (adversarial): archived answer, but a keyed status decision is still open
+
+$ grep decision inv-five.meta
+decisions_reviewed=1
+decision_keys=inv-five-call
+$ fm-captain-hold.sh answer inv-five-call --decision-file /tmp/fm-drive.uFxj9D/target/fm-lab.s5/decision.txt
+answered: inv-five-call
+[exit 0]
+
+$ tasks-axi show inv-five-call   (active backlog)
+error: "Task \"inv-five-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-five-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md:3:- [x] inv-five-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/target/fm-lab.s5/data/done-archive.md-9-  Captain chose option B.
+
+$ fm-captain-hold.sh verify inv-five
+fm-captain-hold: open captain decision inv-five/route is not transferred to the captain-held inventory; re-run complete
+[exit 1]
+fm-captain-hold: open captain decision inv-five/route is not transferred to the captain-held inventory; re-run complete
+REFUSED: scout task inv-five has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+[exit 1]
+[record state/inv-five.meta: STILL PRESENT]
+[scratch data/inv-five: present: report.md ]
+
+================ S6 (adversarial): archive tampered - answered row reopened as '- [ ]', and a newer unanswered closed row appended
+
+$ grep decision inv-six.meta
+decisions_reviewed=1
+decision_keys=inv-six-call
+$ fm-captain-hold.sh answer inv-six-call --decision-file /tmp/fm-drive.uFxj9D/target/fm-lab.s6/decision.txt
+answered: inv-six-call
+[exit 0]
+
+$ tasks-axi show inv-six-call   (active backlog)
+error: "Task \"inv-six-call\" not found in this backlog"
+code: NOT_FOUND
+help[1]: Run `tasks-axi list` to see existing tasks
+
+$ archived row for inv-six-call
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md:3:- [x] inv-six-call - Choose the option (repo: sample) (kind: captain) (done 2026-12-12) (hold: captain choice pending) (hold-kind: captain)
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-4-  Resolution recorded by fm-captain-hold.
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-5-  Decision digest: 0a2d3627ad27e6cd00109930f1a94bd8f694752628f83eb2756be8d3e40a61d8
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-6-  Resolution mode: answered
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-7-
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-8-  Captain decision:
+/tmp/fm-drive.uFxj9D/target/fm-lab.s6/data/done-archive.md-9-  Captain chose option B.
+-- 6a: row is unchecked in the archive
+
+$ fm-captain-hold.sh verify inv-six
+fm-captain-hold: no captain-held task inv-six-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/target/fm-lab.s6/data); the nearest legacy identity inv-six-decision-inv-six-call also resolves to nothing
+[exit 1]
+-- 6b: newest archived row for the id has no recorded answer
+
+$ fm-captain-hold.sh verify inv-six
+fm-captain-hold: no captain-held task inv-six-call and no migrated hold for it in this home's configured backlog (data directory /tmp/fm-drive.uFxj9D/target/fm-lab.s6/data); the nearest legacy identity inv-six-decision-inv-six-call also resolves to nothing
+[exit 1]
+-- 6c: archive restored (control)
+
+$ fm-captain-hold.sh verify inv-six
+verified: inv-six captain-call inventory
+[exit 0]
