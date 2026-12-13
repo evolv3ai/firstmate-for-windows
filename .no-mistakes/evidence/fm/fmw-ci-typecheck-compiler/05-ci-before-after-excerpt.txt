@@ -1,0 +1,18 @@
+## 'Behavior portable parallel 1' on GitHub Actions, before and after the change
+
+### BEFORE - main @ 8b7feea (base commit), job 151123186827, conclusion=failure
+https://github.com/evolv3ai/firstmate-for-windows/actions/runs/49127682252/job/151123186827
+2026-12-13T15:38:56.3319052Z FM_TEST_BEGIN 2026-12-13T15:38:56Z tests/fm-pi-primary-types.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T15:38:56.3414209Z skip: Pi extension typecheck prerequisite not found: tsc
+2026-12-13T15:38:56.3666011Z fm-test-run: required gate skip token seen in tests/fm-pi-primary-types.test.sh: skip: Pi extension typecheck prerequisite not found
+2026-12-13T15:38:56.3666703Z FM_TEST_END 2026-12-13T15:38:56Z tests/fm-pi-primary-types.test.sh exit=1 duration_ms=28 gate_skip=false
+2026-12-13T15:39:31.3137779Z FM_TEST_SUMMARY total=11 failed=1 skipped_gate=0 duration_ms=765959
+
+### AFTER - PR #5 @ d3daa18 (target commit), job 151220844356, conclusion=success
+https://github.com/evolv3ai/firstmate-for-windows/actions/runs/49158270551/job/151220844356
+2026-12-13T20:14:37.4176279Z npm install -g typescript@7.0.2
+2026-12-13T20:14:38.5265968Z Version 7.0.2
+2026-12-13T20:25:53.5362773Z FM_TEST_BEGIN 2026-12-13T20:25:53Z tests/fm-pi-primary-types.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:25:54.6716123Z ok - tracked Pi extensions pass strict no-emit typecheck against Pi 0.99.1
+2026-12-13T20:25:54.7006321Z FM_TEST_END 2026-12-13T20:25:54Z tests/fm-pi-primary-types.test.sh exit=0 duration_ms=1155 gate_skip=false
+2026-12-13T20:26:27.4336803Z FM_TEST_SUMMARY total=11 failed=0 skipped_gate=0 duration_ms=708877

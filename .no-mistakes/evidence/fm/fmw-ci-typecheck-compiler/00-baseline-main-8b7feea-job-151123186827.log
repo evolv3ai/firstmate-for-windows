@@ -1,0 +1,618 @@
+Behavior portable parallel 1	UNKNOWN STEP	﻿2026-12-13T15:26:28.8614639Z Current runner version: '2.338.2'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8637418Z ##[group]Runner Image Provisioner
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8638208Z Hosted Compute Agent
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8638710Z Version: 20261111.635
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8639284Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8639931Z Build Date: 2026-11-11T01:49:01Z
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8640494Z Worker ID: {7bd0e9ea-50bc-460a-8c78-41e130e0aa27}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8641092Z Region: westus3
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8641803Z Cloud: Azure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8642282Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8643476Z ##[group]Operating System
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8644002Z Ubuntu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8644423Z 26.04.1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8644928Z LTS
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8645423Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8645926Z ##[group]Runner Image
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8646419Z Image: ubuntu-26.04
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8646859Z Version: 20261129.15.1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8648431Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8649694Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8650479Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8651674Z ##[group]GITHUB_TOKEN Permissions
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8653651Z Contents: read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8654138Z Metadata: read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8654688Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8656761Z Secret source: Actions
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8657647Z Cache mode: write
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8658225Z Prepare workflow directory
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8927733Z Prepare all required actions
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:28.8985291Z Getting action download info
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.3013709Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.4686512Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.7522681Z Complete job name: Behavior portable parallel 1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8239712Z ##[group]Run actions/checkout@v6
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8240490Z with:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8240869Z   fetch-depth: 0
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8241452Z   repository: evolv3ai/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8244818Z   token: ***
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8245209Z   ssh-strict: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8245606Z   ssh-user: git
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8246003Z   persist-credentials: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8246436Z   clean: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8246825Z   sparse-checkout-cone-mode: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8247288Z   fetch-tags: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8247681Z   show-progress: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8248084Z   lfs: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8248454Z   submodules: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8248850Z   set-safe-directory: true
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8249296Z   allow-unsafe-pr-checkout: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:29.8249946Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3071515Z Syncing repository: evolv3ai/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3074751Z ##[group]Getting Git version info
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3076343Z Working directory is '/home/runner/work/firstmate-for-windows/firstmate-for-windows'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3077714Z [command]/usr/bin/git version
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3095464Z git version 2.56.1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3114056Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3126439Z Temporarily overriding HOME='/home/runner/work/_temp/fb3c2692-2009-4dcb-8262-28d7e274e569' before making global git config changes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3128360Z Adding repository directory to the temporary git global config as a safe directory
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3130899Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/firstmate-for-windows/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3188472Z Deleting the contents of '/home/runner/work/firstmate-for-windows/firstmate-for-windows'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3199042Z ##[group]Determining repository object format
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3208916Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3212992Z ##[group]Initializing the repository
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3214282Z [command]/usr/bin/git init /home/runner/work/firstmate-for-windows/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3453055Z hint: Using 'master' as the name for the initial branch. This default branch name
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3472482Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3474080Z hint: to use in all of your new repositories, which will suppress this warning,
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3475286Z hint: call:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3476230Z hint:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3477009Z hint: 	git config --global init.defaultBranch <name>
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3477993Z hint:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3478800Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3480057Z hint: 'development'. The just-created branch can be renamed via this command:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3481082Z hint:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3481785Z hint: 	git branch -m <name>
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3482443Z hint:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3483616Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3485318Z Initialized empty Git repository in /home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3487564Z [command]/usr/bin/git remote add origin https://github.com/evolv3ai/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3535335Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3536440Z ##[group]Disabling automatic garbage collection
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3539023Z [command]/usr/bin/git config --local gc.auto 0
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3578070Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3579216Z ##[group]Setting up auth
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3580017Z Removing SSH command configuration
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3582052Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.3619336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4613527Z Removing HTTP extra header
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4619926Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4649206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4926329Z Removing includeIf entries pointing to credentials config files
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4927864Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.4930825Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.5168496Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.5204732Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.5233837Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.6134785Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.6167049Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.7654396Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.7656101Z ##[group]Fetching the repository
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:30.7663911Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2186591Z From https://github.com/evolv3ai/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2188314Z  * [new branch]      fm/fmw-archived-answer-blocks-scout-cleanup -> origin/fm/fmw-archived-answer-blocks-scout-cleanup
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2189428Z  * [new branch]      fm/fmw-lavish-session-path-windows -> origin/fm/fmw-lavish-session-path-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2190071Z  * [new branch]      fm/fmw-shared-worktree-records -> origin/fm/fmw-shared-worktree-records
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2190627Z  * [new branch]      fm/fmw-watcher-starttime-drift -> origin/fm/fmw-watcher-starttime-drift
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2191220Z  * [new branch]      fm/fmw-worker-folder-durable-lease -> origin/fm/fmw-worker-folder-durable-lease
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2191969Z  * [new branch]      main                 -> origin/main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2192409Z  * [new branch]      no-mistakes/evidence -> origin/no-mistakes/evidence
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2195416Z [command]/usr/bin/git branch --list --remote origin/main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2220982Z   origin/main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2228567Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2248735Z 8b7feea12e8a75b6ab9e5d28b1fa616d9f092077
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2253272Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2253694Z ##[group]Determining the checkout info
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2254159Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2256389Z [command]/usr/bin/git sparse-checkout disable
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2299272Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2324582Z ##[group]Checking out the ref
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.2328115Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.3980507Z Switched to a new branch 'main'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.3983529Z branch 'main' set up to track 'origin/main'.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4000215Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4043714Z [command]/usr/bin/git log -1 --format=%H
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4066955Z 8b7feea12e8a75b6ab9e5d28b1fa616d9f092077
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4266399Z ##[group]Run set -eu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4266729Z ^[[36;1mset -eu^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4267054Z ^[[36;1mbin/fm-install-shellcheck.sh "$RUNNER_TEMP/bin"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4267444Z ^[[36;1mecho "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4304210Z shell: /usr/bin/bash -e {0}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.4304560Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.8993504Z ShellCheck - shell script analysis tool
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.8994024Z version: 0.11.0
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.8994371Z license: GNU General Public License, version 3
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.8994884Z website: https://www.shellcheck.net
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9092694Z ##[group]Run set -eu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9092949Z ^[[36;1mset -eu^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9093176Z ^[[36;1mbin/fm-install-actionlint.sh "$RUNNER_TEMP/bin"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9093475Z ^[[36;1mecho "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9126469Z shell: /usr/bin/bash -e {0}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:34.9126696Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2282926Z 1.7.12
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2283293Z installed by downloading from release page
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2283624Z built with go1.26.1 compiler for linux/amd64
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2345238Z ##[group]Run set -eu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2345472Z ^[[36;1mset -eu^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2345664Z ^[[36;1mnpm install -g tasks-axi@0.2.6^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2346829Z ^[[36;1mtasks-axi --version^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2376165Z shell: /usr/bin/bash -e {0}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:35.2376404Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.2559623Z 
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.2560201Z added 3 packages in 2s
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3208541Z 0.2.6
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3269610Z ##[group]Run set -eu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3269848Z ^[[36;1mset -eu^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3270102Z ^[[36;1mnpm install -g @earendil-works/pi-coding-agent@0.99.1^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3270441Z ^[[36;1mnpm ls -g --depth 0 @earendil-works/pi-coding-agent^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3299681Z shell: /usr/bin/bash -e {0}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:39.3299908Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:41.5644718Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9621872Z 
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9622489Z added 147 packages in 6s
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9623187Z npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9624002Z npm warn install-scripts   @google/genai@2.21.0 (preinstall: echo 'preinstall: no-op')
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9624729Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9625523Z npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9626101Z npm warn install-scripts
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9627358Z npm warn install-scripts Run `npm install -g --allow-scripts=@google/genai,esbuild,protobufjs` to allow these scripts once, or `npm config set allow-scripts=@google/genai,esbuild,protobufjs --location=user` to allow them for all global installs.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9628558Z 
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9628711Z 9 packages are looking for funding
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:44.9629126Z   run `npm fund` for details
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3156767Z /usr/local/lib
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3157451Z └── @earendil-works/pi-coding-agent@0.99.1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3157794Z 
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3276133Z ##[group]Run set -eu
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3276362Z ^[[36;1mset -eu^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3276567Z ^[[36;1mmkdir -p "$RUNNER_TEMP/fm-test"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3276861Z ^[[36;1mbin/fm-test-run.sh --lane portable-parallel-1 \^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3277251Z ^[[36;1m  --fail-on-gate-skip 'Pi extension typecheck prerequisite not found' \^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3277671Z ^[[36;1m  --json "$RUNNER_TEMP/fm-test/fm-test-timing-portable-parallel-1.json"^[[0m
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3308144Z shell: /usr/bin/bash -e {0}
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3308380Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.3961135Z FM_TEST_BEGIN 2026-12-13T15:26:45Z tests/fm-lint.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.4685473Z ok - fm-lint.sh --help reports the complete executable interface
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:26:45.4884494Z ok - fm-lint.sh --list-files reports the complete shell inventory
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.0391167Z ok - two canonical lint partitions preserve complete source-aware coverage and reject weakened modes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.2682549Z ok - fm-lint.sh --fast disables ShellCheck extended analysis
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.3805228Z ok - fm-lint.sh keeps full ShellCheck analysis by default in CI
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.4040153Z ok - fm-lint.sh rejects explicit --fast mode in CI
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.5043206Z ok - fm-lint.sh --fast catches an ordinary shell lint defect
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.5043989Z ok - fm-lint.sh pins an explicit ShellCheck version (0.11.0)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:01.6099548Z ok - ShellCheck installer retries a transient download failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.0677442Z ok - ShellCheck installer selects the official archive, URL, and checksum per OS/arch
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.1286592Z ok - ShellCheck installer rejects a wrong checksum
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.2315789Z ok - ShellCheck installer falls back to shasum -a 256 when sha256sum is absent
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.3155156Z ok - ShellCheck installer prefers sha256sum when both hashers are present
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.3727426Z ok - ShellCheck installer rejects an unsupported OS or architecture
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.3949715Z ok - missing ShellCheck fails closed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.4198988Z ok - fm-lint.sh refuses to lint under a non-pinned ShellCheck version
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:02.5242895Z ok - fm-lint.sh catches a real lint defect the old no-op gate passed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:05.2427228Z ok - fm-lint.sh rejects direct Beads CLI invocations in firstmate core
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:05.4419524Z ok - fm-lint.sh enforces backend purity for explicit core paths
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:07.4250880Z ok - fm-lint.sh rejects a bare return in the Windows overlay
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:09.4731607Z ok - fm-lint.sh rejects case-modifying expansions that stock macOS Bash 3.2 cannot run
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:09.8528409Z ok - the Windows overlay names the status of every return
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:10.0341607Z ok - fm-lint.sh ignores ambient ShellCheck options
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:10.1402124Z ok - fm-lint.sh passes a clean fixture
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:10.9834775Z ok - jobs=1 and jobs=2 preserve deterministic diagnostics, failures, cleanup bounds, and quiet telemetry
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:11.4526683Z ok - jobs=1 and jobs=2 stop complete worker trees with and without telemetry
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:15.0564154Z ok - a root pinned at the wall deadline fails by name, reaps its tree, and leaves the sentinel alive
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:18.2592262Z ok - a root refused by its enforced memory limit fails by name with a memory reason
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:21.2282698Z ok - explicit memory evidence outranks findings and signal reasons (modes: 0 1)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:21.5589252Z ok - OOM words in a source excerpt or a root path never classify a root as memory
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:23.8694695Z ok - FM_LINT_REQUIRE_BOUNDS refuses missing enforcement and proceeds when enforceable
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:28.6124373Z ok - the pinned ShellCheck both respects and survives under the memory envelope
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:28.9316537Z ok - the roots sidecar and telemetry record the run's final exit status
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:29.1835520Z ok - the retained sidecar records each root's lifecycle with a mode, reason, and duration
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:29.3715113Z ok - seeded dispatcher, adapter, production-owner, and test-local diagnostics preserve parity
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:30.8236139Z ok - fm-lint.sh changed mode lints only the changed canonical file
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:30.8428606Z ok - fm-lint.sh forces a full lint in CI even when the local diff would be empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:30.8802450Z ok - fm-lint.sh forces a full lint when HEAD is on main
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:31.0015265Z ok - fm-lint.sh explicit paths bypass changed-file mode selection
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:32.3331258Z ok - fm-lint.sh exits 0 with a note when the local branch has no changed lint targets
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:32.3774252Z ok - fm-lint.sh --list-files reports the would-be changed set in changed mode
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:33.9063217Z ok - fm-lint.sh changed mode drops source following and excludes cross-file codes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:35.3739662Z ok - fm-lint.sh changed mode invokes ShellCheck once per root
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:35.4865223Z ok - fm-lint.sh CI keeps source following without the local exclusion list
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:43.1748613Z ok - fm-lint.sh on main keeps source following without the local exclusion list
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:50.9461477Z ok - fm-lint.sh without a merge-base keeps source following without the local exclusion list
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:51.0643510Z ok - fm-lint.sh explicit paths keep source following
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:52.5184675Z ok - fm-lint.sh --fast on a local branch keeps source following
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:27:52.7834296Z ok - fm-lint.sh changed mode excludes cross-file codes that explicit paths still report
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:30.5044068Z ok - local exclusion list covers every no-external-sources ShellCheck code
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:30.8421019Z FM_TEST_END 2026-12-13T15:30:30Z tests/fm-lint.test.sh exit=0 duration_ms=225437 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:30.8604023Z FM_TEST_BEGIN 2026-12-13T15:30:30Z tests/fm-pr-merge.test.sh family=pr-forge expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:32.7396145Z ok - fm-pr-merge reports exact queue retry flags after a zero-exit false success
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:34.5475621Z ok - fm-pr-merge omits merge-queue retry guidance for a closed GitHub PR
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:36.4014723Z ok - fm-pr-merge aggregates agreeing merge-queue rules
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:38.2398066Z ok - fm-pr-merge reports ambiguity for conflicting merge-queue rules
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:40.2331552Z ok - fm-pr-merge records pr= and pr_head= for a verified GitHub merge
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:42.7534249Z ok - fm-pr-merge records pr= before the forge call can land the merge
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:44.4403394Z ok - fm-pr-merge propagates a real merge failure without silently succeeding
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:46.2347971Z ok - fm-pr-merge refuses a GitHub merge call that leaves the PR open and unqueued
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:48.0387311Z ok - fm-pr-merge keeps PR bookkeeping when it cannot read a successful merge call's outcome
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:49.8496750Z ok - fm-pr-merge refuses with the forge's own output quoted apart from its verdict
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:51.7881011Z ok - fm-pr-merge quotes the forge output when it cannot read the outcome either
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:53.6207230Z ok - fm-pr-merge does not echo back queue flags the caller already used
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:55.6267378Z ok - fm-pr-merge still names retry flags when the caller used a different method
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:57.4824548Z ok - fm-pr-merge names the queue requirement even when its method is unrecognised
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:30:59.2758923Z ok - fm-pr-merge distinguishes unreadable branch rules from a base with no merge queue
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:01.2555836Z ok - fm-pr-merge reads a plan-gated 403 on branch rules as no merge queue, not unreadable
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:03.2539677Z ok - fm-pr-merge says nothing about a merge queue when the base branch has no queue rule
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:05.0710930Z ok - fm-pr-merge accepts only a proved merge from the gh-axi fallback
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:08.7548552Z ok - fm-pr-merge explains an armed auto-merge that landed nothing on a queue-less base
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:10.5675423Z ok - fm-pr-merge never reports auto-merge as armed when the merge command failed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:12.4189358Z ok - fm-pr-merge claims no acceptance for a failed merge command carrying queue flags
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:14.4543240Z ok - fm-pr-merge falls back to the gh-axi view when gh's read fails
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:16.2180102Z ok - fm-pr-merge names a landed state hiding behind a failed GitHub merge command
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:23.2342869Z ok - fm-pr-merge refuses a GitHub merge when gh is missing, before recording
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:30.2715194Z ok - fm-pr-merge refuses a GitHub merge when gh is missing rather than merging blind
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:32.2597655Z ok - fm-pr-merge verifies a genuinely merged GitHub pull request
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:33.3514360Z ok - fm-pr-merge refuses to claim a merge when poll recording fails
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:35.1713282Z ok - fm-pr-merge accepts and accurately reports a GitHub merge-queue entry
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:36.8754622Z ok - fm-pr-merge explains how to retry with the required GitHub merge queue method
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:38.9495067Z ok - fm-pr-merge refuses branch deletion unless --attended-override is passed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:39.0350822Z ok - fm-pr-merge refuses before merging when task meta is missing
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:39.1329993Z ok - fm-pr-merge refuses malformed PR URLs before calling gh-axi
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:39.2305851Z ok - fm-pr-merge refuses unsafe PR URL segments before recording state
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:39.3275584Z ok - fm-pr-merge refuses repo override args before recording state
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:41.6808529Z ok - fm-pr-merge refuses a bundled short-option repo override and refuses -d unless attended
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:43.7679466Z ok - fm-pr-merge does not add default --squash when the caller passes an explicit merge method
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:45.7913603Z ok - fm-pr-merge respects --method=<value> as an explicit merge method
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:47.7980572Z ok - fm-pr-merge parses a GitHub PR URL into gh-axi number and --repo arguments
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:47.8944128Z ok - fm-pr-merge refuses a caller --sha on GitHub because the head comes from the live read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:49.9657991Z ok - fm-pr-merge merges a GitLab merge request through glab instead of refusing it
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:52.1935587Z ok - fm-pr-merge takes the GitLab instance from the URL rather than assuming one
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:54.2603225Z ok - fm-pr-merge imposes no merge method on GitLab, leaving the project's own one
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:56.3775295Z ok - fm-pr-merge refuses GitLab source-branch deletion unless --attended-override is passed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:31:58.1214450Z ok - fm-pr-merge propagates a real glab merge failure without silently succeeding
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:10.0070093Z ok - fm-pr-merge refuses on each GitLab pre-merge condition independently
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:11.7206178Z ok - fm-pr-merge reports every failing GitLab condition, not only the first
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:13.8103618Z ok - fm-pr-merge reports a stale recorded head and verifies the live one
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:19.1345389Z ok - fm-pr-merge refuses an unreadable GitLab merge request state rather than merging blind
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:20.8364854Z ok - fm-pr-merge refuses a GitLab head commit it cannot validate
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:34.8893848Z ok - fm-pr-merge refuses before recording anything when glab or jq is absent
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:34.9984819Z ok - fm-pr-merge refuses a GitLab head override before recording state
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:38.7505848Z ok - a merge a secondmate home performs itself is reported upward exactly once
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:40.7594777Z ok - a locally routed secondmate home reports the landed PR into its parent's own channel
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:42.7712172Z ok - a landed GitLab merge request is reported upward on the same channel
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:44.6477311Z ok - a queued GitLab merge stays silent and leaves confirmation to the armed poll
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:46.4444433Z ok - a refused or failed merge reports no outcome
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:48.1720262Z ok - a GitLab merge refused before the forge call reports no outcome
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:50.3778049Z ok - a merge a main home performs itself leaves one durable wake naming the PR
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:52.2674409Z ok - a queued GitHub merge stays silent and leaves confirmation to the armed poll
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:32:56.8194604Z ok - distinct merged PRs for one task retain distinct captain-facing wakes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:00.9318595Z ok - an uncommitted marker retry preserves at least one durable outcome
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:02.8950030Z ok - a secondmate home that cannot report upward says so instead of merging in silence
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:04.7443909Z ok - fm-pr-merge proceeds when the home carries no backlog at all
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:06.4318023Z ok - fm-pr-merge refuses when the backlog exists but cannot be read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:07.8482440Z ok - fm-pr-merge refuses when its configured backend cannot be read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:09.2994753Z ok - fm-pr-merge refuses when its user backend configuration cannot be read
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:10.7697141Z ok - fm-pr-merge refuses when its user backend configuration directory cannot be traversed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:12.6440588Z ok - fm-pr-merge proceeds once when its user configuration directory and backlog are genuinely absent
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:14.5114706Z ok - fm-pr-merge honors a backend override over an unreadable user configuration
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:18.5425870Z ok - fm-pr-merge refuses red GitHub checks and waives only a named --allow-red check
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:22.2688916Z ok - fm-pr-merge refuses a draft pull request and one with no boolean draft state
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:24.3889066Z ok - fm-pr-merge merges when a failed check run was replaced by a passing re-run
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:26.0914319Z ok - fm-pr-merge never lets a check run supersede a legacy status context
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:27.8226158Z ok - fm-pr-merge still refuses when a check's current run failed after an earlier pass
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:29.5257395Z ok - fm-pr-merge uses start order when the old success finishes last
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:31.6309841Z ok - fm-pr-merge supersedes an old cancellation that finishes last
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:35.0891118Z ok - fm-pr-merge keeps a check red while its re-run is still in flight
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:36.7519908Z ok - fm-pr-merge never lets one check's pass clear another check's failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:43.4784850Z ok - fm-pr-merge clears a failure only on a proven later pass of the same check
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:47.1969229Z ok - fm-pr-merge keeps --allow-red scoped to its named check beside a superseded failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:49.5924902Z ok - fm-pr-merge rechecks away presence before an attended red merge
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:51.9803980Z ok - fm-pr-merge keeps a quiet-mode home's merges attended, the named red-check waiver included
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:33:52.2033211Z ok - fm-pr-merge accepts exactly one separately named red-check waiver
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:01.5999749Z ok - while the away-posture record exists any green merge lands under away authority, yolo or not, and attended merges stay untagged
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:06.4404064Z ok - under the away-posture record the branch merges a green task, is refused on a red check with or without --allow-red, and is refused at the partition while attended
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:08.3903799Z ok - a branch merge refuses under the lock when the away record is archived during preflight
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:15.4251629Z ok - away posture permits immediate merges but refuses every asynchronous path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:17.8491404Z ok - away merge proceeds on a plan-gated 403 because that repository cannot have a merge queue
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:19.9838781Z ok - the away record does not bypass red checks, and a recorded pr= must match the URL
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:20.1693596Z ok - an unreadable away-posture record refuses the merge instead of skipping the record
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:27.3211443Z ok - no away-record archive or replacement lands between the authority read and the merge
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:29.4023907Z ok - a record made unreadable before the merge's own authority read refuses the merge
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:32.3417256Z ok - a merge that cannot lock the away record refuses instead of merging unlocked
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:32.4612774Z ok - fm-pr-merge refuses --allow-red on GitLab
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:36.0650416Z ok - fm-pr-merge refuses when a required check from branch protection or a ruleset never reported
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:38.1767757Z ok - fm-pr-merge merges when every required check reported and is green
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:39.9465955Z ok - fm-pr-merge reports a red check and an unreported required check together with every other failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:34:52.7563050Z ok - fm-pr-merge refuses when the required checks cannot be read, and tells a plan without rules apart
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:00.2990708Z ok - fm-pr-merge --allow-missing waives only its named unreported check
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:05.0240997Z ok - fm-pr-merge --allow-missing is single use, attended-only, and GitHub-only like --allow-red
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:27.4905065Z ok - fm-pr-merge enforces required producer identity and named waivers
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:35.1173432Z ok - fm-pr-merge matches an app-bound required commit status by name
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:40.2314561Z ok - fm-pr-merge reports known missing checks and all independent read errors
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:41.6836531Z FM_TEST_END 2026-12-13T15:35:41Z tests/fm-pr-merge.test.sh exit=0 duration_ms=310812 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:41.7038630Z FM_TEST_BEGIN 2026-12-13T15:35:41Z tests/fm-test-run.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:42.6529189Z ok - exact suite coverage: --all lists every tests/*.test.sh once
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:43.7596116Z ok - family selection returns a proper subset of the suite
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:43.7827480Z ok - single-script selection lists exactly that path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:45.1164938Z ok - changed-file selection stays conservative (never silent full suite)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:45.4731230Z ok - a task marker refuses execution in the primary checkout and leaves worktrees and inspection alone
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:45.8025575Z ok - runner and its documentation surfaces select their curated family, not just their contract owners
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:46.0093921Z ok - shell line-ending policy selects runner coverage
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:51.2955155Z fm-test-run: no tests selected for changes vs HEAD (map is conservative; use --all for the complete suite)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:51.3023203Z ok - changed selection covers dependents, fails closed for live unmapped source, and accepts retired unconsumed source
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:51.5744648Z ok - a bin reference selects the referencing scripts, and consumers still select their curated families
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:55.6888694Z ok - changed defaults to bounded automatic scheduling with serial override
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:35:56.3214096Z ok - Windows emulation exempts only synthetic POSIX modes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:03.3176121Z ok - a plain script list defaults to bounded automatic concurrency without an automatic timeout
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:05.8161250Z ok - family proofs run concurrently only within separate family phases
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:07.1061585Z ok - empty changed selection emits deterministic text and JSON summaries
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:07.3030533Z ok - timing markers and JSON artifact are valid
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:07.6265871Z ok - aggregate exit reflects any script failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:07.9845890Z ok - gate-skip accounting is honest and non-failing
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:08.1699915Z ok - a gate skip records why it skipped
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:08.3450161Z ok - a script that actually ran records no skip reason
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:08.5882378Z ok - live guards are recorded as a capability class, not a bare env opt-in
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:08.7208203Z ok - fail-on-gate-skip converts herdr-not-found into a hard failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:10.5260727Z ok - exclude-family drops the named primary family after selection
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:10.8144220Z ok - proven-isolated scheduling ignores parallel hints
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:11.1559967Z ok - family, all, changed, and script selections ignore parallel hints
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:30.9816101Z ok - portable shard union, disjointness, and coverage guard hold
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:36:48.1172687Z ok - portable parallel lanes are fully hinted and packed within 5% of each other
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:37:18.8697954Z ok - portable serial shards are a deterministic disjoint cover of the serial lane
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:37:35.8332392Z ok - coverage guard reports and bounds the unmeasured portable serial share
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:37:35.9255776Z ok - portable serial shard lanes refuse mismatched, out-of-range, and countless names
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:37:38.7675981Z ok - --jobs refuses non-proven / stateful selections
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:00.2395848Z ok - --jobs admits and schedules a family with a recorded concurrent proof
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:00.7358087Z ok - an unclassified new test stays serial while the proven residual family runs concurrently
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:01.2343115Z ok - a changed shared test fixture selects its readers while an unread tests/ path still refuses
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:35.5236040Z ok - a concurrent run starts the longest-hint script first
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:38.7100753Z ok - --per-script-timeout-secs turns a hung script into a bounded failure
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:38.8779905Z ok - the automatic --changed bound gives the slow watcher suite at least 1500s
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:41.2081613Z ok - --max-wall-ms fails an over-budget run and refuses a malformed budget
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:42.4836727Z ok - jobs scheduler runs proven scripts; failure propagates; non-proven refused
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:43.1586665Z ok - Herdr CI family-run step times out at 20 min under a 75 min job backstop
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:43.2278814Z ok - aggregate-json merges lane timing artifacts
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:43.2846270Z FM_TEST_END 2026-12-13T15:38:43Z tests/fm-test-run.test.sh exit=0 duration_ms=181570 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:43.3042320Z FM_TEST_BEGIN 2026-12-13T15:38:43Z tests/fm-cd-pretool-check.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.1104027Z ok - cd-guard acceptance matrix: 63 cases x 5 harness entry forms, block/allow all correct
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.1650411Z ok - cd-guard: fires in a secondmate home (its own primary session is a primary)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.2266105Z ok - cd-guard: inert in a crewmate/scout task worktree (linked git worktree)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.2470137Z ok - cd-guard: inert in a non-firstmate repo (no AGENTS.md)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.2645861Z ok - cd-guard: inert when not inside a git repo
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.3076838Z ok - cd-guard: reproduces the cwd leak and denies the exact command that causes it
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.3143185Z ok - cd-guard: fails open on empty stdin
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.3210724Z ok - cd-guard: fails open on unparseable stdin JSON
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.3746573Z ok - cd-guard: fails open (never blocks) when node is missing
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.4277572Z ok - cd-guard: fails open on the stdin path when jq is missing
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.4987314Z ok - cd-guard: prefilter fast-allows (skips node) when no cd/pushd/popd substring is present
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.6090234Z ok - cd-guard: fm-cd-command-policy.mjs CLI honors the deny/allow output contract
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:55.7646703Z ok - bin/fm-cd-pretool-check.sh is clean under bin/fm-lint.sh
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.2500178Z ok - the tracked registration classifies real Claude Code payloads, and leaves Cursor's duplicate to Cursor
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3134537Z FM_TEST_END 2026-12-13T15:38:56Z tests/fm-cd-pretool-check.test.sh exit=0 duration_ms=13000 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3319052Z FM_TEST_BEGIN 2026-12-13T15:38:56Z tests/fm-pi-primary-types.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3414209Z skip: Pi extension typecheck prerequisite not found: tsc
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3666011Z fm-test-run: required gate skip token seen in tests/fm-pi-primary-types.test.sh: skip: Pi extension typecheck prerequisite not found
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3666703Z FM_TEST_END 2026-12-13T15:38:56Z tests/fm-pi-primary-types.test.sh exit=1 duration_ms=28 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:56.3855348Z FM_TEST_BEGIN 2026-12-13T15:38:56Z tests/fm-grok-harness.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:38:57.7253587Z ok - grok global hook requires a firstmate registry token
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.6205521Z ok - grok teardown removes pointer and token state
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.6540724Z ok - fm-lock recognizes grok harness processes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7068460Z FM_TEST_END 2026-12-13T15:39:00Z tests/fm-grok-harness.test.sh exit=0 duration_ms=4311 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7259940Z FM_TEST_BEGIN 2026-12-13T15:39:00Z tests/fm-composer-lib.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7858871Z ok - fm_composer_classify_content: a bare shell prompt glyph (>/$/%/#) reads unknown, never empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7905485Z ok - fm_composer_classify_content: stripped unbordered content is unknown except verified agent glyphs
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7926640Z ok - fm_composer_classify_content: a bare shell prompt carrying a command is not empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.7966554Z ok - fm_composer_classify_content: a bare prompt glyph inside a bordered composer box reads empty (claude's own idle composer)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.8018636Z ok - fm_composer_classify_content: agent prompt glyphs (❯ claude, › codex, ⟩ muse) read empty bordered or bare
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.8039879Z ok - fm_composer_classify_content: an empty composer reads empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.8226865Z ok - fm_composer_classify_content: idle matching is limited to proven placeholder positions
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.8313745Z ok - fm_composer_classify_content: idle matching preserves the caller's case mode
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:00.8373489Z ok - fm_composer_classify_content: real unsubmitted text reads pending (including a popup argument-hint fill)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:01.0858757Z ok - matrix: claude's ❯+NBSP row reads empty on every profile in both locales (#1988)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:01.5109817Z ok - matrix: claude's arrow statusline is footer furniture, not a composer holding text
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:01.7098772Z ok - fm_composer_classify_screen: footer demotion needs a contiguous, glyph-proven pair
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:02.1216890Z ok - fm_composer_classify_screen: the footer zone holds for boxes, not only separator pairs
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:02.6970267Z ok - fm_composer_classify_screen: the footer zone only ever refuses, never allows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:02.8608305Z ok - matrix: codex's dim hint is empty when styling proves it, unknown (never pending) when it cannot
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:03.0073750Z ok - matrix: muse's ⟩ reads empty everywhere and survives losing the styled-glyph signal
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:03.2379770Z ok - matrix: cursor's reverse-video placeholder remnant reads empty; real typed text stays pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:03.2671675Z ok - matrix: herdr half-block rules bound a bare composer's wrap region
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:03.6018396Z ok - matrix: omp's status row bounds the bare composer's wrap region
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:04.5777567Z ok - matrix: codex 0.154's starfield rows are furniture; typed, mixed, and unanchored rows keep their verdicts
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:04.9214213Z ok - matrix: pi's separated composer needs identity + structure; the blank row alone never proves it
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:05.1752753Z ok - matrix: a dollar-first pi status footer reads empty; dead shells still refuse
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:05.8902790Z ok - matrix: opencode's left-bar composer reads empty everywhere and scans the full active run
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.4313276Z ok - matrix: grok's real oversized titled bottom is empty while typed and unproved panes stay safe
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.5864114Z ok - matrix: kimi's bordered shell-glyph box reads empty through the shared owner (spawn's fourth copy retired)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.7182903Z ok - matrix: the real claude-in-zellij --ansi dump reads empty in both locales
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.7428440Z ok - strict posture: blank and unidentified rows are unknown, never injectable empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.8908698Z ok - fm_composer_classify_screen: the bare composer's wrap region stays identified; structure breaks it
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:06.9923955Z ok - fm_composer_classify_screen: a row-leading agent glyph reanchors the live composer
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:07.1707554Z ok - fm_composer_classify_screen: a lower dead shell invalidates only cursorless stale composers
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:07.5838415Z ok - fm_composer_classify_screen: cursorless bare wrap regions participate in verdicts
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:07.8755931Z ok - fm_composer_classify_screen: cursorless containers reject only contiguous unclaimed activity
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:07.9821135Z ok - fm_composer_classify_screen: the bottom-most candidate wins; stale banners cannot
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:07.9918924Z ok - fm_composer_classify_screen: incomplete lower structure invalidates stale boxes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.0129438Z ok - fm_composer_classify_screen: titled bottoms retain full box geometry
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.0315417Z ok - fm_composer_classify_screen: a proven box tolerates a bottom-border cursor
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.2372767Z ok - fm_composer_extract_selected_content: scopes user content and excludes furniture
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.2380232Z ok - fm_composer_queued_enter_verdict: pending + busy returns empty (queued Enter)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.2392061Z ok - fm_composer_queued_enter_verdict: pending + idle/unknown stays pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.2445959Z ok - fm_composer_queued_enter_verdict: only proven pending is converted
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.2818268Z FM_TEST_END 2026-12-13T15:39:08Z tests/fm-composer-lib.test.sh exit=0 duration_ms=7546 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.3009790Z FM_TEST_BEGIN 2026-12-13T15:39:08Z tests/fm-review-diff.test.sh family=pr-forge expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:08.9238576Z ok - fm-review-diff falls back to recorded pr_head when pull head cannot be fetched
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:09.5715488Z ok - fm-review-diff fetches refs/pull/<n>/head when pr_head= is absent
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:10.2918733Z ok - fm-review-diff prefers freshly fetched PR head over a stale recorded pr_head=
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:10.8483843Z ok - fm-review-diff without pr= keeps the worktree-branch diff
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:11.5264776Z ok - fm-review-diff falls back to local branch with a warning when PR head is unreachable
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:12.0548630Z ok - fm-review-diff reviews the meta-recorded ship branch even when the worktree HEAD moved off it
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:12.7816354Z ok - fm-review-diff refuses a corrupt recorded ship branch instead of reviewing the wrong content
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:12.9445081Z FM_TEST_END 2026-12-13T15:39:12Z tests/fm-review-diff.test.sh exit=0 duration_ms=4634 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:12.9632776Z FM_TEST_BEGIN 2026-12-13T15:39:12Z tests/fm-tmux-submit-busy.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:13.3359286Z ok - fm_tmux_submit_enter_core: busy pane + pending composer returns empty (message queued)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:13.6159482Z ok - fm_tmux_submit_enter_core: idle pane + pending composer stays pending (genuine swallow preserved)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:13.9130543Z ok - fm_tmux_submit_enter_core: wrapped input retains swallowed-Enter retries
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.2038055Z ok - fm_tmux_submit_enter_core: placeholder-like bare input retains swallowed-Enter retries
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.2995772Z ok - fm_tmux_submit_enter_core: busy pane clears composer on first Enter - returns empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.3952952Z ok - fm_tmux_submit_enter_core: idle pane clears composer on first Enter - returns empty as before
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.4831938Z ok - fm_tmux_submit_enter_core: busy conversion is limited to proven pending input
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.6364996Z ok - fm_tmux_submit_core: failed baseline capture disables busy unknown conversion
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:14.9636004Z ok - fm_tmux_submit_enter_core: pending-unproven retries without busy conversion
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.0309198Z ok - fm_tmux_submit_enter_core: unrecognized states skip busy conversion
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.5689016Z ok - fm_pane_is_busy: Claude spinner is scoped, multi-frame, and backward-compatible
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.5997973Z FM_TEST_END 2026-12-13T15:39:15Z tests/fm-tmux-submit-busy.test.sh exit=0 duration_ms=2627 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.6185339Z FM_TEST_BEGIN 2026-12-13T15:39:15Z tests/fm-composer-ghost.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.6857844Z ok - fm_tmux_strip_ghost drops dim/faint runs, keeps normal and bold text
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.6940502Z ok - fm_tmux_strip_ghost handles combined SGR, ESC[22m, and reset-then-dim
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.7120869Z ok - fm_tmux_strip_ghost keeps bright colored text with 2 payloads
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.7210948Z ok - fm_tmux_strip_ghost drops a dark/muted truecolor foreground (grok placeholder)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.7308485Z ok - fm_tmux_strip_ghost keeps muse's near-threshold glyph and its typed text
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.7690203Z ok - fm_pane_input_pending: a dim ghost-only composer is NOT pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.8079669Z ok - fm_pane_input_pending: dim ghost inside a bordered composer is NOT pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:15.8522744Z ok - fm_pane_input_pending: normal-intensity typed text is still pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.0014512Z ok - fm_pane_input_pending: bright colored text with 2 payloads is still pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.0394479Z ok - fm_pane_input_pending: a dark truecolor ghost-only composer (grok placeholder) is NOT pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.0882379Z ok - fm_tmux_composer_state: dark truecolor shell prompts read unknown
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.1344241Z ok - fm_pane_input_pending: real text plus a trailing ghost run is still pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.1832306Z ok - fm_tmux_composer_state: text above an empty cursor row is pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.2383914Z ok - fm_tmux_composer_state: a message wrapped across three rows is pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.2784862Z ok - fm_tmux_composer_state: a proven titled box tolerates a bottom-border cursor
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.2809653Z ok - fm_tmux_composer_identity: unknown busy state cannot become idle identity
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.3564633Z ok - fm_tmux_composer_state: typed Pi and Grok busy signatures inside a box are pending
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.3852639Z ok - fm_tmux_composer_state: a bare busy-footer row reads unknown (strict container-proof rule)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.4165910Z ok - fm_tmux_composer_state: an unbounded bordered box fails closed as unknown
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.5352323Z ok - fm_tmux_composer_state: clipped and asymmetric composer edges fail closed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.5638431Z ok - fm_tmux_composer_state: inconsistent box geometry fails closed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.6371513Z ok - fm_tmux_composer_state: misaligned box bounds fail closed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.7406929Z ok - fm_tmux_composer_state: unproved ghost and malformed geometry stay unknown while styled placeholder-like text stays pending-unproven
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.8148910Z ok - fm_tmux_composer_state: differing widths prefer pending or unknown, never empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:16.8863908Z ok - fm_tmux_composer_state: emoji and CJK text remain pending under the C locale
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.3715421Z ok - fm_tmux_composer_state: all tmux harnesses share empty and pending classification
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.3726830Z ok - fm_pane_input_pending: unrecognized states defer by default
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.4188560Z ok - fm_tmux_composer_state: one capture feeds the classifier; no band-capture race remains
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.4710575Z ok - fm_tmux_composer_state: absent Pi identity preserves Claude's enclosed bare verdict
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.5638961Z ok - fm_tmux_composer_state: only proven structural and non-bordered empty routes stay empty
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.6083823Z ok - fm_tmux_composer_state: panes without bordered structure retain compatibility fallback
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.6846889Z ok - fm_tmux_composer_state: interior edge glyphs retain non-bordered fallback
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.9248274Z ok - fm-peek output is escape-free (no raw -e bytes reach firstmate context)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.9715776Z FM_TEST_END 2026-12-13T15:39:17Z tests/fm-composer-ghost.test.sh exit=0 duration_ms=2343 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:17.9906096Z FM_TEST_BEGIN 2026-12-13T15:39:17Z tests/fm-brief.test.sh family=pure-contract-unit expected_gate_skip=none
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.3705036Z ok - fm-brief: scaffolds leave the worker role scope to the launch boundary and keep the secondmate contract
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.3730950Z ok - fm-brief.sh: bash -n succeeds
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.3766918Z /tmp/fm-brief.6tSlwA/heredoc-in-substitution.sh:2
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.3878338Z ok - fm-brief.sh: no heredoc is nested inside a command substitution (Bash 3.2 parse-safe)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.3962039Z ok - fm-brief.sh: --help renders the complete header
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.6023375Z ok - fm-brief.sh: no-mistakes/direct-PR/local-only briefs generate cleanly
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.7339077Z ok - fm-brief.sh: ship --mode is required and closed-set validated
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.8566783Z ok - fm-brief.sh: the explicit ship mode wins over the registered posture
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:18.9875634Z ok - fm-brief.sh: --yolo and scout/secondmate --mode are refused, never silently dropped
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.1615294Z ok - fm-brief.sh: faster paths use configured authority without stacked review
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.2481710Z ok - fm-brief.sh: no-mistakes DOD keeps its apostrophe prose and bans --yes outright
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.3191053Z ok - fm-brief.sh: no-mistakes DOD detects a green PR from the drive call, not a status poll
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.4998289Z ok - fm-brief.sh: PR-based done requires a non-draft PR; a deliberate draft declares a wait
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.7873815Z ok - fm-brief.sh: no-mistakes ask-user findings use one event plus a verbatim snapshot
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.8623450Z ok - fm-brief.sh: ship project-memory wording bounds edits to corrections of wrong information
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:19.9436512Z ok - fm-brief.sh: --herdr-lab emits the complete hard safety contract
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.0508448Z ok - fm-brief.sh: --herdr-lab uses its quoted Firstmate-owned helper path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.2147971Z ok - fm-brief.sh: ship and scout scaffolds make omitted Herdr intent fail-visible
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.3944623Z ok - fm-brief.sh: the documented {TASK} and {FIRSTMATE_SPEC} fills cannot corrupt the Herdr safety gate
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.5306297Z ok - fm-brief.sh: Herdr lab contract covers scouts and rejects secondmate misuse
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.7172593Z ok - fm-brief.sh: --no-projects scaffolds a project-less charter and guards misuse
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:20.7883435Z ok - fm-brief.sh: marked requests avoid generic acknowledgements and preserve material reporting
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:21.2062086Z ok - fm-brief.sh: relative directory inputs ignore CDPATH, render stable absolute charter paths, or fail loudly
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:22.2620742Z ok - fm-brief.sh: custom pause verb renders in every scaffold
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:22.4357716Z ok - fm-brief.sh: ship and scout scaffolds teach validation-round pauses
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:22.5849190Z ok - fm-brief.sh: investigation and visual-review completions load the shared decision policy
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:22.7422037Z ok - fm-brief: scout and secondmate code paths still scaffold well-formed briefs
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:29.6024827Z ok - fm-brief.sh: scout Lavish hosting follows the bootstrap lavish-axi floor
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.2197018Z ok - fm-brief.sh: the home brief include lands last on ship and scout, verbatim, and fails closed
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.3970273Z ok - fm-brief.sh: --branch-prefix omitted defaults every ship mode to fm/<task-id>
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.5827924Z ok - fm-brief.sh: a --branch-prefix override renders identically across every generated section
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.6432639Z ok - fm-brief.sh: an empty --branch-prefix override resolves to a bare <task-id> branch
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.7104082Z ok - fm-brief.sh: --branch-prefix is refused on scout and secondmate scaffolds
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.7782139Z ok - fm-brief.sh: --branch-prefix value is validated against embedded spaces and a leading dash
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.8426895Z Switched to a new branch '$(touch${IFS}/tmp/fm-brief.6tSlwA/branch-prefix-shell-safe-marker)brief-branch-safe-g3'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:30.8447693Z ok - fm-brief.sh: ref-format-valid shell metacharacters stay literal in generated branch commands
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.2083640Z ok - fm-brief.sh: every crewmate scaffold forbids administering the shared worktree pool
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.2978217Z FM_TEST_END 2026-12-13T15:39:31Z tests/fm-brief.test.sh exit=0 duration_ms=13297 gate_skip=false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3137779Z FM_TEST_SUMMARY total=11 failed=1 skipped_gate=0 duration_ms=765959
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3167909Z FM_TEST_SUMMARY_FAMILY family=pr-forge count=2 duration_ms=315446 failed=0
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3168943Z FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=9 duration_ms=450159 failed=1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3208565Z FM_TEST_SLOWEST rank=1 script=tests/fm-pr-merge.test.sh duration_ms=310812
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3209305Z FM_TEST_SLOWEST rank=2 script=tests/fm-lint.test.sh duration_ms=225437
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3209961Z FM_TEST_SLOWEST rank=3 script=tests/fm-test-run.test.sh duration_ms=181570
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3210603Z FM_TEST_SLOWEST rank=4 script=tests/fm-brief.test.sh duration_ms=13297
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3211435Z FM_TEST_SLOWEST rank=5 script=tests/fm-cd-pretool-check.test.sh duration_ms=13000
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3212145Z FM_TEST_SLOWEST rank=6 script=tests/fm-composer-lib.test.sh duration_ms=7546
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3212824Z FM_TEST_SLOWEST rank=7 script=tests/fm-review-diff.test.sh duration_ms=4634
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3213485Z FM_TEST_SLOWEST rank=8 script=tests/fm-grok-harness.test.sh duration_ms=4311
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3214183Z FM_TEST_SLOWEST rank=9 script=tests/fm-tmux-submit-busy.test.sh duration_ms=2627
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3214931Z FM_TEST_SLOWEST rank=10 script=tests/fm-composer-ghost.test.sh duration_ms=2343
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3215612Z FM_TEST_SLOWEST rank=11 script=tests/fm-pi-primary-types.test.sh duration_ms=28
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3477701Z fm-test-run: wrote timing artifact: /home/runner/work/_temp/fm-test/fm-test-timing-portable-parallel-1.json
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3587044Z ##[error]Process completed with exit code 1.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3670180Z ##[group]Run actions/upload-artifact@v4
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3670450Z with:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3670661Z   name: fm-test-timing-portable-parallel-1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3671044Z   path: /home/runner/work/_temp/fm-test/fm-test-timing-portable-parallel-1.json
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3671562Z   if-no-files-found: warn
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3671779Z   compression-level: 6
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3671975Z   overwrite: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3672185Z   include-hidden-files: false
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.3672396Z ##[endgroup]
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.5063229Z (node:330445) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.5063968Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.5162341Z With the provided path, there will be 1 file uploaded
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.5163201Z Artifact name is valid!
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.5163549Z Root directory input is valid!
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.8689210Z Beginning upload of artifact content to blob storage
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:31.8858228Z (node:330445) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.1018323Z Uploaded bytes 756
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.1592979Z Finished uploading artifact content to blob storage!
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.1593997Z SHA256 digest of uploaded artifact zip is b6acf20c3e9b8389efef97938220534d3a7d1d19eed46d7e2bd3350163b5cfdc
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.1595192Z Finalizing artifact upload
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.5972718Z Artifact fm-test-timing-portable-parallel-1.zip successfully finalized. Artifact ID 16682123946
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.5973823Z Artifact fm-test-timing-portable-parallel-1 has been successfully uploaded! Final size is 756 bytes. Artifact ID is 16682123946
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.5974963Z Artifact download URL: https://github.com/evolv3ai/firstmate-for-windows/actions/runs/49127682252/artifacts/16682123946
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6183591Z Post job cleanup.
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6897420Z [command]/usr/bin/git version
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6937303Z git version 2.56.1
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6984700Z Temporarily overriding HOME='/home/runner/work/_temp/0c9b0da5-5b88-4d3e-b551-4acef2cdd8ad' before making global git config changes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6985477Z Adding repository directory to the temporary git global config as a safe directory
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.6991982Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/firstmate-for-windows/firstmate-for-windows
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7026316Z Removing SSH command configuration
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7032355Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7067250Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7355384Z Removing HTTP extra header
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7356150Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7387218Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7684513Z Removing includeIf entries pointing to credentials config files
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7696484Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7722117Z includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7722809Z includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7723238Z includeif.gitdir:/github/workspace/.git.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7723549Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7731256Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7750474Z /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7760413Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7793858Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7815467Z /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7824119Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7870904Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7890811Z /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7899087Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7929725Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7949025Z /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7956546Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.7986427Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.8241968Z Removing credentials config '/home/runner/work/_temp/git-credentials-eff71409-d303-41af-b2c8-ac4793d1e97a.config'
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.8388658Z Cleaning up orphan processes
+Behavior portable parallel 1	UNKNOWN STEP	2026-12-13T15:39:32.8688693Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

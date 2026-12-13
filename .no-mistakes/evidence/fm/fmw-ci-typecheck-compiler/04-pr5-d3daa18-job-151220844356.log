@@ -1,0 +1,639 @@
+﻿2026-12-13T20:14:24.8653263Z Current runner version: '2.338.2'
+2026-12-13T20:14:24.8671277Z ##[group]Runner Image Provisioner
+2026-12-13T20:14:24.8671814Z Hosted Compute Agent
+2026-12-13T20:14:24.8672243Z Version: 20261111.635
+2026-12-13T20:14:24.8672635Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T20:14:24.8673103Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T20:14:24.8673552Z Worker ID: {3c18f66f-e9c5-4fb4-ba2e-fa21124b059d}
+2026-12-13T20:14:24.8673974Z Region: centralus
+2026-12-13T20:14:24.8674306Z Cloud: Azure
+2026-12-13T20:14:24.8674707Z ##[endgroup]
+2026-12-13T20:14:24.8675757Z ##[group]Operating System
+2026-12-13T20:14:24.8676174Z Ubuntu
+2026-12-13T20:14:24.8676494Z 26.04.1
+2026-12-13T20:14:24.8676799Z LTS
+2026-12-13T20:14:24.8677161Z ##[endgroup]
+2026-12-13T20:14:24.8677529Z ##[group]Runner Image
+2026-12-13T20:14:24.8677923Z Image: ubuntu-26.04
+2026-12-13T20:14:24.8678279Z Version: 20261129.15.1
+2026-12-13T20:14:24.8679245Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-13T20:14:24.8680148Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-13T20:14:24.8680731Z ##[endgroup]
+2026-12-13T20:14:24.8681417Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T20:14:24.8682663Z Contents: read
+2026-12-13T20:14:24.8683082Z Metadata: read
+2026-12-13T20:14:24.8683412Z ##[endgroup]
+2026-12-13T20:14:24.8684783Z Secret source: Actions
+2026-12-13T20:14:24.8685311Z Cache mode: write
+2026-12-13T20:14:24.8685796Z Prepare workflow directory
+2026-12-13T20:14:24.8932866Z Prepare all required actions
+2026-12-13T20:14:24.8977749Z Getting action download info
+2026-12-13T20:14:25.2134025Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-13T20:14:25.2858560Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T20:14:25.4935793Z Complete job name: Behavior portable parallel 1
+2026-12-13T20:14:25.5545490Z ##[group]Run actions/checkout@v6
+2026-12-13T20:14:25.5545965Z with:
+2026-12-13T20:14:25.5546207Z   fetch-depth: 0
+2026-12-13T20:14:25.5546486Z   repository: evolv3ai/firstmate-for-windows
+2026-12-13T20:14:25.5549024Z   token: ***
+2026-12-13T20:14:25.5549267Z   ssh-strict: true
+2026-12-13T20:14:25.5549516Z   ssh-user: git
+2026-12-13T20:14:25.5549774Z   persist-credentials: true
+2026-12-13T20:14:25.5550052Z   clean: true
+2026-12-13T20:14:25.5550315Z   sparse-checkout-cone-mode: true
+2026-12-13T20:14:25.5550606Z   fetch-tags: false
+2026-12-13T20:14:25.5550869Z   show-progress: true
+2026-12-13T20:14:25.5551127Z   lfs: false
+2026-12-13T20:14:25.5551363Z   submodules: false
+2026-12-13T20:14:25.5551626Z   set-safe-directory: true
+2026-12-13T20:14:25.5551912Z   allow-unsafe-pr-checkout: false
+2026-12-13T20:14:25.5552282Z ##[endgroup]
+2026-12-13T20:14:25.7897157Z Syncing repository: evolv3ai/firstmate-for-windows
+2026-12-13T20:14:25.7898537Z ##[group]Getting Git version info
+2026-12-13T20:14:25.7899442Z Working directory is '/home/runner/work/firstmate-for-windows/firstmate-for-windows'
+2026-12-13T20:14:25.7900159Z [command]/usr/bin/git version
+2026-12-13T20:14:25.7915438Z git version 2.56.1
+2026-12-13T20:14:25.7930176Z ##[endgroup]
+2026-12-13T20:14:25.7943409Z Temporarily overriding HOME='/home/runner/work/_temp/559dbae0-55e4-4fdb-9d9f-cce6ca69b31a' before making global git config changes
+2026-12-13T20:14:25.7944989Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T20:14:25.7947306Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/firstmate-for-windows/firstmate-for-windows
+2026-12-13T20:14:25.8043486Z Deleting the contents of '/home/runner/work/firstmate-for-windows/firstmate-for-windows'
+2026-12-13T20:14:25.8046082Z ##[group]Determining repository object format
+2026-12-13T20:14:25.8047873Z ##[endgroup]
+2026-12-13T20:14:25.8050048Z ##[group]Initializing the repository
+2026-12-13T20:14:25.8052900Z [command]/usr/bin/git init /home/runner/work/firstmate-for-windows/firstmate-for-windows
+2026-12-13T20:14:25.8175282Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T20:14:25.8176619Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T20:14:25.8177572Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T20:14:25.8178321Z hint: call:
+2026-12-13T20:14:25.8178708Z hint:
+2026-12-13T20:14:25.8179384Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T20:14:25.8180029Z hint:
+2026-12-13T20:14:25.8180637Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T20:14:25.8181619Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T20:14:25.8182356Z hint:
+2026-12-13T20:14:25.8182830Z hint: 	git branch -m <name>
+2026-12-13T20:14:25.8183302Z hint:
+2026-12-13T20:14:25.8183989Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T20:14:25.8185188Z Initialized empty Git repository in /home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/
+2026-12-13T20:14:25.8194740Z [command]/usr/bin/git remote add origin https://github.com/evolv3ai/firstmate-for-windows
+2026-12-13T20:14:25.8255103Z ##[endgroup]
+2026-12-13T20:14:25.8255693Z ##[group]Disabling automatic garbage collection
+2026-12-13T20:14:25.8258409Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T20:14:25.8295770Z ##[endgroup]
+2026-12-13T20:14:25.8296669Z ##[group]Setting up auth
+2026-12-13T20:14:25.8310106Z Removing SSH command configuration
+2026-12-13T20:14:25.8311020Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T20:14:25.8349574Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T20:14:25.8758737Z Removing HTTP extra header
+2026-12-13T20:14:25.8764688Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T20:14:25.8794114Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T20:14:25.9040390Z Removing includeIf entries pointing to credentials config files
+2026-12-13T20:14:25.9044416Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T20:14:25.9077536Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T20:14:25.9351901Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T20:14:25.9697483Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:14:26.0204086Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:14:26.0243938Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:14:26.0392463Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:14:26.0424805Z ##[endgroup]
+2026-12-13T20:14:26.0425555Z ##[group]Fetching the repository
+2026-12-13T20:14:26.0432326Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +b48559cd6b49997af377632333f0e10ea10d604c:refs/remotes/pull/5/merge
+2026-12-13T20:14:28.9078160Z From https://github.com/evolv3ai/firstmate-for-windows
+2026-12-13T20:14:28.9080405Z  * [new branch]      fm/fmw-archived-answer-blocks-scout-cleanup -> origin/fm/fmw-archived-answer-blocks-scout-cleanup
+2026-12-13T20:14:28.9082349Z  * [new branch]      fm/fmw-ci-typecheck-compiler             -> origin/fm/fmw-ci-typecheck-compiler
+2026-12-13T20:14:28.9084333Z  * [new branch]      fm/fmw-lavish-session-path-windows       -> origin/fm/fmw-lavish-session-path-windows
+2026-12-13T20:14:28.9086083Z  * [new branch]      fm/fmw-shared-worktree-records           -> origin/fm/fmw-shared-worktree-records
+2026-12-13T20:14:28.9088286Z  * [new branch]      fm/fmw-watcher-starttime-drift           -> origin/fm/fmw-watcher-starttime-drift
+2026-12-13T20:14:28.9090234Z  * [new branch]      fm/fmw-worker-folder-durable-lease       -> origin/fm/fmw-worker-folder-durable-lease
+2026-12-13T20:14:28.9091809Z  * [new branch]      main                                     -> origin/main
+2026-12-13T20:14:28.9093058Z  * [new branch]      no-mistakes/evidence                     -> origin/no-mistakes/evidence
+2026-12-13T20:14:28.9094542Z  * [new ref]         b48559cd6b49997af377632333f0e10ea10d604c -> pull/5/merge
+2026-12-13T20:14:28.9097233Z ##[endgroup]
+2026-12-13T20:14:28.9098227Z ##[group]Determining the checkout info
+2026-12-13T20:14:28.9099523Z ##[endgroup]
+2026-12-13T20:14:28.9100145Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T20:14:28.9138347Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T20:14:28.9167721Z ##[group]Checking out the ref
+2026-12-13T20:14:28.9170186Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-13T20:14:29.0271780Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-13T20:14:29.0272643Z 
+2026-12-13T20:14:29.0273832Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T20:14:29.0275455Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T20:14:29.0277088Z state without impacting any branches by switching back to a branch.
+2026-12-13T20:14:29.0277978Z 
+2026-12-13T20:14:29.0278661Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T20:14:29.0280304Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T20:14:29.0281128Z 
+2026-12-13T20:14:29.0281549Z   git switch -c <new-branch-name>
+2026-12-13T20:14:29.0282126Z 
+2026-12-13T20:14:29.0282535Z Or undo this operation with:
+2026-12-13T20:14:29.0283112Z 
+2026-12-13T20:14:29.0283524Z   git switch -
+2026-12-13T20:14:29.0283936Z 
+2026-12-13T20:14:29.0284656Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T20:14:29.0285669Z 
+2026-12-13T20:14:29.0287156Z HEAD is now at b48559c Merge d3daa1890c0100bc3d32d4b6e5ceac403a37b1d8 into 8b7feea12e8a75b6ab9e5d28b1fa616d9f092077
+2026-12-13T20:14:29.0311523Z ##[endgroup]
+2026-12-13T20:14:29.0356206Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T20:14:29.0381103Z b48559cd6b49997af377632333f0e10ea10d604c
+2026-12-13T20:14:29.0661271Z ##[group]Run set -eu
+2026-12-13T20:14:29.0662087Z [36;1mset -eu[0m
+2026-12-13T20:14:29.0662916Z [36;1mbin/fm-install-shellcheck.sh "$RUNNER_TEMP/bin"[0m
+2026-12-13T20:14:29.0663951Z [36;1mecho "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"[0m
+2026-12-13T20:14:29.0697006Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:29.0697767Z ##[endgroup]
+2026-12-13T20:14:29.4463336Z ShellCheck - shell script analysis tool
+2026-12-13T20:14:29.4464211Z version: 0.11.0
+2026-12-13T20:14:29.4464636Z license: GNU General Public License, version 3
+2026-12-13T20:14:29.4465290Z website: https://www.shellcheck.net
+2026-12-13T20:14:29.4572004Z ##[group]Run set -eu
+2026-12-13T20:14:29.4572187Z [36;1mset -eu[0m
+2026-12-13T20:14:29.4572348Z [36;1mbin/fm-install-actionlint.sh "$RUNNER_TEMP/bin"[0m
+2026-12-13T20:14:29.4572557Z [36;1mecho "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"[0m
+2026-12-13T20:14:29.4603648Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:29.4603808Z ##[endgroup]
+2026-12-13T20:14:29.7628686Z 1.7.12
+2026-12-13T20:14:29.7630196Z installed by downloading from release page
+2026-12-13T20:14:29.7630606Z built with go1.26.1 compiler for linux/amd64
+2026-12-13T20:14:29.7689154Z ##[group]Run set -eu
+2026-12-13T20:14:29.7689339Z [36;1mset -eu[0m
+2026-12-13T20:14:29.7689470Z [36;1mnpm install -g tasks-axi@0.2.6[0m
+2026-12-13T20:14:29.7689636Z [36;1mtasks-axi --version[0m
+2026-12-13T20:14:29.7716735Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:29.7716892Z ##[endgroup]
+2026-12-13T20:14:32.3575481Z 
+2026-12-13T20:14:32.3575979Z added 3 packages in 2s
+2026-12-13T20:14:32.4156392Z 0.2.6
+2026-12-13T20:14:32.4229031Z ##[group]Run set -eu
+2026-12-13T20:14:32.4229306Z [36;1mset -eu[0m
+2026-12-13T20:14:32.4229585Z [36;1mnpm install -g @earendil-works/pi-coding-agent@0.99.1[0m
+2026-12-13T20:14:32.4229840Z [36;1mnpm ls -g --depth 0 @earendil-works/pi-coding-agent[0m
+2026-12-13T20:14:32.4257115Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:32.4257267Z ##[endgroup]
+2026-12-13T20:14:34.4615703Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-13T20:14:37.1178096Z 
+2026-12-13T20:14:37.1178692Z added 147 packages in 5s
+2026-12-13T20:14:37.1179050Z 
+2026-12-13T20:14:37.1180307Z 9 packages are looking for funding
+2026-12-13T20:14:37.1180601Z   run `npm fund` for details
+2026-12-13T20:14:37.1189181Z npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+2026-12-13T20:14:37.4048728Z npm warn install-scripts   @google/genai@2.21.0 (preinstall: echo 'preinstall: no-op')
+2026-12-13T20:14:37.4049535Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-13T20:14:37.4050012Z npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+2026-12-13T20:14:37.4050393Z npm warn install-scripts
+2026-12-13T20:14:37.4051074Z npm warn install-scripts Run `npm install -g --allow-scripts=@google/genai,esbuild,protobufjs` to allow these scripts once, or `npm config set allow-scripts=@google/genai,esbuild,protobufjs --location=user` to allow them for all global installs.
+2026-12-13T20:14:37.4051633Z /usr/local/lib
+2026-12-13T20:14:37.4052063Z └── @earendil-works/pi-coding-agent@0.99.1
+2026-12-13T20:14:37.4052186Z 
+2026-12-13T20:14:37.4175950Z ##[group]Run set -eu
+2026-12-13T20:14:37.4176135Z [36;1mset -eu[0m
+2026-12-13T20:14:37.4176279Z [36;1mnpm install -g typescript@7.0.2[0m
+2026-12-13T20:14:37.4176444Z [36;1mtsc --version[0m
+2026-12-13T20:14:37.4204302Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:37.4204460Z ##[endgroup]
+2026-12-13T20:14:38.4768658Z 
+2026-12-13T20:14:38.4769362Z added 2 packages in 1s
+2026-12-13T20:14:38.5265968Z Version 7.0.2
+2026-12-13T20:14:38.5303745Z ##[group]Run set -eu
+2026-12-13T20:14:38.5303926Z [36;1mset -eu[0m
+2026-12-13T20:14:38.5304066Z [36;1mmkdir -p "$RUNNER_TEMP/fm-test"[0m
+2026-12-13T20:14:38.5304275Z [36;1mbin/fm-test-run.sh --lane portable-parallel-1 \[0m
+2026-12-13T20:14:38.5304566Z [36;1m  --fail-on-gate-skip 'Pi extension typecheck prerequisite not found' \[0m
+2026-12-13T20:14:38.5304869Z [36;1m  --json "$RUNNER_TEMP/fm-test/fm-test-timing-portable-parallel-1.json"[0m
+2026-12-13T20:14:38.5332267Z shell: /usr/bin/bash -e {0}
+2026-12-13T20:14:38.5332430Z ##[endgroup]
+2026-12-13T20:14:38.5962872Z FM_TEST_BEGIN 2026-12-13T20:14:38Z tests/fm-lint.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:14:38.6681932Z ok - fm-lint.sh --help reports the complete executable interface
+2026-12-13T20:14:38.6857842Z ok - fm-lint.sh --list-files reports the complete shell inventory
+2026-12-13T20:14:53.3678596Z ok - two canonical lint partitions preserve complete source-aware coverage and reject weakened modes
+2026-12-13T20:14:53.5809199Z ok - fm-lint.sh --fast disables ShellCheck extended analysis
+2026-12-13T20:14:53.6940985Z ok - fm-lint.sh keeps full ShellCheck analysis by default in CI
+2026-12-13T20:14:53.7185976Z ok - fm-lint.sh rejects explicit --fast mode in CI
+2026-12-13T20:14:53.8199588Z ok - fm-lint.sh --fast catches an ordinary shell lint defect
+2026-12-13T20:14:53.8200295Z ok - fm-lint.sh pins an explicit ShellCheck version (0.11.0)
+2026-12-13T20:14:53.9262594Z ok - ShellCheck installer retries a transient download failure
+2026-12-13T20:14:54.3942021Z ok - ShellCheck installer selects the official archive, URL, and checksum per OS/arch
+2026-12-13T20:14:54.4531570Z ok - ShellCheck installer rejects a wrong checksum
+2026-12-13T20:14:54.5519018Z ok - ShellCheck installer falls back to shasum -a 256 when sha256sum is absent
+2026-12-13T20:14:54.6301203Z ok - ShellCheck installer prefers sha256sum when both hashers are present
+2026-12-13T20:14:54.6840096Z ok - ShellCheck installer rejects an unsupported OS or architecture
+2026-12-13T20:14:54.7036101Z ok - missing ShellCheck fails closed
+2026-12-13T20:14:54.7267613Z ok - fm-lint.sh refuses to lint under a non-pinned ShellCheck version
+2026-12-13T20:14:54.8361603Z ok - fm-lint.sh catches a real lint defect the old no-op gate passed
+2026-12-13T20:14:57.1434166Z ok - fm-lint.sh rejects direct Beads CLI invocations in firstmate core
+2026-12-13T20:14:57.3356339Z ok - fm-lint.sh enforces backend purity for explicit core paths
+2026-12-13T20:14:59.1171593Z ok - fm-lint.sh rejects a bare return in the Windows overlay
+2026-12-13T20:15:00.7241453Z ok - fm-lint.sh rejects case-modifying expansions that stock macOS Bash 3.2 cannot run
+2026-12-13T20:15:01.1305921Z ok - the Windows overlay names the status of every return
+2026-12-13T20:15:01.2356884Z ok - fm-lint.sh ignores ambient ShellCheck options
+2026-12-13T20:15:01.3391795Z ok - fm-lint.sh passes a clean fixture
+2026-12-13T20:15:02.1811650Z ok - jobs=1 and jobs=2 preserve deterministic diagnostics, failures, cleanup bounds, and quiet telemetry
+2026-12-13T20:15:02.5129123Z ok - jobs=1 and jobs=2 stop complete worker trees with and without telemetry
+2026-12-13T20:15:06.0307481Z ok - a root pinned at the wall deadline fails by name, reaps its tree, and leaves the sentinel alive
+2026-12-13T20:15:09.0428582Z ok - a root refused by its enforced memory limit fails by name with a memory reason
+2026-12-13T20:15:12.0805573Z ok - explicit memory evidence outranks findings and signal reasons (modes: 0 1)
+2026-12-13T20:15:12.4164585Z ok - OOM words in a source excerpt or a root path never classify a root as memory
+2026-12-13T20:15:14.7206364Z ok - FM_LINT_REQUIRE_BOUNDS refuses missing enforcement and proceeds when enforceable
+2026-12-13T20:15:19.4862493Z ok - the pinned ShellCheck both respects and survives under the memory envelope
+2026-12-13T20:15:19.7793256Z ok - the roots sidecar and telemetry record the run's final exit status
+2026-12-13T20:15:20.0122078Z ok - the retained sidecar records each root's lifecycle with a mode, reason, and duration
+2026-12-13T20:15:20.1957203Z ok - seeded dispatcher, adapter, production-owner, and test-local diagnostics preserve parity
+2026-12-13T20:15:21.2379243Z ok - fm-lint.sh changed mode lints only the changed canonical file
+2026-12-13T20:15:21.2552445Z ok - fm-lint.sh forces a full lint in CI even when the local diff would be empty
+2026-12-13T20:15:21.2919281Z ok - fm-lint.sh forces a full lint when HEAD is on main
+2026-12-13T20:15:21.4093710Z ok - fm-lint.sh explicit paths bypass changed-file mode selection
+2026-12-13T20:15:22.3363742Z ok - fm-lint.sh exits 0 with a note when the local branch has no changed lint targets
+2026-12-13T20:15:22.3789070Z ok - fm-lint.sh --list-files reports the would-be changed set in changed mode
+2026-12-13T20:15:23.5287292Z ok - fm-lint.sh changed mode drops source following and excludes cross-file codes
+2026-12-13T20:15:24.5548943Z ok - fm-lint.sh changed mode invokes ShellCheck once per root
+2026-12-13T20:15:24.6609231Z ok - fm-lint.sh CI keeps source following without the local exclusion list
+2026-12-13T20:15:32.1658512Z ok - fm-lint.sh on main keeps source following without the local exclusion list
+2026-12-13T20:15:39.3429291Z ok - fm-lint.sh without a merge-base keeps source following without the local exclusion list
+2026-12-13T20:15:39.4514180Z ok - fm-lint.sh explicit paths keep source following
+2026-12-13T20:15:40.4688683Z ok - fm-lint.sh --fast on a local branch keeps source following
+2026-12-13T20:15:40.7232971Z ok - fm-lint.sh changed mode excludes cross-file codes that explicit paths still report
+2026-12-13T20:18:04.3265370Z ok - local exclusion list covers every no-external-sources ShellCheck code
+2026-12-13T20:18:04.6839219Z FM_TEST_END 2026-12-13T20:18:04Z tests/fm-lint.test.sh exit=0 duration_ms=206076 gate_skip=false
+2026-12-13T20:18:04.7038036Z FM_TEST_BEGIN 2026-12-13T20:18:04Z tests/fm-pr-merge.test.sh family=pr-forge expected_gate_skip=none
+2026-12-13T20:18:06.5964055Z ok - fm-pr-merge reports exact queue retry flags after a zero-exit false success
+2026-12-13T20:18:08.2768961Z ok - fm-pr-merge omits merge-queue retry guidance for a closed GitHub PR
+2026-12-13T20:18:10.0461305Z ok - fm-pr-merge aggregates agreeing merge-queue rules
+2026-12-13T20:18:11.8303773Z ok - fm-pr-merge reports ambiguity for conflicting merge-queue rules
+2026-12-13T20:18:13.6507731Z ok - fm-pr-merge records pr= and pr_head= for a verified GitHub merge
+2026-12-13T20:18:15.4892634Z ok - fm-pr-merge records pr= before the forge call can land the merge
+2026-12-13T20:18:17.0411631Z ok - fm-pr-merge propagates a real merge failure without silently succeeding
+2026-12-13T20:18:18.7077477Z ok - fm-pr-merge refuses a GitHub merge call that leaves the PR open and unqueued
+2026-12-13T20:18:20.4090257Z ok - fm-pr-merge keeps PR bookkeeping when it cannot read a successful merge call's outcome
+2026-12-13T20:18:22.0877227Z ok - fm-pr-merge refuses with the forge's own output quoted apart from its verdict
+2026-12-13T20:18:23.7793810Z ok - fm-pr-merge quotes the forge output when it cannot read the outcome either
+2026-12-13T20:18:25.4340584Z ok - fm-pr-merge does not echo back queue flags the caller already used
+2026-12-13T20:18:27.1223069Z ok - fm-pr-merge still names retry flags when the caller used a different method
+2026-12-13T20:18:28.8452350Z ok - fm-pr-merge names the queue requirement even when its method is unrecognised
+2026-12-13T20:18:30.5538592Z ok - fm-pr-merge distinguishes unreadable branch rules from a base with no merge queue
+2026-12-13T20:18:32.3664548Z ok - fm-pr-merge reads a plan-gated 403 on branch rules as no merge queue, not unreadable
+2026-12-13T20:18:34.0871357Z ok - fm-pr-merge says nothing about a merge queue when the base branch has no queue rule
+2026-12-13T20:18:35.8270768Z ok - fm-pr-merge accepts only a proved merge from the gh-axi fallback
+2026-12-13T20:18:39.3590460Z ok - fm-pr-merge explains an armed auto-merge that landed nothing on a queue-less base
+2026-12-13T20:18:41.0685929Z ok - fm-pr-merge never reports auto-merge as armed when the merge command failed
+2026-12-13T20:18:42.7322109Z ok - fm-pr-merge claims no acceptance for a failed merge command carrying queue flags
+2026-12-13T20:18:44.6390566Z ok - fm-pr-merge falls back to the gh-axi view when gh's read fails
+2026-12-13T20:18:46.2534305Z ok - fm-pr-merge names a landed state hiding behind a failed GitHub merge command
+2026-12-13T20:18:52.8706119Z ok - fm-pr-merge refuses a GitHub merge when gh is missing, before recording
+2026-12-13T20:18:59.4845070Z ok - fm-pr-merge refuses a GitHub merge when gh is missing rather than merging blind
+2026-12-13T20:19:01.3622742Z ok - fm-pr-merge verifies a genuinely merged GitHub pull request
+2026-12-13T20:19:02.3137691Z ok - fm-pr-merge refuses to claim a merge when poll recording fails
+2026-12-13T20:19:04.0499321Z ok - fm-pr-merge accepts and accurately reports a GitHub merge-queue entry
+2026-12-13T20:19:05.6643504Z ok - fm-pr-merge explains how to retry with the required GitHub merge queue method
+2026-12-13T20:19:07.6264972Z ok - fm-pr-merge refuses branch deletion unless --attended-override is passed
+2026-12-13T20:19:07.7025564Z ok - fm-pr-merge refuses before merging when task meta is missing
+2026-12-13T20:19:07.7953665Z ok - fm-pr-merge refuses malformed PR URLs before calling gh-axi
+2026-12-13T20:19:07.8868434Z ok - fm-pr-merge refuses unsafe PR URL segments before recording state
+2026-12-13T20:19:07.9777016Z ok - fm-pr-merge refuses repo override args before recording state
+2026-12-13T20:19:10.1353713Z ok - fm-pr-merge refuses a bundled short-option repo override and refuses -d unless attended
+2026-12-13T20:19:12.0092922Z ok - fm-pr-merge does not add default --squash when the caller passes an explicit merge method
+2026-12-13T20:19:13.9296705Z ok - fm-pr-merge respects --method=<value> as an explicit merge method
+2026-12-13T20:19:15.8014993Z ok - fm-pr-merge parses a GitHub PR URL into gh-axi number and --repo arguments
+2026-12-13T20:19:15.8893913Z ok - fm-pr-merge refuses a caller --sha on GitHub because the head comes from the live read
+2026-12-13T20:19:17.7810644Z ok - fm-pr-merge merges a GitLab merge request through glab instead of refusing it
+2026-12-13T20:19:19.6690915Z ok - fm-pr-merge takes the GitLab instance from the URL rather than assuming one
+2026-12-13T20:19:21.5278291Z ok - fm-pr-merge imposes no merge method on GitLab, leaving the project's own one
+2026-12-13T20:19:23.5115578Z ok - fm-pr-merge refuses GitLab source-branch deletion unless --attended-override is passed
+2026-12-13T20:19:25.0861559Z ok - fm-pr-merge propagates a real glab merge failure without silently succeeding
+2026-12-13T20:19:36.1895936Z ok - fm-pr-merge refuses on each GitLab pre-merge condition independently
+2026-12-13T20:19:37.7627606Z ok - fm-pr-merge reports every failing GitLab condition, not only the first
+2026-12-13T20:19:39.6809514Z ok - fm-pr-merge reports a stale recorded head and verifies the live one
+2026-12-13T20:19:44.4167248Z ok - fm-pr-merge refuses an unreadable GitLab merge request state rather than merging blind
+2026-12-13T20:19:45.9840200Z ok - fm-pr-merge refuses a GitLab head commit it cannot validate
+2026-12-13T20:19:59.1081769Z ok - fm-pr-merge refuses before recording anything when glab or jq is absent
+2026-12-13T20:19:59.2041297Z ok - fm-pr-merge refuses a GitLab head override before recording state
+2026-12-13T20:20:02.6932629Z ok - a merge a secondmate home performs itself is reported upward exactly once
+2026-12-13T20:20:04.5048192Z ok - a locally routed secondmate home reports the landed PR into its parent's own channel
+2026-12-13T20:20:06.3395513Z ok - a landed GitLab merge request is reported upward on the same channel
+2026-12-13T20:20:07.9961521Z ok - a queued GitLab merge stays silent and leaves confirmation to the armed poll
+2026-12-13T20:20:09.5861026Z ok - a refused or failed merge reports no outcome
+2026-12-13T20:20:11.2174820Z ok - a GitLab merge refused before the forge call reports no outcome
+2026-12-13T20:20:13.1069076Z ok - a merge a main home performs itself leaves one durable wake naming the PR
+2026-12-13T20:20:14.8379105Z ok - a queued GitHub merge stays silent and leaves confirmation to the armed poll
+2026-12-13T20:20:18.9125438Z ok - distinct merged PRs for one task retain distinct captain-facing wakes
+2026-12-13T20:20:22.6060845Z ok - an uncommitted marker retry preserves at least one durable outcome
+2026-12-13T20:20:24.3575314Z ok - a secondmate home that cannot report upward says so instead of merging in silence
+2026-12-13T20:20:26.0232219Z ok - fm-pr-merge proceeds when the home carries no backlog at all
+2026-12-13T20:20:27.5899050Z ok - fm-pr-merge refuses when the backlog exists but cannot be read
+2026-12-13T20:20:28.9124439Z ok - fm-pr-merge refuses when its configured backend cannot be read
+2026-12-13T20:20:30.2002474Z ok - fm-pr-merge refuses when its user backend configuration cannot be read
+2026-12-13T20:20:31.5025826Z ok - fm-pr-merge refuses when its user backend configuration directory cannot be traversed
+2026-12-13T20:20:33.1615601Z ok - fm-pr-merge proceeds once when its user configuration directory and backlog are genuinely absent
+2026-12-13T20:20:34.8703311Z ok - fm-pr-merge honors a backend override over an unreadable user configuration
+2026-12-13T20:20:38.4242567Z ok - fm-pr-merge refuses red GitHub checks and waives only a named --allow-red check
+2026-12-13T20:20:41.6244895Z ok - fm-pr-merge refuses a draft pull request and one with no boolean draft state
+2026-12-13T20:20:43.5690139Z ok - fm-pr-merge merges when a failed check run was replaced by a passing re-run
+2026-12-13T20:20:45.1420394Z ok - fm-pr-merge never lets a check run supersede a legacy status context
+2026-12-13T20:20:46.7195726Z ok - fm-pr-merge still refuses when a check's current run failed after an earlier pass
+2026-12-13T20:20:48.3162402Z ok - fm-pr-merge uses start order when the old success finishes last
+2026-12-13T20:20:50.3251266Z ok - fm-pr-merge supersedes an old cancellation that finishes last
+2026-12-13T20:20:53.5945116Z ok - fm-pr-merge keeps a check red while its re-run is still in flight
+2026-12-13T20:20:55.2036902Z ok - fm-pr-merge never lets one check's pass clear another check's failure
+2026-12-13T20:21:01.8585359Z ok - fm-pr-merge clears a failure only on a proven later pass of the same check
+2026-12-13T20:21:05.4963328Z ok - fm-pr-merge keeps --allow-red scoped to its named check beside a superseded failure
+2026-12-13T20:21:07.7772610Z ok - fm-pr-merge rechecks away presence before an attended red merge
+2026-12-13T20:21:10.0673823Z ok - fm-pr-merge keeps a quiet-mode home's merges attended, the named red-check waiver included
+2026-12-13T20:21:10.2672840Z ok - fm-pr-merge accepts exactly one separately named red-check waiver
+2026-12-13T20:21:19.1763272Z ok - while the away-posture record exists any green merge lands under away authority, yolo or not, and attended merges stay untagged
+2026-12-13T20:21:23.7481859Z ok - under the away-posture record the branch merges a green task, is refused on a red check with or without --allow-red, and is refused at the partition while attended
+2026-12-13T20:21:25.6170162Z ok - a branch merge refuses under the lock when the away record is archived during preflight
+2026-12-13T20:21:32.5876205Z ok - away posture permits immediate merges but refuses every asynchronous path
+2026-12-13T20:21:34.8335928Z ok - away merge proceeds on a plan-gated 403 because that repository cannot have a merge queue
+2026-12-13T20:21:36.7916166Z ok - the away record does not bypass red checks, and a recorded pr= must match the URL
+2026-12-13T20:21:36.9518698Z ok - an unreadable away-posture record refuses the merge instead of skipping the record
+2026-12-13T20:21:43.6566159Z ok - no away-record archive or replacement lands between the authority read and the merge
+2026-12-13T20:21:45.4375023Z ok - a record made unreadable before the merge's own authority read refuses the merge
+2026-12-13T20:21:48.0731655Z ok - a merge that cannot lock the away record refuses instead of merging unlocked
+2026-12-13T20:21:48.1686064Z ok - fm-pr-merge refuses --allow-red on GitLab
+2026-12-13T20:21:51.2734560Z ok - fm-pr-merge refuses when a required check from branch protection or a ruleset never reported
+2026-12-13T20:21:53.1816990Z ok - fm-pr-merge merges when every required check reported and is green
+2026-12-13T20:21:54.7717588Z ok - fm-pr-merge reports a red check and an unreported required check together with every other failure
+2026-12-13T20:22:06.2534597Z ok - fm-pr-merge refuses when the required checks cannot be read, and tells a plan without rules apart
+2026-12-13T20:22:12.7688443Z ok - fm-pr-merge --allow-missing waives only its named unreported check
+2026-12-13T20:22:17.0130389Z ok - fm-pr-merge --allow-missing is single use, attended-only, and GitHub-only like --allow-red
+2026-12-13T20:22:37.6568244Z ok - fm-pr-merge enforces required producer identity and named waivers
+2026-12-13T20:22:44.8125510Z ok - fm-pr-merge matches an app-bound required commit status by name
+2026-12-13T20:22:49.5618039Z ok - fm-pr-merge reports known missing checks and all independent read errors
+2026-12-13T20:22:50.9600311Z FM_TEST_END 2026-12-13T20:22:50Z tests/fm-pr-merge.test.sh exit=0 duration_ms=286246 gate_skip=false
+2026-12-13T20:22:50.9782863Z FM_TEST_BEGIN 2026-12-13T20:22:50Z tests/fm-test-run.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:22:51.8421451Z ok - exact suite coverage: --all lists every tests/*.test.sh once
+2026-12-13T20:22:52.8515352Z ok - family selection returns a proper subset of the suite
+2026-12-13T20:22:52.8731155Z ok - single-script selection lists exactly that path
+2026-12-13T20:22:53.9576204Z ok - changed-file selection stays conservative (never silent full suite)
+2026-12-13T20:22:54.2983869Z ok - a task marker refuses execution in the primary checkout and leaves worktrees and inspection alone
+2026-12-13T20:22:54.6209448Z ok - runner and its documentation surfaces select their curated family, not just their contract owners
+2026-12-13T20:22:54.8518460Z ok - shell line-ending policy selects runner coverage
+2026-12-13T20:22:59.7227279Z fm-test-run: no tests selected for changes vs HEAD (map is conservative; use --all for the complete suite)
+2026-12-13T20:22:59.7293328Z ok - changed selection covers dependents, fails closed for live unmapped source, and accepts retired unconsumed source
+2026-12-13T20:22:59.9879243Z ok - a bin reference selects the referencing scripts, and consumers still select their curated families
+2026-12-13T20:23:04.1389969Z ok - changed defaults to bounded automatic scheduling with serial override
+2026-12-13T20:23:04.7498002Z ok - Windows emulation exempts only synthetic POSIX modes
+2026-12-13T20:23:11.6750232Z ok - a plain script list defaults to bounded automatic concurrency without an automatic timeout
+2026-12-13T20:23:14.1541123Z ok - family proofs run concurrently only within separate family phases
+2026-12-13T20:23:15.4354405Z ok - empty changed selection emits deterministic text and JSON summaries
+2026-12-13T20:23:15.6209207Z ok - timing markers and JSON artifact are valid
+2026-12-13T20:23:15.9266287Z ok - aggregate exit reflects any script failure
+2026-12-13T20:23:16.0969153Z ok - gate-skip accounting is honest and non-failing
+2026-12-13T20:23:16.2688734Z ok - a gate skip records why it skipped
+2026-12-13T20:23:16.4342088Z ok - a script that actually ran records no skip reason
+2026-12-13T20:23:16.6565307Z ok - live guards are recorded as a capability class, not a bare env opt-in
+2026-12-13T20:23:16.7873243Z ok - fail-on-gate-skip converts herdr-not-found into a hard failure
+2026-12-13T20:23:18.4774900Z ok - exclude-family drops the named primary family after selection
+2026-12-13T20:23:18.7095599Z ok - proven-isolated scheduling ignores parallel hints
+2026-12-13T20:23:19.0161586Z ok - family, all, changed, and script selections ignore parallel hints
+2026-12-13T20:23:36.6741989Z ok - portable shard union, disjointness, and coverage guard hold
+2026-12-13T20:23:52.1757808Z ok - portable parallel lanes are fully hinted and packed within 5% of each other
+2026-12-13T20:24:20.1089059Z ok - portable serial shards are a deterministic disjoint cover of the serial lane
+2026-12-13T20:24:35.5265159Z ok - coverage guard reports and bounds the unmeasured portable serial share
+2026-12-13T20:24:35.6146981Z ok - portable serial shard lanes refuse mismatched, out-of-range, and countless names
+2026-12-13T20:24:38.1951715Z ok - --jobs refuses non-proven / stateful selections
+2026-12-13T20:24:58.7800582Z ok - --jobs admits and schedules a family with a recorded concurrent proof
+2026-12-13T20:24:59.2403874Z ok - an unclassified new test stays serial while the proven residual family runs concurrently
+2026-12-13T20:24:59.7445551Z ok - a changed shared test fixture selects its readers while an unread tests/ path still refuses
+2026-12-13T20:25:33.7169806Z ok - a concurrent run starts the longest-hint script first
+2026-12-13T20:25:36.8916385Z ok - --per-script-timeout-secs turns a hung script into a bounded failure
+2026-12-13T20:25:37.0538383Z ok - the automatic --changed bound gives the slow watcher suite at least 1500s
+2026-12-13T20:25:39.3556120Z ok - --max-wall-ms fails an over-budget run and refuses a malformed budget
+2026-12-13T20:25:40.2755806Z ok - jobs scheduler runs proven scripts; failure propagates; non-proven refused
+2026-12-13T20:25:40.9998199Z ok - Herdr CI family-run step times out at 20 min under a 75 min job backstop
+2026-12-13T20:25:41.0622229Z ok - aggregate-json merges lane timing artifacts
+2026-12-13T20:25:41.1155252Z FM_TEST_END 2026-12-13T20:25:41Z tests/fm-test-run.test.sh exit=0 duration_ms=170126 gate_skip=false
+2026-12-13T20:25:41.1341490Z FM_TEST_BEGIN 2026-12-13T20:25:41Z tests/fm-cd-pretool-check.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:25:52.3067394Z ok - cd-guard acceptance matrix: 63 cases x 5 harness entry forms, block/allow all correct
+2026-12-13T20:25:52.3609770Z ok - cd-guard: fires in a secondmate home (its own primary session is a primary)
+2026-12-13T20:25:52.4374839Z ok - cd-guard: inert in a crewmate/scout task worktree (linked git worktree)
+2026-12-13T20:25:52.4650427Z ok - cd-guard: inert in a non-firstmate repo (no AGENTS.md)
+2026-12-13T20:25:52.4822976Z ok - cd-guard: inert when not inside a git repo
+2026-12-13T20:25:52.5288082Z ok - cd-guard: reproduces the cwd leak and denies the exact command that causes it
+2026-12-13T20:25:52.5354525Z ok - cd-guard: fails open on empty stdin
+2026-12-13T20:25:52.5420709Z ok - cd-guard: fails open on unparseable stdin JSON
+2026-12-13T20:25:52.5950584Z ok - cd-guard: fails open (never blocks) when node is missing
+2026-12-13T20:25:52.6461911Z ok - cd-guard: fails open on the stdin path when jq is missing
+2026-12-13T20:25:52.7207108Z ok - cd-guard: prefilter fast-allows (skips node) when no cd/pushd/popd substring is present
+2026-12-13T20:25:52.8290055Z ok - cd-guard: fm-cd-command-policy.mjs CLI honors the deny/allow output contract
+2026-12-13T20:25:52.9695682Z ok - bin/fm-cd-pretool-check.sh is clean under bin/fm-lint.sh
+2026-12-13T20:25:53.4506346Z ok - the tracked registration classifies real Claude Code payloads, and leaves Cursor's duplicate to Cursor
+2026-12-13T20:25:53.5143860Z FM_TEST_END 2026-12-13T20:25:53Z tests/fm-cd-pretool-check.test.sh exit=0 duration_ms=12370 gate_skip=false
+2026-12-13T20:25:53.5362773Z FM_TEST_BEGIN 2026-12-13T20:25:53Z tests/fm-pi-primary-types.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:25:54.6716123Z ok - tracked Pi extensions pass strict no-emit typecheck against Pi 0.99.1
+2026-12-13T20:25:54.7006321Z FM_TEST_END 2026-12-13T20:25:54Z tests/fm-pi-primary-types.test.sh exit=0 duration_ms=1155 gate_skip=false
+2026-12-13T20:25:54.7241183Z FM_TEST_BEGIN 2026-12-13T20:25:54Z tests/fm-grok-harness.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:25:56.0704242Z ok - grok global hook requires a firstmate registry token
+2026-12-13T20:25:58.5915490Z ok - grok teardown removes pointer and token state
+2026-12-13T20:25:58.6239711Z ok - fm-lock recognizes grok harness processes
+2026-12-13T20:25:58.6730903Z FM_TEST_END 2026-12-13T20:25:58Z tests/fm-grok-harness.test.sh exit=0 duration_ms=3939 gate_skip=false
+2026-12-13T20:25:58.6916944Z FM_TEST_BEGIN 2026-12-13T20:25:58Z tests/fm-composer-lib.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:25:58.7488145Z ok - fm_composer_classify_content: a bare shell prompt glyph (>/$/%/#) reads unknown, never empty
+2026-12-13T20:25:58.7529707Z ok - fm_composer_classify_content: stripped unbordered content is unknown except verified agent glyphs
+2026-12-13T20:25:58.7543022Z ok - fm_composer_classify_content: a bare shell prompt carrying a command is not empty
+2026-12-13T20:25:58.7576743Z ok - fm_composer_classify_content: a bare prompt glyph inside a bordered composer box reads empty (claude's own idle composer)
+2026-12-13T20:25:58.7621928Z ok - fm_composer_classify_content: agent prompt glyphs (❯ claude, › codex, ⟩ muse) read empty bordered or bare
+2026-12-13T20:25:58.7638396Z ok - fm_composer_classify_content: an empty composer reads empty
+2026-12-13T20:25:58.7812958Z ok - fm_composer_classify_content: idle matching is limited to proven placeholder positions
+2026-12-13T20:25:58.7892974Z ok - fm_composer_classify_content: idle matching preserves the caller's case mode
+2026-12-13T20:25:58.7941384Z ok - fm_composer_classify_content: real unsubmitted text reads pending (including a popup argument-hint fill)
+2026-12-13T20:25:59.0231655Z ok - matrix: claude's ❯+NBSP row reads empty on every profile in both locales (#1988)
+2026-12-13T20:25:59.4317682Z ok - matrix: claude's arrow statusline is footer furniture, not a composer holding text
+2026-12-13T20:25:59.6207451Z ok - fm_composer_classify_screen: footer demotion needs a contiguous, glyph-proven pair
+2026-12-13T20:26:00.0097756Z ok - fm_composer_classify_screen: the footer zone holds for boxes, not only separator pairs
+2026-12-13T20:26:00.5497857Z ok - fm_composer_classify_screen: the footer zone only ever refuses, never allows
+2026-12-13T20:26:00.7051350Z ok - matrix: codex's dim hint is empty when styling proves it, unknown (never pending) when it cannot
+2026-12-13T20:26:00.8464318Z ok - matrix: muse's ⟩ reads empty everywhere and survives losing the styled-glyph signal
+2026-12-13T20:26:01.0654519Z ok - matrix: cursor's reverse-video placeholder remnant reads empty; real typed text stays pending
+2026-12-13T20:26:01.0929803Z ok - matrix: herdr half-block rules bound a bare composer's wrap region
+2026-12-13T20:26:01.4093107Z ok - matrix: omp's status row bounds the bare composer's wrap region
+2026-12-13T20:26:02.3847129Z ok - matrix: codex 0.154's starfield rows are furniture; typed, mixed, and unanchored rows keep their verdicts
+2026-12-13T20:26:02.7075245Z ok - matrix: pi's separated composer needs identity + structure; the blank row alone never proves it
+2026-12-13T20:26:02.9454261Z ok - matrix: a dollar-first pi status footer reads empty; dead shells still refuse
+2026-12-13T20:26:03.6233686Z ok - matrix: opencode's left-bar composer reads empty everywhere and scans the full active run
+2026-12-13T20:26:04.1140966Z ok - matrix: grok's real oversized titled bottom is empty while typed and unproved panes stay safe
+2026-12-13T20:26:04.2568061Z ok - matrix: kimi's bordered shell-glyph box reads empty through the shared owner (spawn's fourth copy retired)
+2026-12-13T20:26:04.3779725Z ok - matrix: the real claude-in-zellij --ansi dump reads empty in both locales
+2026-12-13T20:26:04.3995938Z ok - strict posture: blank and unidentified rows are unknown, never injectable empty
+2026-12-13T20:26:04.5358195Z ok - fm_composer_classify_screen: the bare composer's wrap region stays identified; structure breaks it
+2026-12-13T20:26:04.6309174Z ok - fm_composer_classify_screen: a row-leading agent glyph reanchors the live composer
+2026-12-13T20:26:04.8023587Z ok - fm_composer_classify_screen: a lower dead shell invalidates only cursorless stale composers
+2026-12-13T20:26:05.1938204Z ok - fm_composer_classify_screen: cursorless bare wrap regions participate in verdicts
+2026-12-13T20:26:05.4659843Z ok - fm_composer_classify_screen: cursorless containers reject only contiguous unclaimed activity
+2026-12-13T20:26:05.5670496Z ok - fm_composer_classify_screen: the bottom-most candidate wins; stale banners cannot
+2026-12-13T20:26:05.5760299Z ok - fm_composer_classify_screen: incomplete lower structure invalidates stale boxes
+2026-12-13T20:26:05.5954378Z ok - fm_composer_classify_screen: titled bottoms retain full box geometry
+2026-12-13T20:26:05.6134936Z ok - fm_composer_classify_screen: a proven box tolerates a bottom-border cursor
+2026-12-13T20:26:05.8113571Z ok - fm_composer_extract_selected_content: scopes user content and excludes furniture
+2026-12-13T20:26:05.8120017Z ok - fm_composer_queued_enter_verdict: pending + busy returns empty (queued Enter)
+2026-12-13T20:26:05.8131465Z ok - fm_composer_queued_enter_verdict: pending + idle/unknown stays pending
+2026-12-13T20:26:05.8182213Z ok - fm_composer_queued_enter_verdict: only proven pending is converted
+2026-12-13T20:26:05.8666519Z FM_TEST_END 2026-12-13T20:26:05Z tests/fm-composer-lib.test.sh exit=0 duration_ms=7165 gate_skip=false
+2026-12-13T20:26:05.8856985Z FM_TEST_BEGIN 2026-12-13T20:26:05Z tests/fm-review-diff.test.sh family=pr-forge expected_gate_skip=none
+2026-12-13T20:26:06.5386121Z ok - fm-review-diff falls back to recorded pr_head when pull head cannot be fetched
+2026-12-13T20:26:07.0660475Z ok - fm-review-diff fetches refs/pull/<n>/head when pr_head= is absent
+2026-12-13T20:26:07.5984823Z ok - fm-review-diff prefers freshly fetched PR head over a stale recorded pr_head=
+2026-12-13T20:26:08.1236066Z ok - fm-review-diff without pr= keeps the worktree-branch diff
+2026-12-13T20:26:08.6650141Z ok - fm-review-diff falls back to local branch with a warning when PR head is unreachable
+2026-12-13T20:26:09.2120263Z ok - fm-review-diff reviews the meta-recorded ship branch even when the worktree HEAD moved off it
+2026-12-13T20:26:09.7273730Z ok - fm-review-diff refuses a corrupt recorded ship branch instead of reviewing the wrong content
+2026-12-13T20:26:09.8003716Z FM_TEST_END 2026-12-13T20:26:09Z tests/fm-review-diff.test.sh exit=0 duration_ms=3904 gate_skip=false
+2026-12-13T20:26:09.8195681Z FM_TEST_BEGIN 2026-12-13T20:26:09Z tests/fm-tmux-submit-busy.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:26:10.1883694Z ok - fm_tmux_submit_enter_core: busy pane + pending composer returns empty (message queued)
+2026-12-13T20:26:10.4659692Z ok - fm_tmux_submit_enter_core: idle pane + pending composer stays pending (genuine swallow preserved)
+2026-12-13T20:26:10.7627070Z ok - fm_tmux_submit_enter_core: wrapped input retains swallowed-Enter retries
+2026-12-13T20:26:11.0494961Z ok - fm_tmux_submit_enter_core: placeholder-like bare input retains swallowed-Enter retries
+2026-12-13T20:26:11.1439736Z ok - fm_tmux_submit_enter_core: busy pane clears composer on first Enter - returns empty
+2026-12-13T20:26:11.2383085Z ok - fm_tmux_submit_enter_core: idle pane clears composer on first Enter - returns empty as before
+2026-12-13T20:26:11.3253636Z ok - fm_tmux_submit_enter_core: busy conversion is limited to proven pending input
+2026-12-13T20:26:11.4778959Z ok - fm_tmux_submit_core: failed baseline capture disables busy unknown conversion
+2026-12-13T20:26:11.7946737Z ok - fm_tmux_submit_enter_core: pending-unproven retries without busy conversion
+2026-12-13T20:26:11.8618391Z ok - fm_tmux_submit_enter_core: unrecognized states skip busy conversion
+2026-12-13T20:26:12.3389784Z ok - fm_pane_is_busy: Claude spinner is scoped, multi-frame, and backward-compatible
+2026-12-13T20:26:12.3713918Z FM_TEST_END 2026-12-13T20:26:12Z tests/fm-tmux-submit-busy.test.sh exit=0 duration_ms=2542 gate_skip=false
+2026-12-13T20:26:12.3901078Z FM_TEST_BEGIN 2026-12-13T20:26:12Z tests/fm-composer-ghost.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:26:12.4560419Z ok - fm_tmux_strip_ghost drops dim/faint runs, keeps normal and bold text
+2026-12-13T20:26:12.4642502Z ok - fm_tmux_strip_ghost handles combined SGR, ESC[22m, and reset-then-dim
+2026-12-13T20:26:12.4819233Z ok - fm_tmux_strip_ghost keeps bright colored text with 2 payloads
+2026-12-13T20:26:12.4905547Z ok - fm_tmux_strip_ghost drops a dark/muted truecolor foreground (grok placeholder)
+2026-12-13T20:26:12.4998397Z ok - fm_tmux_strip_ghost keeps muse's near-threshold glyph and its typed text
+2026-12-13T20:26:12.5384496Z ok - fm_pane_input_pending: a dim ghost-only composer is NOT pending
+2026-12-13T20:26:12.5771966Z ok - fm_pane_input_pending: dim ghost inside a bordered composer is NOT pending
+2026-12-13T20:26:12.6205909Z ok - fm_pane_input_pending: normal-intensity typed text is still pending
+2026-12-13T20:26:12.7708336Z ok - fm_pane_input_pending: bright colored text with 2 payloads is still pending
+2026-12-13T20:26:12.8103145Z ok - fm_pane_input_pending: a dark truecolor ghost-only composer (grok placeholder) is NOT pending
+2026-12-13T20:26:12.8615134Z ok - fm_tmux_composer_state: dark truecolor shell prompts read unknown
+2026-12-13T20:26:12.9083690Z ok - fm_pane_input_pending: real text plus a trailing ghost run is still pending
+2026-12-13T20:26:12.9562206Z ok - fm_tmux_composer_state: text above an empty cursor row is pending
+2026-12-13T20:26:13.0093690Z ok - fm_tmux_composer_state: a message wrapped across three rows is pending
+2026-12-13T20:26:13.0494560Z ok - fm_tmux_composer_state: a proven titled box tolerates a bottom-border cursor
+2026-12-13T20:26:13.0517741Z ok - fm_tmux_composer_identity: unknown busy state cannot become idle identity
+2026-12-13T20:26:13.1264817Z ok - fm_tmux_composer_state: typed Pi and Grok busy signatures inside a box are pending
+2026-12-13T20:26:13.1558189Z ok - fm_tmux_composer_state: a bare busy-footer row reads unknown (strict container-proof rule)
+2026-12-13T20:26:13.1873101Z ok - fm_tmux_composer_state: an unbounded bordered box fails closed as unknown
+2026-12-13T20:26:13.3077472Z ok - fm_tmux_composer_state: clipped and asymmetric composer edges fail closed
+2026-12-13T20:26:13.3370968Z ok - fm_tmux_composer_state: inconsistent box geometry fails closed
+2026-12-13T20:26:13.4127729Z ok - fm_tmux_composer_state: misaligned box bounds fail closed
+2026-12-13T20:26:13.5201874Z ok - fm_tmux_composer_state: unproved ghost and malformed geometry stay unknown while styled placeholder-like text stays pending-unproven
+2026-12-13T20:26:13.5931988Z ok - fm_tmux_composer_state: differing widths prefer pending or unknown, never empty
+2026-12-13T20:26:13.6637474Z ok - fm_tmux_composer_state: emoji and CJK text remain pending under the C locale
+2026-12-13T20:26:14.0390190Z ok - fm_tmux_composer_state: all tmux harnesses share empty and pending classification
+2026-12-13T20:26:14.0400783Z ok - fm_pane_input_pending: unrecognized states defer by default
+2026-12-13T20:26:14.0840404Z ok - fm_tmux_composer_state: one capture feeds the classifier; no band-capture race remains
+2026-12-13T20:26:14.1334870Z ok - fm_tmux_composer_state: absent Pi identity preserves Claude's enclosed bare verdict
+2026-12-13T20:26:14.2244503Z ok - fm_tmux_composer_state: only proven structural and non-bordered empty routes stay empty
+2026-12-13T20:26:14.2677483Z ok - fm_tmux_composer_state: panes without bordered structure retain compatibility fallback
+2026-12-13T20:26:14.3437734Z ok - fm_tmux_composer_state: interior edge glyphs retain non-bordered fallback
+2026-12-13T20:26:14.5811420Z ok - fm-peek output is escape-free (no raw -e bytes reach firstmate context)
+2026-12-13T20:26:14.6282557Z FM_TEST_END 2026-12-13T20:26:14Z tests/fm-composer-ghost.test.sh exit=0 duration_ms=2228 gate_skip=false
+2026-12-13T20:26:14.6477762Z FM_TEST_BEGIN 2026-12-13T20:26:14Z tests/fm-brief.test.sh family=pure-contract-unit expected_gate_skip=none
+2026-12-13T20:26:15.0094809Z ok - fm-brief: scaffolds leave the worker role scope to the launch boundary and keep the secondmate contract
+2026-12-13T20:26:15.0118242Z ok - fm-brief.sh: bash -n succeeds
+2026-12-13T20:26:15.0151040Z /tmp/fm-brief.Rx9Kha/heredoc-in-substitution.sh:2
+2026-12-13T20:26:15.0249992Z ok - fm-brief.sh: no heredoc is nested inside a command substitution (Bash 3.2 parse-safe)
+2026-12-13T20:26:15.0337396Z ok - fm-brief.sh: --help renders the complete header
+2026-12-13T20:26:15.2366315Z ok - fm-brief.sh: no-mistakes/direct-PR/local-only briefs generate cleanly
+2026-12-13T20:26:15.3545515Z ok - fm-brief.sh: ship --mode is required and closed-set validated
+2026-12-13T20:26:15.4926632Z ok - fm-brief.sh: the explicit ship mode wins over the registered posture
+2026-12-13T20:26:15.6097907Z ok - fm-brief.sh: --yolo and scout/secondmate --mode are refused, never silently dropped
+2026-12-13T20:26:15.7719934Z ok - fm-brief.sh: faster paths use configured authority without stacked review
+2026-12-13T20:26:15.8554545Z ok - fm-brief.sh: no-mistakes DOD keeps its apostrophe prose and bans --yes outright
+2026-12-13T20:26:15.9251650Z ok - fm-brief.sh: no-mistakes DOD detects a green PR from the drive call, not a status poll
+2026-12-13T20:26:16.0949968Z ok - fm-brief.sh: PR-based done requires a non-draft PR; a deliberate draft declares a wait
+2026-12-13T20:26:16.3618540Z ok - fm-brief.sh: no-mistakes ask-user findings use one event plus a verbatim snapshot
+2026-12-13T20:26:16.4276148Z ok - fm-brief.sh: ship project-memory wording bounds edits to corrections of wrong information
+2026-12-13T20:26:16.5030842Z ok - fm-brief.sh: --herdr-lab emits the complete hard safety contract
+2026-12-13T20:26:16.6021704Z ok - fm-brief.sh: --herdr-lab uses its quoted Firstmate-owned helper path
+2026-12-13T20:26:16.7525951Z ok - fm-brief.sh: ship and scout scaffolds make omitted Herdr intent fail-visible
+2026-12-13T20:26:16.9255515Z ok - fm-brief.sh: the documented {TASK} and {FIRSTMATE_SPEC} fills cannot corrupt the Herdr safety gate
+2026-12-13T20:26:17.0525615Z ok - fm-brief.sh: Herdr lab contract covers scouts and rejects secondmate misuse
+2026-12-13T20:26:17.2246022Z ok - fm-brief.sh: --no-projects scaffolds a project-less charter and guards misuse
+2026-12-13T20:26:17.2953527Z ok - fm-brief.sh: marked requests avoid generic acknowledgements and preserve material reporting
+2026-12-13T20:26:17.6759472Z ok - fm-brief.sh: relative directory inputs ignore CDPATH, render stable absolute charter paths, or fail loudly
+2026-12-13T20:26:18.7155533Z ok - fm-brief.sh: custom pause verb renders in every scaffold
+2026-12-13T20:26:18.8759429Z ok - fm-brief.sh: ship and scout scaffolds teach validation-round pauses
+2026-12-13T20:26:19.0141960Z ok - fm-brief.sh: investigation and visual-review completions load the shared decision policy
+2026-12-13T20:26:19.1606024Z ok - fm-brief: scout and secondmate code paths still scaffold well-formed briefs
+2026-12-13T20:26:25.8432564Z ok - fm-brief.sh: scout Lavish hosting follows the bootstrap lavish-axi floor
+2026-12-13T20:26:26.4195661Z ok - fm-brief.sh: the home brief include lands last on ship and scout, verbatim, and fails closed
+2026-12-13T20:26:26.5810045Z ok - fm-brief.sh: --branch-prefix omitted defaults every ship mode to fm/<task-id>
+2026-12-13T20:26:26.7529490Z ok - fm-brief.sh: a --branch-prefix override renders identically across every generated section
+2026-12-13T20:26:26.8103175Z ok - fm-brief.sh: an empty --branch-prefix override resolves to a bare <task-id> branch
+2026-12-13T20:26:26.8721172Z ok - fm-brief.sh: --branch-prefix is refused on scout and secondmate scaffolds
+2026-12-13T20:26:26.9338538Z ok - fm-brief.sh: --branch-prefix value is validated against embedded spaces and a leading dash
+2026-12-13T20:26:26.9936788Z Switched to a new branch '$(touch${IFS}/tmp/fm-brief.Rx9Kha/branch-prefix-shell-safe-marker)brief-branch-safe-g3'
+2026-12-13T20:26:26.9957501Z ok - fm-brief.sh: ref-format-valid shell metacharacters stay literal in generated branch commands
+2026-12-13T20:26:27.3257905Z ok - fm-brief.sh: every crewmate scaffold forbids administering the shared worktree pool
+2026-12-13T20:26:27.4145716Z FM_TEST_END 2026-12-13T20:26:27Z tests/fm-brief.test.sh exit=0 duration_ms=12757 gate_skip=false
+2026-12-13T20:26:27.4336803Z FM_TEST_SUMMARY total=11 failed=0 skipped_gate=0 duration_ms=708877
+2026-12-13T20:26:27.4364206Z FM_TEST_SUMMARY_FAMILY family=pr-forge count=2 duration_ms=290150 failed=0
+2026-12-13T20:26:27.4364632Z FM_TEST_SUMMARY_FAMILY family=pure-contract-unit count=9 duration_ms=418358 failed=0
+2026-12-13T20:26:27.4402041Z FM_TEST_SLOWEST rank=1 script=tests/fm-pr-merge.test.sh duration_ms=286246
+2026-12-13T20:26:27.4402602Z FM_TEST_SLOWEST rank=2 script=tests/fm-lint.test.sh duration_ms=206076
+2026-12-13T20:26:27.4403068Z FM_TEST_SLOWEST rank=3 script=tests/fm-test-run.test.sh duration_ms=170126
+2026-12-13T20:26:27.4403520Z FM_TEST_SLOWEST rank=4 script=tests/fm-brief.test.sh duration_ms=12757
+2026-12-13T20:26:27.4404041Z FM_TEST_SLOWEST rank=5 script=tests/fm-cd-pretool-check.test.sh duration_ms=12370
+2026-12-13T20:26:27.4404552Z FM_TEST_SLOWEST rank=6 script=tests/fm-composer-lib.test.sh duration_ms=7165
+2026-12-13T20:26:27.4405039Z FM_TEST_SLOWEST rank=7 script=tests/fm-grok-harness.test.sh duration_ms=3939
+2026-12-13T20:26:27.4405511Z FM_TEST_SLOWEST rank=8 script=tests/fm-review-diff.test.sh duration_ms=3904
+2026-12-13T20:26:27.4406001Z FM_TEST_SLOWEST rank=9 script=tests/fm-tmux-submit-busy.test.sh duration_ms=2542
+2026-12-13T20:26:27.4406522Z FM_TEST_SLOWEST rank=10 script=tests/fm-composer-ghost.test.sh duration_ms=2228
+2026-12-13T20:26:27.4406877Z FM_TEST_SLOWEST rank=11 script=tests/fm-pi-primary-types.test.sh duration_ms=1155
+2026-12-13T20:26:27.4641110Z fm-test-run: wrote timing artifact: /home/runner/work/_temp/fm-test/fm-test-timing-portable-parallel-1.json
+2026-12-13T20:26:27.4851173Z ##[group]Run actions/upload-artifact@v4
+2026-12-13T20:26:27.4851577Z with:
+2026-12-13T20:26:27.4851727Z   name: fm-test-timing-portable-parallel-1
+2026-12-13T20:26:27.4851983Z   path: /home/runner/work/_temp/fm-test/fm-test-timing-portable-parallel-1.json
+2026-12-13T20:26:27.4852221Z   if-no-files-found: warn
+2026-12-13T20:26:27.4852361Z   compression-level: 6
+2026-12-13T20:26:27.4852494Z   overwrite: false
+2026-12-13T20:26:27.4852623Z   include-hidden-files: false
+2026-12-13T20:26:27.4852765Z ##[endgroup]
+2026-12-13T20:26:27.6061948Z (node:330378) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T20:26:27.6062433Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T20:26:27.6094096Z With the provided path, there will be 1 file uploaded
+2026-12-13T20:26:27.6097705Z Artifact name is valid!
+2026-12-13T20:26:27.6098132Z Root directory input is valid!
+2026-12-13T20:26:27.8916563Z Beginning upload of artifact content to blob storage
+2026-12-13T20:26:27.9057925Z (node:330378) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T20:26:28.0774524Z Uploaded bytes 747
+2026-12-13T20:26:28.1242246Z Finished uploading artifact content to blob storage!
+2026-12-13T20:26:28.1242841Z SHA256 digest of uploaded artifact zip is 587cc2b23a54a850bd55611629543afbb44d01c1242b92502b226862ddf83f3e
+2026-12-13T20:26:28.1243321Z Finalizing artifact upload
+2026-12-13T20:26:28.4610597Z Artifact fm-test-timing-portable-parallel-1.zip successfully finalized. Artifact ID 16695381628
+2026-12-13T20:26:28.4611366Z Artifact fm-test-timing-portable-parallel-1 has been successfully uploaded! Final size is 747 bytes. Artifact ID is 16695381628
+2026-12-13T20:26:28.4615838Z Artifact download URL: https://github.com/evolv3ai/firstmate-for-windows/actions/runs/49158270551/artifacts/16695381628
+2026-12-13T20:26:28.4805424Z Post job cleanup.
+2026-12-13T20:26:28.5385740Z [command]/usr/bin/git version
+2026-12-13T20:26:28.5429798Z git version 2.56.1
+2026-12-13T20:26:28.5443740Z Temporarily overriding HOME='/home/runner/work/_temp/d707554b-4679-41ae-9bc0-4a000838a8c6' before making global git config changes
+2026-12-13T20:26:28.5444548Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T20:26:28.5446967Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/firstmate-for-windows/firstmate-for-windows
+2026-12-13T20:26:28.5482627Z Removing SSH command configuration
+2026-12-13T20:26:28.5487782Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T20:26:28.5522639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T20:26:28.5811280Z Removing HTTP extra header
+2026-12-13T20:26:28.5813911Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T20:26:28.6111935Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T20:26:28.6122301Z Removing includeIf entries pointing to credentials config files
+2026-12-13T20:26:28.6122896Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T20:26:28.6139453Z includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path
+2026-12-13T20:26:28.6146691Z includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path
+2026-12-13T20:26:28.6147425Z includeif.gitdir:/github/workspace/.git.path
+2026-12-13T20:26:28.6147902Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T20:26:28.6149262Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path
+2026-12-13T20:26:28.6171804Z /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6181259Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git.path /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6216437Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path
+2026-12-13T20:26:28.6238180Z /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6246932Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/firstmate-for-windows/firstmate-for-windows/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6277703Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-13T20:26:28.6298439Z /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6305399Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6335042Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T20:26:28.6355205Z /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6361555Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config
+2026-12-13T20:26:28.6398168Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T20:26:28.6634696Z Removing credentials config '/home/runner/work/_temp/git-credentials-bb41895c-be9b-4fb5-975a-1255baf2d35f.config'
+2026-12-13T20:26:28.6782797Z Cleaning up orphan processes
+2026-12-13T20:26:28.7046458Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

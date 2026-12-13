@@ -1,0 +1,9 @@
+## ADVERSARIAL: same pinned tsc 7.0.2 + Pi 0.99.1, disposable copy of the tracked extensions with one injected type error
+$ tsc --version
+Version 7.0.2
+-- control: unmodified copy
+ok - tracked Pi extensions pass strict no-emit typecheck against Pi 0.99.1
+test exit=0
+-- inject: append 'const fmInjected: number = "not a number";' to the copy of fm-calm.ts
+../../../../AppData/Local/Temp/fm-pi-primary-types.BfJwVt/fm-calm.ts(504,7): error TS2322: Type 'string' is not assignable to type 'number'.
+test exit=1
