@@ -143,6 +143,12 @@
 # `verify` is read-only and is called by scout teardown, so teardown cannot
 # erase a source before this gate has succeeded: every recorded inventory
 # entry must still be durable and no keyed status decision may be open.
+# An answered entry stays durable after Done retention moves its row out of the
+# markdown backlog: `complete` and `verify` then read the recorded answer from
+# the Done archive tasks-axi pruned the row into (`[markdown] archive` in the
+# backlog root's .tasks.toml, else ~/.tasks-axi/config.toml, else
+# done-archive.md beside the backlog). An archived row with no recorded answer,
+# and an entry in neither file, still fail.
 # Metadata compatibility: the attestation keeps the historical
 # `decisions_reviewed=1` and `decision_keys=` keys, and an inventory entry that
 # names no existing task resolves through the legacy `<origin>-decision-<entry>`
@@ -547,20 +553,20 @@ CAPTAIN_MIGRATION_SCAN_LOADED=0
 CAPTAIN_MIGRATION_SCAN_JSON=
 NL_SEP=$'\n'
 
-# Section-aware [beads] extraction from a .tasks.toml: only keys inside the
-# [beads] section, comments stripped. Prints "<key> <value>" lines.
-captain_beads_toml_entries() {  # <toml-file>
+# Section-aware extraction from a tasks-axi TOML file: only the named keys
+# inside the named section, comments stripped. Prints "<key> <value>" lines.
+captain_toml_section_entries() {  # <toml-file> <section> <key-alternation>
   [ -f "$1" ] || return 0
-  LC_ALL=C awk '
+  LC_ALL=C awk -v section="[$2]" -v keys="^($3)[[:space:]]*=" '
     function trim(v) { sub(/^[[:space:]]+/, "", v); sub(/[[:space:]]+$/, "", v); return v }
-    BEGIN { inbeads = 0 }
+    BEGIN { insection = 0 }
     {
       line = $0
       sub(/[[:space:]]*#.*/, "", line)
       line = trim(line)
-      if (line ~ /^\[[^]]+\]$/) { inbeads = (line == "[beads]"); next }
-      if (!inbeads) next
-      if (line ~ /^(prefix|path|binary)[[:space:]]*=/) {
+      if (line ~ /^\[[^]]+\]$/) { insection = (line == section); next }
+      if (!insection) next
+      if (line ~ keys) {
         key = line
         sub(/[[:space:]]*=.*/, "", key)
         sub(/^[^=]*=[[:space:]]*/, "", line)
@@ -569,6 +575,10 @@ captain_beads_toml_entries() {  # <toml-file>
       }
     }
   ' "$1"
+}
+
+captain_beads_toml_entries() {  # <toml-file>
+  captain_toml_section_entries "$1" beads 'prefix|path|binary'
 }
 
 captain_beads_setting() {  # <entries-output> <setting>
@@ -720,13 +730,73 @@ resolve_migrated_entry() {  # <origin-or-empty> <entry>
   return 2
 }
 
+# --- answered calls archived out of the markdown backlog --------------------
+#
+# Done retention never deletes: `tasks-axi prune` appends each surplus Done row,
+# body included, to the Done archive under a dated `## Archived` heading. An
+# answered call therefore outlives its backlog row with its recorded answer
+# intact, and that record - not the row's presence in the active file - is what
+# keeps an attested inventory entry durable. tasks-axi cannot address its own
+# archive as a backlog, so the row is read here by the two facts of the format
+# the lookup needs: a closed row starts `- [x] <id> - ` in column one, and its
+# body is every following line up to the next row or heading.
+
+# The archive tasks-axi prunes this home's Done rows into, by tasks-axi's own
+# precedence: `[markdown] archive` in the backlog root's .tasks.toml, else in
+# ~/.tasks-axi/config.toml, else done-archive.md beside the active backlog. A
+# relative configured path is relative to the backlog root.
+captain_done_archive_path() {  # <resolved-data-dir> <backlog-root>
+  local data=$1 root=$2 archive file
+  archive=$(captain_beads_setting \
+    "$(captain_toml_section_entries "$root/.tasks.toml" markdown archive)" archive)
+  if [ -z "$archive" ] && [ -n "${HOME:-}" ]; then
+    archive=$(captain_beads_setting \
+      "$(captain_toml_section_entries "$HOME/.tasks-axi/config.toml" markdown archive)" archive)
+  fi
+  if [ -z "$archive" ]; then
+    file=$(fm_backlog_file "$data") || return 1
+    printf '%s/done-archive.md\n' "${file%/*}"
+    return 0
+  fi
+  case "$archive" in
+    /*|[A-Za-z]:[\\/]*) printf '%s\n' "$archive" ;;
+    *) printf '%s/%s\n' "${root%/}" "$archive" ;;
+  esac
+}
+
+# True only when the newest archived Done row for <task-id> carries a recorded
+# answer. Anything else - another backend, no archive, no such row, a row closed
+# with no record - is "not established" and returns 1, so the caller refuses
+# exactly as it did before the archive was consulted.
+archived_entry_answered() {  # <task-id>
+  local id=$1 data root backend archive block
+  fm_backlog_data_absolute_to data "$DATA" || return 1
+  root=$(fm_backlog_root "$data") || return 1
+  backend=$(fm_tasks_axi_backend "$root" 2>/dev/null) || return 1
+  [ "$backend" = markdown ] || return 1
+  archive=$(captain_done_archive_path "$data" "$root") || return 1
+  [ -f "$archive" ] || return 1
+  block=$(LC_ALL=C awk -v id="$id" '
+    BEGIN { prefix = "- [x] " id " - "; width = length(prefix) }
+    /^- \[/ || /^## / { inrow = 0 }
+    substr($0, 1, width) == prefix { inrow = 1; block = "" }
+    inrow { block = block $0 "\n" }
+    END { printf "%s", block }
+  ' "$archive" 2>/dev/null) || return 1
+  [ -n "$block" ] || return 1
+  body_has_resolution_record "$block"
+}
+
 # Resolve one inventory entry or channel key to the task that carries it: the
 # exact task id when it exists, else the legacy derived identity, else - on the
 # beads backend - the migrated row the markdown-to-beads hold migration wrote.
 # Prints "<resolved id> <how>", where <how> is exact, legacy, migrated-note or
 # migrated-prefix, so a caller can record which evidence carried the attestation.
-resolve_entry() {  # <origin-or-empty> <entry>; prints "<id> <how>" or fails
-  local origin=$1 entry=$2 legacy migrated rc
+# With `archived-ok` - the completion gate only, never the keyed-answer intake -
+# an entry no live row carries also resolves, as <how> `archived`, when its
+# archived Done row carries a recorded answer.
+resolve_entry() {  # <origin-or-empty> <entry> [archived-ok]; prints "<id> <how>" or fails
+  local origin=$1 entry=$2 archived_ok=${3:-} legacy migrated rc
   if task_show "$entry"; then
     printf '%s exact' "$entry"
     return 0
@@ -745,6 +815,19 @@ resolve_entry() {  # <origin-or-empty> <entry>; prints "<id> <how>" or fails
     2) return 2 ;;
     124) return 124 ;;
   esac
+  if [ "$archived_ok" = archived-ok ]; then
+    if archived_entry_answered "$entry"; then
+      printf '%s archived' "$entry"
+      return 0
+    fi
+    if [ -n "$origin" ] && [ "$origin" != "$BINDING_ANY" ]; then
+      legacy=$(legacy_hold_id "$origin" "$entry")
+      if archived_entry_answered "$legacy"; then
+        printf '%s archived' "$legacy"
+        return 0
+      fi
+    fi
+  fi
   if [ -n "$origin" ] && [ "$origin" != "$BINDING_ANY" ]; then
     legacy=$(legacy_hold_id "$origin" "$entry")
     fail "no captain-held task $entry and no migrated hold for it in this home's configured backlog (data directory $DATA); the nearest legacy identity $legacy also resolves to nothing"
@@ -800,14 +883,15 @@ write_hold_set_stamp() {  # <task-id> <shown-body> <timestamp> <preserve-existin
 # attestation evidence.
 verify_entry_durable() {  # <origin-or-empty> <entry>; prints "<id> <how>"
   local origin=$1 entry=$2 resolved resolve_status=0
-  resolved=$(resolve_entry "$origin" "$entry") || resolve_status=$?
+  resolved=$(resolve_entry "$origin" "$entry" archived-ok) || resolve_status=$?
   if [ "$resolve_status" -ne 0 ]; then
     [ "$resolve_status" -ne 124 ] \
       || fail "the backlog backend exceeded its read bound resolving $entry"
     exit "$resolve_status"
   fi
   printf '%s\n' "$resolved"
-  verify_hold_durable "${resolved%% *}"
+  # An entry resolved as archived was proven by its recorded answer already.
+  [ "${resolved##* }" = archived ] || verify_hold_durable "${resolved%% *}"
 }
 
 command_hold() {

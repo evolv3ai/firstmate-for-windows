@@ -1221,6 +1221,149 @@ test_out_of_band_close_is_recordable() {
   pass "an out-of-band close is recordable with the captain's word and nothing else"
 }
 
+# An answered call that Done retention later moved into the configured archive
+# is still an answered call: the gate reads the recorded answer from the archive
+# the backlog backend wrote, so the finished investigation can be cleaned up.
+archive_answered_call_fixture() {  # <home> <origin-id> <call-id>
+  local home=$1 id=$2 call=$3
+  mkdir -p "$home/data/$id"
+  tasks_in "$home" add "$id" "Investigate the archived answer" --kind scout --repo sample --start >/dev/null \
+    || fail "could not create the archived-answer origin"
+  write_origin_meta "$home" "$id"
+  printf 'done: report complete\n' > "$home/state/$id.status"
+  printf '# Archived answer review\n\nOne captain choice remains.\n' > "$home/data/$id/report.md"
+  run_captain "$home" hold "$call" --title "Choose the archive option" \
+    --reason "captain archive choice pending" --repo sample --origin "$id" >/dev/null \
+    || fail "could not register the captain-held task"
+  run_captain "$home" complete "$id" "$call" >/dev/null \
+    || fail "completion failed for the held inventory"
+}
+
+archive_done_rows() {  # <home> <archive-path> <call-id>
+  local home=$1 archive=$2 call=$3
+  tasks_in "$home" prune --keep 0 >/dev/null || fail "could not archive the Done history"
+  if tasks_in "$home" show "$call" --full >/dev/null 2>&1; then
+    fail "the fixture did not move $call out of the configured backlog"
+  fi
+  assert_grep "- [x] $call - " "$archive" "the fixture did not archive $call where the backlog is configured to"
+}
+
+test_archived_answered_call_satisfies_the_completion_gate() {
+  local home id
+  home=$(make_home archived-answer)
+  id=sample-archive-review
+  archive_answered_call_fixture "$home" "$id" sample-archive-call
+  printf 'Captain chose the archive option.\n' > "$home/decision.txt"
+  run_captain "$home" answer sample-archive-call --decision-file "$home/decision.txt" >/dev/null \
+    || fail "answer could not close the captain-held task"
+  archive_done_rows "$home" "$home/data/done-archive.md" sample-archive-call
+
+  run_captain "$home" verify "$id" > "$home/verify.out" 2> "$home/verify.err" \
+    || fail "an answered call failed the gate once it was archived: $(cat "$home/verify.err")"
+  run_teardown "$home" "$id" >/dev/null 2> "$home/teardown.err" \
+    || fail "teardown refused an investigation whose answered call was archived: $(cat "$home/teardown.err")"
+  assert_absent "$home/state/$id.meta" "the cleaned-up investigation kept its metadata"
+  pass "an answered captain call still satisfies the completion gate after it is archived"
+}
+
+test_archived_answer_is_read_from_the_configured_archive() {
+  local home id
+  home=$(make_home archived-answer-relocated)
+  id=sample-cold-review
+  cat > "$home/.tasks.toml" <<'TOML'
+backend = "markdown"
+
+[markdown]
+path = "data/backlog.md"
+archive = "cold/finished.md"
+done_keep = 10
+TOML
+  archive_answered_call_fixture "$home" "$id" sample-cold-call
+  printf 'Captain chose the cold option.\n' > "$home/decision.txt"
+  run_captain "$home" answer sample-cold-call --decision-file "$home/decision.txt" >/dev/null \
+    || fail "answer could not close the captain-held task"
+  archive_done_rows "$home" "$home/cold/finished.md" sample-cold-call
+  assert_absent "$home/data/done-archive.md" "the fixture archived beside the backlog instead of the configured path"
+  run_captain "$home" verify "$id" > "$home/verify.out" 2> "$home/verify.err" \
+    || fail "the gate did not read the answer from the configured archive: $(cat "$home/verify.err")"
+  pass "the completion gate reads an archived answer from the configured archive path"
+}
+
+test_archived_call_without_a_recorded_answer_still_fails_the_gate() {
+  local home id
+  home=$(make_home archived-unanswered)
+  id=sample-bare-review
+  archive_answered_call_fixture "$home" "$id" sample-bare-call
+  tasks_in "$home" "done" sample-bare-call >/dev/null \
+    || fail "could not reproduce the direct out-of-band close"
+  archive_done_rows "$home" "$home/data/done-archive.md" sample-bare-call
+
+  if run_captain "$home" verify "$id" > "$home/verify.out" 2> "$home/verify.err"; then
+    fail "the gate passed an archived call that was closed with no recorded answer"
+  fi
+  if run_teardown "$home" "$id" > "$home/teardown.out" 2> "$home/teardown.err"; then
+    fail "teardown proceeded on an archived call that carries no recorded answer"
+  fi
+  assert_present "$home/state/$id.meta" "refused teardown removed investigation metadata"
+  pass "an archived call with no recorded answer still fails the completion gate"
+}
+
+test_missing_inventory_entry_still_fails_the_gate() {
+  local home id
+  home=$(make_home archived-missing)
+  id=sample-ghost-review
+  # An answered call IS archived here, so the archive is consulted and holds a
+  # genuine record for a different id; the attested id itself never existed.
+  archive_answered_call_fixture "$home" "$id" sample-real-call
+  printf 'Captain chose the real option.\n' > "$home/decision.txt"
+  run_captain "$home" answer sample-real-call --decision-file "$home/decision.txt" >/dev/null \
+    || fail "answer could not close the captain-held task"
+  archive_done_rows "$home" "$home/data/done-archive.md" sample-real-call
+  printf 'decision_keys=sample-real-call,sample-real\n' >> "$home/state/$id.meta"
+  if run_captain "$home" verify "$id" > "$home/ghost.out" 2> "$home/ghost.err"; then
+    fail "the gate passed an inventory entry that names no task anywhere"
+  fi
+  assert_grep "no captain-held task sample-real " "$home/ghost.err" \
+    "the refusal must name the entry that resolves to nothing"
+
+  # A held call removed outright leaves no record in the backlog or the archive.
+  printf 'decision_keys=sample-real-call\n' >> "$home/state/$id.meta"
+  run_captain "$home" hold sample-removed-call --title "Choose the removed option" \
+    --reason "captain removed choice pending" --repo sample >/dev/null \
+    || fail "could not register the second captain-held task"
+  run_captain "$home" complete "$id" sample-removed-call >/dev/null \
+    || fail "completion failed for the second held task"
+  tasks_in "$home" rm sample-removed-call >/dev/null || fail "could not remove the held task"
+  if run_captain "$home" verify "$id" > "$home/removed.out" 2> "$home/removed.err"; then
+    fail "the gate passed an inventory entry that was removed with no recorded answer"
+  fi
+  if run_teardown "$home" "$id" > "$home/teardown.out" 2> "$home/teardown.err"; then
+    fail "teardown proceeded while an inventory entry resolves to nothing"
+  fi
+  pass "an inventory entry that is simply missing still fails the completion gate"
+}
+
+test_open_status_decision_still_fails_the_gate_beside_an_archived_answer() {
+  local home id
+  home=$(make_home archived-open-decision)
+  id=sample-open-review
+  archive_answered_call_fixture "$home" "$id" sample-open-call
+  printf 'Captain chose the open option.\n' > "$home/decision.txt"
+  run_captain "$home" answer sample-open-call --decision-file "$home/decision.txt" >/dev/null \
+    || fail "answer could not close the captain-held task"
+  archive_done_rows "$home" "$home/data/done-archive.md" sample-open-call
+  printf 'needs-decision [key=route]: choose route north or route south\n' >> "$home/state/$id.status"
+  if run_captain "$home" verify "$id" > "$home/verify.out" 2> "$home/verify.err"; then
+    fail "the gate passed an origin that still has an open keyed status decision"
+  fi
+  assert_grep "open captain decision $id/route" "$home/verify.err" \
+    "the refusal must name the open status decision"
+  if run_teardown "$home" "$id" > "$home/teardown.out" 2> "$home/teardown.err"; then
+    fail "teardown proceeded while a keyed status decision was still open"
+  fi
+  pass "an open keyed status decision still fails the gate beside an archived answer"
+}
+
 # A post-teardown visual review completes against the surviving report and
 # durable tasks, with no volatile task metadata and no second decision database.
 test_visual_review_uses_shared_completion_owner() {
@@ -4044,6 +4187,11 @@ test_hold_stamp_precedes_hold_visibility
 test_interrupted_answer_preserves_hold_age
 test_deferral_leaves_captains_call_until_due
 test_out_of_band_close_is_recordable
+test_archived_answered_call_satisfies_the_completion_gate
+test_archived_answer_is_read_from_the_configured_archive
+test_archived_call_without_a_recorded_answer_still_fails_the_gate
+test_missing_inventory_entry_still_fails_the_gate
+test_open_status_decision_still_fails_the_gate_beside_an_archived_answer
 test_visual_review_uses_shared_completion_owner
 test_none_inventory_and_resolved_prose_do_not_create_holds
 test_terminal_single_owner_status_decision_does_not_block_empty_inventory
