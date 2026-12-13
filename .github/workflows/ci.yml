@@ -117,6 +117,13 @@ jobs:
           set -eu
           npm install -g @earendil-works/pi-coding-agent@0.99.1
           npm ls -g --depth 0 @earendil-works/pi-coding-agent
+      # The runner image ships no TypeScript compiler, and the Pi extension
+      # typecheck gate-skips without tsc, which this lane refuses below.
+      - name: Install pinned TypeScript for the Pi extension typecheck
+        run: |
+          set -eu
+          npm install -g typescript@7.0.2
+          tsc --version
       - name: Run portable parallel shard 1
         run: |
           set -eu
