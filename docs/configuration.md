@@ -2277,7 +2277,7 @@ A workspace may carry `decisions`, `bearings`, or both.
 - The whole page is replaced, so use a doc nobody else writes in.
 - Only projects listed in `projects` appear.
   Work in any other project, or in no known project, is reduced to a count.
-- `hide` lists a project's work without titles, and `show` includes them.
+- `hide` lists a project's work without titles; `show` includes them and links finished work to its pull request or other recorded web address.
 - An entry in `labels` replaces one title under either setting, so a title that carries a person's name or an address can still be shown as something neutral.
   For a task of a secondmate home, write the key as `<secondmate id>/<task id>`.
 - A decision mapped in this workspace stays under "Waiting for a decision" however long it has been open; a blocked or parked one is listed under "Up next".
