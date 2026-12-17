@@ -633,7 +633,7 @@ function renderPage(model, workspace) {
     const lines = [];
     for (const item of items) {
       const { row, id, fact } = item;
-      const project = row.repo ?? fact?.repo;
+      const project = (row.repo ?? fact?.repo)?.split(/[\\/]/).filter(Boolean).at(-1);
       const policy = project && Object.hasOwn(page.projects, project) ? page.projects[project] : undefined;
       if (!policy) {
         elsewhere += 1;

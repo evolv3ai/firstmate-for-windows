@@ -249,6 +249,9 @@ case_bearings_page() {
                    {"id":"mate/q-one","owner":"mate","summary":"cut off"}],
  "in_flight":[{"id":"open-1","repo":"open-app","name":"Fix [the] import","state":"working","doing":"secret detail"},
               {"id":"priv-labelled","repo":"private-app","name":"Elm Street 12","state":"working"},
+              {"id":"path-1","repo":"/home/x/projects/open-app","name":"Path row","state":"working"},
+              {"id":"path-2","repo":"C:\\x\\projects\\private-app\\","name":"Birch Street 3","state":"paused"},
+              {"id":"mate/path-3","repo":"/home/mate/projects/open-app","name":"Mate path row","state":"working"},
               {"id":"mate/priv-labelled","repo":"private-app","name":"Elm Street 13","state":"parked"},
               {"id":"mate/priv-mate","repo":"private-app","name":"Elm Street 14","state":"working"},
               {"id":"priv-bare","repo":"private-app","name":"Oak Street 9","state":"blocked"}],
@@ -276,10 +279,13 @@ EOF
   assert_contains "$page" "- **private-app** - Neutral title - working" "a neutral label was not used"
   assert_contains "$page" "- **private-app** - Neutral mate title - working" "a secondmate's neutral label was not used"
   assert_contains "$page" "- **private-app** - (title withheld) - parked" "a secondmate's task took the label of this home's task"
+  assert_contains "$page" "- **open-app** - Path row - working" "a project given as a path was not matched by its name"
+  assert_contains "$page" "- **open-app** - Mate path row - working" "a secondmate's project given as a path was not matched by its name"
+  assert_contains "$page" "- **private-app** - (title withheld) - paused" "a hidden project given as a Windows path was not matched by its name"
   assert_contains "$page" "- **private-app** - (title withheld) - blocked" "a hidden project's row is missing"
   assert_contains "$page" "- **open-app** - Shipped thing - https://example.com/pull/2" "finished work is missing"
   assert_contains "$page" "2 more items belong to projects this page does not list." "unlisted work must be counted"
-  for leak in "Street" "Trust" "trust" "Unattributed" "secret detail" "reason with" "old" "priv-"; do
+  for leak in "Street" "Trust" "trust" "Unattributed" "projects/" "secret detail" "reason with" "old" "priv-"; do
     assert_not_contains "$page" "$leak" "the page shows something it must not"
   done
   orbit pages --snapshot "$HOME_DIR/snapshot.json"
