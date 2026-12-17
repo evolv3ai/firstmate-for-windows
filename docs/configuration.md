@@ -11,6 +11,7 @@ Start with the directory layout, then use the setting reference for the behavior
 | Task windows and worker tools | [Runtime backend](#runtime-backend-configbackend--fm_backend) and [harness support](#harness-support) |
 | Worker permissions, accounts, or environment | [Claude permission mode](#claude-permission-mode-configclaude-permission-mode), [worker account pin](#worker-account-pin-configclaude-account-configpi-account), and [worker launch environment](#worker-launch-environment-configlaunch-env-allowlist) |
 | Backlog, preferences, and memory | [Backlog backend](#backlog-backend-taskstoml--configbacklog-backend), [captain preferences](#captain-preferences-datacaptainmd--datacaptain-sharedmd), and [startup memory budget](#startup-memory-budget-configstartup-memory-budget) |
+| Decisions and fleet state in Orbit | [Orbit decisions and bearings pages](#orbit-decisions-and-bearings-pages-configorbitjson) |
 | Supervision and presentation | [Pi supervision branch](#pi-supervision-branch), [supervision host](#supervision-host-configsupervision-host), and [Calm preference](#calm-preference-configcalm) |
 | Persistent secondmates | [Secondmate routes](#secondmate-routes-datasecondmatesmd) |
 | Per-run overrides and tuning | [Environment variables](#environment-variables) |
@@ -85,6 +86,7 @@ Each effective `FM_HOME` contains private operational directories.
 - Task metadata, append-only status events, and endpoint signals.
 - Watcher and wake-queue coordination, away-mode state, and generated Relay artifacts.
 - Inactive terminal-outcome receipts under `state/terminal-outcomes/`.
+- The Orbit comment and notification record under `state/orbit/` (`bin/fm-orbit.mjs`).
 - Enabled extension working namespaces under `state/extensions/`.
 - Parent-side remote ledger copies under `state/secondmate-summary-cache/`.
 - One-shot Bearings reconcile requests under `state/reconcile-notify/`.
@@ -2214,6 +2216,83 @@ The runner proves exactly one durability boundary: output that reached the runne
 - Never describe this path as at-least-once, no-loss, or lossless.
 
 `docs/verification/process-event-sources.md` holds the measurements and `.agents/skills/process-event-sources/SKILL.md` owns the handling procedure.
+
+## Orbit decisions and bearings pages (config/orbit.json)
+
+`config/orbit.json` is an optional local, gitignored file that connects this home to Orbit, a task and document service with an MCP endpoint.
+With it, the captain can answer a decision by commenting on an Orbit task, and can read the state of the fleet on an Orbit page.
+Without it, nothing here runs.
+
+This section is the single owner of the schema.
+The `bin/fm-procevent-orbit.sh` header owns the commands, the cycle and its result document, and the `bin/fm-orbit.mjs` header owns whose comment counts as an answer.
+
+```json
+{
+  "schema": "fm-orbit.v1",
+  "endpoint": "https://orbit.example.com/mcp",
+  "workspaces": [
+    {
+      "name": "<short label used in notifications>",
+      "captain_user_id": "<the captain's own Orbit user id in this workspace>",
+      "token_command": ["<program>", "<argument>", "..."],
+      "decisions": [
+        { "task": "<Orbit task, such as ENG-12>", "fleet_task": "<captain-held task id>", "on_answer": "done" }
+      ],
+      "bearings": {
+        "page_id": "<id of an existing Orbit doc>",
+        "token_command": ["<program>", "<argument>", "..."],
+        "projects": { "<project name in the backlog>": "show", "<another project>": "hide" },
+        "labels": { "<fleet task id>": "<neutral title to show instead>" }
+      }
+    }
+  ]
+}
+```
+
+A workspace may carry `decisions`, `bearings`, or both.
+
+**Tokens**
+
+- A `token_command` is a program and its arguments that print the token, such as a secret manager's read command.
+- It is started directly, without a shell, so name a real executable; on Windows that excludes `.cmd` shims.
+- The token is never stored or printed, and neither is anything the command says when it fails.
+- The workspace token reads decision tasks, replies on them and moves them, so give it a service account: anything written with the captain's own key looks like the captain.
+- The `bearings` token is used only to read and update that one doc.
+
+**Decisions**
+
+- One decision is one Orbit task with its own entry here, added when the decision is put to the captain.
+- Create that task with status Ready for Human, the label Decision, and the captain's own Orbit user as assignee, so it shows up where the captain looks for open decisions.
+  `bin/fm-procevent-orbit.sh check` reports a task that Orbit shows without one of these and never changes it, so a settled decision is reported too until its entry is removed.
+- `on_answer: "done"` closes the held task and moves the Orbit task to Done.
+- `on_answer: "release"` lifts the hold so the work goes on, and moves the Orbit task to Ready for Agent.
+- Both statuses must exist, by those names, in the Orbit task's project.
+- A comment of exactly `later YYYY-MM-DD` parks the decision until that date and leaves the Orbit task where it is.
+- A comment containing a question mark is not recorded: firstmate gets its exact words, the hold stays, and the Orbit task stays where it is.
+- Remove an entry once its decision is settled; until then, a further comment by the captain is reported to firstmate and not recorded.
+- Ask a new question on a new Orbit task, because an answered one never feeds the intake again.
+
+**Fleet Bearings page**
+
+- The whole page is replaced, so use a doc nobody else writes in.
+- Only projects listed in `projects` appear.
+  Work in any other project, or in no known project, is reduced to a count.
+- `hide` lists a project's work without titles; `show` includes them and links finished work to its pull request or other recorded web address.
+- An entry in `labels` replaces one title under either setting, so a title that carries a person's name or an address can still be shown as something neutral.
+  For a task of a secondmate home, write the key as `<secondmate id>/<task id>`.
+- A decision mapped in this workspace stays under "Waiting for a decision" however long it has been open; a blocked or parked one is listed under "Up next".
+- Firstmate cannot recognise a name on its own, so prefer `hide` for any project whose titles may carry one.
+- Details, hold reasons, task ids and paths are never shown.
+- Finished work from a secondmate home carries no project name, so it is always counted rather than listed.
+- A secondmate home reports at most 20 running and 20 queued items, so a longer list there is already cut before it reaches the page.
+- The page keeps its last content while away mode is active, because the bearings snapshot refuses until the captain returns.
+
+**Run it**
+
+Run `bin/fm-procevent-orbit.sh check` first; it reads everything the file names and changes nothing.
+Then arm it once with `bin/fm-procevent-orbit.sh arm`, which checks every 10 minutes until it is retired, across restarts.
+The file is read again on every cycle, so editing it needs no re-arming.
+It is not inherited by secondmate homes.
 
 ## Spoken interface and captain inbox (config/voice-*, config/inbox-*)
 

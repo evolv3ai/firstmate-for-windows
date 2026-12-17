@@ -1109,6 +1109,35 @@ test_toon_json_parity() {
   pass "TOON and JSON are parity representations of the same model"
 }
 
+test_projects_field_attributes_rows() {
+  local home fakebin json
+  home=$(make_home projects-field); write_fixture "$home"
+  fakebin=$(make_fakebin "$home")
+  cat > "$home/data/backlog.md" <<'EOF'
+## In flight
+
+## Queued
+- [ ] long-title - A queued title that is deliberately longer than the sixty characters a gate row keeps (repo: alpha) blocked-by: other-work
+- [ ] other-work - Other work
+- [ ] old-call - Old question (repo: alpha) (kind: captain) (hold: waiting) (hold-kind: captain)
+  Captain hold set: 2026-06-01T00:00:00Z
+
+## Done
+EOF
+  json=$(run "$home" "$fakebin" --json)
+  printf '%s' "$json" | jq -e '(has("projects") | not) and (.omitted | any(.reveal == "--fields projects"))' >/dev/null \
+    || fail "the projects surface must be opt-in and disclosed: $json"
+  json=$(run "$home" "$fakebin" --json --fields projects)
+  printf '%s' "$json" | jq -e '
+    ([.projects[] | select(.owner == "(main)")] | map({(.id): .}) | add) as $rows
+    | $rows["long-title"].repo == "alpha"
+      and ($rows["long-title"].title | endswith("a gate row keeps"))
+      and $rows["other-work"].repo == null and $rows["other-work"].hold_bucket == null
+      and $rows["old-call"].hold_bucket == "aged"' >/dev/null \
+    || fail "a row lost its project, its full title or its hold bucket: $json"
+  pass "--fields projects attributes each row to its project with its full title and hold bucket"
+}
+
 test_open_decision_surfaces_end_to_end() {
   local home fakebin json
   home=$(make_home e2e-decision); write_fixture "$home"
@@ -3375,6 +3404,7 @@ test_registry_unavailability_and_bounds_are_explicit
 test_current_landed_baseline_is_repeatable_and_prior_report_independent
 test_default_is_bounded_and_local_only
 test_toon_json_parity
+test_projects_field_attributes_rows
 test_landed_includes_secondmate_home_merges
 test_landed_accepts_only_kind_owned_delivery_artifacts
 test_kind_fallback_matches_tasks_axi_word_boundaries
