@@ -3,7 +3,7 @@
 //
 // Usage: orbit-fake-server.mjs <directory>
 //
-// <directory>/db.json holds the tasks, comments, statuses and docs, and is
+// <directory>/db.json holds the tasks, comments, statuses, labels and docs, and is
 // read again on every request, so a test edits it between cycles.
 // <directory>/mode, when present, names one fault to act out:
 //   down           answer every request with HTTP 503
@@ -43,6 +43,8 @@ function runTool(db, mode, name, args) {
     }
     case "list_task_statuses":
       return { items: db.statuses, next_cursor: null };
+    case "list_labels":
+      return { items: db.labels, next_cursor: null };
     case "create_comment": {
       if (mode === "refuse-reply") throw new Refusal("comments are closed");
       task();

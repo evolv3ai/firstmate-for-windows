@@ -1119,6 +1119,8 @@ test_projects_field_attributes_rows() {
 ## Queued
 - [ ] long-title - A queued title that is deliberately longer than the sixty characters a gate row keeps (repo: alpha) blocked-by: other-work
 - [ ] other-work - Other work
+- [ ] old-call - Old question (repo: alpha) (kind: captain) (hold: waiting) (hold-kind: captain)
+  Captain hold set: 2026-06-01T00:00:00Z
 
 ## Done
 EOF
@@ -1130,9 +1132,10 @@ EOF
     ([.projects[] | select(.owner == "(main)")] | map({(.id): .}) | add) as $rows
     | $rows["long-title"].repo == "alpha"
       and ($rows["long-title"].title | endswith("a gate row keeps"))
-      and $rows["other-work"].repo == null' >/dev/null \
-    || fail "a row lost its project or its full title: $json"
-  pass "--fields projects attributes each row to its project with its full title"
+      and $rows["other-work"].repo == null and $rows["other-work"].hold_bucket == null
+      and $rows["old-call"].hold_bucket == "aged"' >/dev/null \
+    || fail "a row lost its project, its full title or its hold bucket: $json"
+  pass "--fields projects attributes each row to its project with its full title and hold bucket"
 }
 
 test_open_decision_surfaces_end_to_end() {

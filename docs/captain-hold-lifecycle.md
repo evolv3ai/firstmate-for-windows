@@ -231,7 +231,7 @@ It can never let freeform captain prose forge a task id or a mode.
 
 `bin/fm-procevent-orbit.sh` is not a keyed channel and calls `answer` itself.
 An Orbit comment is freeform text on a task that [`config/orbit.json`](configuration.md#orbit-decisions-and-bearings-pages-configorbitjson) already maps to one held task, so there is no key to read from it, and a keyed line could not carry its exact words across line breaks.
-It sends a comment that only says `reconcile` to firstmate instead of recording it, because that value is never an answer.
+It sends a comment that only says `reconcile`, with any other new comments on that task, to firstmate instead of recording them, because that value is never an answer.
 
 Trusted external process-event adapters intentionally expose no answer operation and cannot feed this authority-bearing intake; [`extension-bindings.md`](extension-bindings.md#trust-boundary) owns that boundary.
 

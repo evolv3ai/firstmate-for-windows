@@ -2242,8 +2242,7 @@ The `bin/fm-procevent-orbit.sh` header owns the commands, the cycle and its resu
         "page_id": "<id of an existing Orbit doc>",
         "token_command": ["<program>", "<argument>", "..."],
         "projects": { "<project name in the backlog>": "show", "<another project>": "hide" },
-        "labels": { "<fleet task id>": "<neutral title to show instead>" },
-        "redact": ["<text to remove from the page>"]
+        "labels": { "<fleet task id>": "<neutral title to show instead>" }
       }
     }
   ]
@@ -2263,10 +2262,13 @@ A workspace may carry `decisions`, `bearings`, or both.
 **Decisions**
 
 - One decision is one Orbit task with its own entry here, added when the decision is put to the captain.
+- Create that task with status Ready for Human, the label Decision, and the captain's own Orbit user as assignee, so it shows up where the captain looks for open decisions.
+  `bin/fm-procevent-orbit.sh check` reports a task that Orbit shows without one of these and never changes it, so a settled decision is reported too until its entry is removed.
 - `on_answer: "done"` closes the held task and moves the Orbit task to Done.
 - `on_answer: "release"` lifts the hold so the work goes on, and moves the Orbit task to Ready for Agent.
 - Both statuses must exist, by those names, in the Orbit task's project.
 - A comment of exactly `later YYYY-MM-DD` parks the decision until that date and leaves the Orbit task where it is.
+- A comment containing a question mark is not recorded: firstmate gets its exact words, the hold stays, and the Orbit task stays where it is.
 - Remove an entry once its decision is settled; until then, a further comment by the captain is reported to firstmate and not recorded.
 - Ask a new question on a new Orbit task, because an answered one never feeds the intake again.
 
@@ -2277,10 +2279,12 @@ A workspace may carry `decisions`, `bearings`, or both.
   Work in any other project, or in no known project, is reduced to a count.
 - `hide` lists a project's work without titles, and `show` includes them.
 - An entry in `labels` replaces one title under either setting, so a title that carries a person's name or an address can still be shown as something neutral.
-- `redact` removes text wherever it appears in a title, ignoring case and treating spaces, dashes and underscores alike.
+  For a task of a secondmate home, write the key as `<secondmate id>/<task id>`.
+- A decision mapped in this workspace stays under "Waiting for a decision" however long it has been open; a blocked or parked one is listed under "Up next".
 - Firstmate cannot recognise a name on its own, so prefer `hide` for any project whose titles may carry one.
 - Details, hold reasons, task ids and paths are never shown.
 - Finished work from a secondmate home carries no project name, so it is always counted rather than listed.
+- A secondmate home reports at most 20 running and 20 queued items, so a longer list there is already cut before it reaches the page.
 - The page keeps its last content while away mode is active, because the bearings snapshot refuses until the captain returns.
 
 **Run it**

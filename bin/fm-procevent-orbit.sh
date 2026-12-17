@@ -17,7 +17,8 @@
 #            bin/fm-procevent.sh, every <interval> whole seconds (default 600).
 #            The registration outlives the session; the watcher restarts it.
 # check      Read-only live check of every configured token, decision task and
-#            bearings page. Changes nothing in Orbit or in this home.
+#            bearings page, including the status, label and assignee a decision
+#            task needs. Changes nothing in Orbit or in this home.
 # once       Run one real cycle now, in the foreground, and print its result
 #            document if it has one. The armed source still announces the same
 #            notifications, because only a captured result clears them.
@@ -40,7 +41,8 @@
 #      is applied only once).
 #   2. Record each answer's exact words with `bin/fm-captain-hold.sh answer`,
 #      with --release where the mapping says so. A plain `later YYYY-MM-DD`
-#      re-holds the task until that date under its existing reason instead.
+#      re-holds the task until that date under its existing reason instead,
+#      and a comment containing a question mark goes to firstmate unrecorded.
 #   3. Reply on the Orbit task, then move it to Done or Ready for Agent.
 #   4. Rewrite each configured Fleet Bearings page from
 #      bin/fm-bearings-snapshot.sh. While away mode is active that snapshot
@@ -154,13 +156,17 @@ run_steps() {
   orbit_step settle >"$work" || return 1
   [ "$(cat "$work")" = pages ] || return 0
   rc=0
-  fm_run_timed "$SNAPSHOT_TIMEOUT" "$SCRIPT_DIR/fm-bearings-snapshot.sh" --json --fields projects >"$snapshot" 2>/dev/null </dev/null || rc=$?
+  # The snapshot's own bounds span every project, so a page that shows only some
+  # of them needs all the rows; otherwise other projects' work crowds its own out.
+  fm_run_timed "$SNAPSHOT_TIMEOUT" env FM_SNAPSHOT_SECONDMATES=0 FM_BEARINGS_DECISIONS=10000 \
+    FM_BEARINGS_LANDED=10000 FM_BEARINGS_LANDED_PER_HOME=10000 \
+    "$SCRIPT_DIR/fm-bearings-snapshot.sh" --json --fields projects --all-in-flight --all-queued >"$snapshot" 2>/dev/null </dev/null || rc=$?
   case "$rc" in
     0) orbit_step pages --snapshot "$snapshot" || return 1 ;;
     3) ;;
     *) orbit_step snapshot-failed --status "$rc" || return 1 ;;
   esac
-  rm -f -- "$snapshot"
+  rm -f -- "$snapshot" || :
 }
 
 # Run one cycle and print its result document, if any.

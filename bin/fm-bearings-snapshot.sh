@@ -658,13 +658,14 @@ MODEL=$(printf '%s' "$SNAP" | jq \
   | . + (if $f_paths then {paths:[ $snap.tasks[] | {id, worktree:(.paths.worktree.path // "-"), home:(.paths.home.path // "-"), status:.paths.status_log.path, report:.paths.report.path} ]} else {} end)
   | . + (if $f_actions then {actions:[ $snap.tasks[] | {id, watch:(.actions.watch // .actions.send // "-"), steer:(.actions.steer // .actions.send // "-")} ]} else {} end)
   | . + (if $f_endpoints then {endpoints:[ $snap.tasks[] | {id, backend, target:(.endpoint.target // "-"), exists:.endpoint.exists, agent:.endpoint.agent_alive} ]} else {} end)
-  # Which project each row belongs to, with its untruncated title. A row id is
-  # unique only within one owner, so every consumer joins on owner and id.
+  # Which project each row belongs to, with its untruncated title and its
+  # captain-hold bucket. A row id is unique only within one owner, so every
+  # consumer joins on owner and id.
   | . + (if $f_projects then {projects:(
       [ $snap.backlog.records[] | select(.structured)
-        | {id, owner:"(main)", repo:(.repo // null), title:(.title // null)} ]
+        | {id, owner:"(main)", repo:(.repo // null), title:(.title // null), hold_bucket:(.hold_bucket // null)} ]
       + [ ($snap.secondmate_current.records // [])[] as $m | $m.queued[]?
-          | {id, owner:$m.id, repo:(.repo // null), title:(.title // null)} ])} else {} end)
+          | {id, owner:$m.id, repo:(.repo // null), title:(.title // null), hold_bucket:(.hold_bucket // null)} ])} else {} end)
   | . + {omitted: (
       [ (if $f_bodies then empty else {surface:"backlog item bodies", reveal:"--fields bodies"} end),
         (if $f_paths then empty else {surface:"task paths", reveal:"--fields paths"} end),

@@ -125,8 +125,8 @@ case_only_the_captain_counts() {
 case_batches_and_deferrals() {
   local work
   new_home batches
-  edit_config '.workspaces[0].decisions += [range(3;9) | {task:"Q-\(.)", fleet_task:"q-\(.)", on_answer:"done"}]'
-  edit_db '.sse = true | reduce range(3;9) as $n (.; .tasks["Q-\($n)"] = {id:"t\($n)",project_id:"p",status_id:"st-human",version:1})'
+  edit_config '.workspaces[0].decisions += [range(3;11) | {task:"Q-\(.)", fleet_task:"q-\(.)", on_answer:"done"}]'
+  edit_db '.sse = true | reduce range(3;11) as $n (.; .tasks["Q-\($n)"] = {id:"t\($n)",project_id:"p",status_id:"st-human",version:1})'
   comment Q-1 c1 "a"
   comment Q-1 c2 "actually b"
   comment Q-2 c3 "release it"
@@ -137,11 +137,18 @@ case_batches_and_deferrals() {
   comment Q-7 c8 " Reconcile "
   comment Q-8 c9 "later 2999-01-31"
   comment Q-8 c10 "or maybe a"
+  comment Q-9 c12 "reconcile"
+  comment Q-9 c13 "I think that PR already merged"
+  comment Q-10 c14 "What does option b cost per month? I lean to it."
   work=$(orbit collect)
   assert_equals $'c1\tanswer\tq-one\t-\nc3\trelease\tq-two\t-\nc4\tdefer\tq-3\t2999-01-31' "$work" "answers were routed wrongly"
   assert_equals $'a\n\nactually b' "$(cat "$HOME_DIR/state/orbit/answers/c1.txt")" "two new comments are one answer, in order"
-  state_is '[.events[] | select(.kind == "needs-handling") | .task] == ["Q-4","Q-5","Q-6","Q-7","Q-8"]' \
-    "an unclear later or a reconcile request must go to firstmate"
+  state_is '[.events[] | select(.kind == "needs-handling") | .task] == ["Q-4","Q-5","Q-6","Q-7","Q-8","Q-9","Q-10"]' \
+    "an unclear later, a reconcile request or a question must go to firstmate"
+  state_is '.events[-1].words == "What does option b cost per month? I lean to it."' "a question must carry its exact words"
+  db_is '.tasks["Q-10"].status_id == "st-human"' "a question moved its Orbit task"
+  comment Q-10 c15 "b"
+  assert_contains "$(orbit collect)" $'c15\tanswer\tq-10\t-' "the answer after a question was not taken"
   intake c1 0 ok
   comment Q-1 c11 "one more thing"
   orbit collect >/dev/null
@@ -168,7 +175,10 @@ case_reply_then_move() {
   printf 'refuse-move\n' > "$FAKE/mode"
   orbit settle
   rm -f "$FAKE/mode"
-  orbit settle
+  # A directory in its place makes the finished words file impossible to delete.
+  rm -f "$HOME_DIR/state/orbit/answers/c1.txt"
+  mkdir "$HOME_DIR/state/orbit/answers/c1.txt"
+  orbit settle || fail "a words file that cannot be deleted stopped the cycle"
   orbit settle
   db_is '.tasks["Q-1"].status_id == "st-done" and .tasks["Q-2"].status_id == "st-agent"' "the tasks did not reach Done and Ready for Agent"
   db_is '[.comments[] | map(select(.author_service_account != null)) | length] == [1,1]' "a reply was lost or posted twice"
@@ -231,26 +241,41 @@ case_bearings_page() {
   edit_config --arg token "$(native "$FAKE/token.cjs")" '
     .workspaces[0].bearings = {page_id:"page-a", token_command:["node",$token,"docs-secret"],
       projects:{"open-app":"show","private-app":"hide"},
-      labels:{"priv-labelled":"Neutral title"}, redact:["Jane Doe"]}'
+      labels:{"priv-labelled":"Neutral title","mate/priv-mate":"Neutral mate title"}}
+    | .workspaces[0].decisions += [{task:"Q-3",fleet_task:"q-aged",on_answer:"done"},{task:"Q-4",fleet_task:"q-dated",on_answer:"done"}]'
   cat > "$HOME_DIR/snapshot.json" <<'EOF'
 {"schema":"fm-bearings.v1",
- "decisions_open":[{"id":"q-one","owner":"(main)","summary":"cut off: reason with Jane Doe"}],
- "in_flight":[{"id":"open-1","repo":"open-app","name":"Fix [the] jane-doe import","state":"working","doing":"secret detail"},
+ "decisions_open":[{"id":"q-one","owner":"(main)","summary":"cut off: reason with details"},
+                   {"id":"mate/q-one","owner":"mate","summary":"cut off"}],
+ "in_flight":[{"id":"open-1","repo":"open-app","name":"Fix [the] import","state":"working","doing":"secret detail"},
               {"id":"priv-labelled","repo":"private-app","name":"Elm Street 12","state":"working"},
+              {"id":"mate/priv-labelled","repo":"private-app","name":"Elm Street 13","state":"parked"},
+              {"id":"mate/priv-mate","repo":"private-app","name":"Elm Street 14","state":"working"},
               {"id":"priv-bare","repo":"private-app","name":"Oak Street 9","state":"blocked"}],
  "gates":[{"id":"(return-catchup)","title":"notice","owner":"(main)"},
+          {"id":"q-aged","title":"Old question","owner":"(main)"},
+          {"id":"q-dated","title":"Parked question","owner":"(main)"},
+          {"id":"q-aged","title":"Old mate question","owner":"mate"},
           {"id":"trust-1","title":"Trust matter","owner":"(main)"},
           {"id":"nobody-knows","title":"Unattributed matter","owner":"(main)"}],
  "landed":[{"id":"open-2","what":"Shipped thing","artifact":"https://example.com/pull/2","owner":"(main)"}],
- "projects":[{"id":"q-one","owner":"(main)","repo":"open-app","title":"Pick a colour"},
+ "projects":[{"id":"q-one","owner":"(main)","repo":"open-app","title":"Pick a colour","hold_bucket":"live"},
+             {"id":"q-one","owner":"mate","repo":"open-app","title":"Mate question","hold_bucket":"live"},
+             {"id":"q-aged","owner":"(main)","repo":"open-app","title":"Old question","hold_bucket":"aged"},
+             {"id":"q-dated","owner":"(main)","repo":"open-app","title":"Parked question","hold_bucket":"dated"},
+             {"id":"q-aged","owner":"mate","repo":"open-app","title":"Old mate question","hold_bucket":"aged"},
              {"id":"trust-1","owner":"(main)","repo":"trust-app","title":"Trust matter"},
              {"id":"open-2","owner":"(main)","repo":"open-app","title":"Shipped thing"}]}
 EOF
   orbit pages --snapshot "$HOME_DIR/snapshot.json"
   page=$(jq -r '.docs["page-a"].markdown' "$FAKE/db.json")
-  assert_contains "$page" "- **open-app** - Pick a colour - answer by commenting on Q-1" "the open decision is missing"
-  assert_contains "$page" '- **open-app** - Fix \[the\] (name withheld) import' "a listed project's title is missing or not redacted"
+  assert_contains "$page" $'- **open-app** - Pick a colour - answer by commenting on Q-1\n- **open-app** - Mate question\n- **open-app** - Old question - answer by commenting on Q-3\n\n' \
+    "the open decisions are wrong: an aged one stays, and only this home's carry a pointer"
+  assert_contains "$page" $'## Up next\n\n- **open-app** - Parked question\n- **open-app** - Old mate question\n\n' "the parked and secondmate holds are not up next"
+  assert_contains "$page" '- **open-app** - Fix \[the\] import' "a listed project's title is missing or not escaped"
   assert_contains "$page" "- **private-app** - Neutral title - working" "a neutral label was not used"
+  assert_contains "$page" "- **private-app** - Neutral mate title - working" "a secondmate's neutral label was not used"
+  assert_contains "$page" "- **private-app** - (title withheld) - parked" "a secondmate's task took the label of this home's task"
   assert_contains "$page" "- **private-app** - (title withheld) - blocked" "a hidden project's row is missing"
   assert_contains "$page" "- **open-app** - Shipped thing - https://example.com/pull/2" "finished work is missing"
   assert_contains "$page" "2 more items belong to projects this page does not list." "unlisted work must be counted"
@@ -277,7 +302,16 @@ case_whole_cycle() {
   command -v tasks-axi >/dev/null 2>&1 || { echo "skip: tasks-axi not found"; return 0; }
   new_home cycle
   cp "$ROOT/.tasks.toml" "$HOME_DIR/.tasks.toml"
-  printf '## In flight\n\n## Queued\n\n## Done\n' > "$HOME_DIR/data/backlog.md"
+  # More newer work in another project than the snapshot shows by default.
+  {
+    printf '## In flight\n\n## Queued\n'
+    for n in $(seq 1 21); do printf -- '- [ ] other-%s - Other work %s (repo: other) (kind: ship)\n' "$n" "$n"; done
+    printf -- '- [ ] late-demo - Last in line (repo: demo) (kind: ship)\n\n## Done\n'
+    for n in 1 2 3 4 5 6 7; do
+      printf -- '- [x] shipped-%s - Other https://example.com/o/r/pull/%s (repo: other) (kind: ship) (merged 2026-07-1%s)\n' "$n" "$n" "$n"
+    done
+    printf -- '- [x] old-demo - Early delivery https://example.com/o/r/pull/9 (repo: demo) (kind: ship) (merged 2026-07-01)\n'
+  } > "$HOME_DIR/data/backlog.md"
   edit_config --arg token "$(native "$FAKE/token.cjs")" '
     .workspaces[0].decisions += [{task:"Q-3",fleet_task:"q-three",on_answer:"done"},{task:"Q-4",fleet_task:"q-four",on_answer:"done"}]
     | .workspaces[0].bearings = {page_id:"page-a", token_command:["node",$token,"docs-secret"], projects:{demo:"show"}}'
@@ -306,9 +340,28 @@ case_whole_cycle() {
   assert_contains "$out" 'which: \"a\" or b' "the deferral lost the reason"
   db_is '[.tasks[].status_id] == ["st-done","st-agent","st-human","st-human"]' "the Orbit tasks are in the wrong status"
   db_is '.docs["page-a"].markdown | contains("Title of q-two") and contains("**demo**")' "the bearings page was not written from the snapshot"
+  db_is '.docs["page-a"].markdown | contains("Last in line") and contains("Early delivery") and contains("28 more items belong")' \
+    "another project's work crowded this page's own out"
   in_home "$ADAPTER" once >/dev/null
   assert_equals 3 "$(calls create_comment)" "a second cycle replied again"
   pass "one cycle records, releases, defers, replies and rewrites the page"
+}
+
+case_check_reports_a_wrong_task() {
+  local out before
+  new_home check
+  edit_db '.labels = [{id:"l-other",name:"Other"},{id:"l-decision",name:"Decision"}]
+    | .tasks["Q-1"] += {label_ids:["l-decision"], assignee_ids:["user-captain"]}
+    | .tasks["Q-2"] += {label_ids:["l-decision"], assignee_ids:["user-captain"]}'
+  out=$(in_home "$ADAPTER" check) || fail "correctly shaped decision tasks failed the check: $out"
+  edit_db '.tasks["Q-1"].status_id = "st-agent" | .tasks["Q-2"] += {label_ids:["l-other"], assignee_ids:["user-other"]}'
+  before=$(cat "$FAKE/db.json")
+  ! out=$(in_home "$ADAPTER" check) || fail "a wrong decision task passed the check: $out"
+  assert_contains "$out" "FAIL main Q-1: its status is Ready for Agent, not Ready for Human" "a wrong status was not reported"
+  assert_contains "$out" "FAIL main Q-2: it does not have the label Decision; it is not assigned to the captain" "a wrong label or assignee was not reported"
+  assert_equals "$before" "$(cat "$FAKE/db.json")" "the check changed Orbit"
+  assert_absent "$HOME_DIR/state/orbit/state.json" "the check wrote state"
+  pass "check reports a decision task with the wrong status, label or assignee and changes nothing"
 }
 
 case_process_event_source() {
@@ -348,7 +401,7 @@ case_unconfigured_home() {
 }
 
 CASES="only_the_captain_counts batches_and_deferrals reply_then_move refused_and_interrupted_intake outages
-bearings_page whole_cycle process_event_source unconfigured_home"
+bearings_page whole_cycle check_reports_a_wrong_task process_event_source unconfigured_home"
 [ "$#" -eq 0 ] || CASES="$*"
 for name in $CASES; do
   ("case_$name") > "$TMP_ROOT/$name.out" 2>&1 &

@@ -13,7 +13,9 @@
 //     Exit 0 when the configuration is usable; otherwise name the first fault.
 //   fm-orbit.mjs check
 //     Read-only live check: obtain each token, read every mapped decision task,
-//     its comments and its two target statuses, and read every bearings page.
+//     its comments and its target status, and read every bearings page. A task
+//     that Orbit shows without status Ready for Human, label Decision or the
+//     captain as assignee fails; it is never changed here.
 //     Writes nothing to Orbit and nothing to the state directory.
 //   fm-orbit.mjs collect
 //     Read the comments of every mapped decision task, freeze each new captain
@@ -46,7 +48,9 @@
 // read firstmate's own replies as the captain's answers. Only a comment whose
 // author_service_account is null as well is the captain's. One signed
 // "Written by ..." was posted by an agent holding the captain's own key, so it
-// is handed to firstmate instead of recorded.
+// is handed to firstmate instead of recorded. So is everything new on a task
+// when one of those comments contains a question mark, is only `reconcile`, or
+// says `later` without one clear future date.
 //
 // Applied once. A comment id enters the state record in the same atomic write
 // that freezes its answer, before the intake runs. A retry after a crash
@@ -67,8 +71,10 @@ import path from "node:path";
 const SIGNATURE = "Written by firstmate.";
 const STATE_SCHEMA = "fm-orbit-state.v1";
 const CONFIG_SCHEMA = "fm-orbit.v1";
-const TASK_TOOLS = ["get_task", "list_comments", "list_task_statuses", "create_comment", "update_task"];
+const TASK_TOOLS = ["get_task", "list_comments", "list_task_statuses", "list_labels", "create_comment", "update_task"];
 const DOC_TOOLS = ["get_doc", "update_doc"];
+const OPEN_STATUS = "Ready for Human";
+const DECISION_LABEL = "Decision";
 const TARGET_STATUS = { done: "Done", release: "Ready for Agent" };
 // A fault is announced on its second consecutive cycle, so one dropped request
 // is not news.
@@ -145,13 +151,20 @@ function loadConfig(file) {
     );
     page.labels ??= {};
     need(isObject(page.labels) && Object.values(page.labels).every(isText), `${at}: bearings.labels must map item ids to titles`);
-    page.redact ??= [];
-    need(Array.isArray(page.redact) && page.redact.every(isText), `${at}: bearings.redact must be a list of text`);
   }
   return config;
 }
 
 // --- state record ------------------------------------------------------------
+
+// A leftover file is harmless, so failing to delete one never stops a cycle.
+function discard(file) {
+  try {
+    rmSync(file, { force: true });
+  } catch {
+    // Windows refuses while a virus scanner holds the file.
+  }
+}
 
 class Store {
   constructor(directory) {
@@ -187,7 +200,7 @@ class Store {
         }
       }
     } catch (error) {
-      rmSync(staged, { force: true });
+      discard(staged);
       throw new StateFault(`cannot write ${this.file}: ${oneLine(error.message)}`);
     }
   }
@@ -420,12 +433,15 @@ function readAnswers(store, workspace, decision, comments) {
     handOver(words, "the captain commented again after this decision was recorded");
     return;
   }
-  const only = words.length === 1 ? words[0].body.trim() : "";
-  if (only.toLowerCase() === "reconcile") {
+  if (words.some((comment) => comment.body.trim().toLowerCase() === "reconcile")) {
     handOver(words, "asks for a re-check of the facts, which is not an answer");
     return;
   }
-  const until = deferralDate(only);
+  if (words.some((comment) => comment.body.includes("?"))) {
+    handOver(words, "contains a question, so not recorded as an answer");
+    return;
+  }
+  const until = words.length === 1 ? deferralDate(words[0].body) : null;
   if (!until && words.some((comment) => /^\s*later\b/i.test(comment.body))) {
     handOver(words, "asks for later without one clear future date");
     return;
@@ -501,7 +517,7 @@ function wordsOf(store, key) {
 function forgetItem(store, key) {
   delete store.data.items[key];
   store.save();
-  rmSync(store.wordsFile(key), { force: true });
+  discard(store.wordsFile(key));
 }
 
 function intakeResult(store, key, status, detail) {
@@ -587,22 +603,6 @@ async function settle(store, config) {
 
 // --- bearings pages ----------------------------------------------------------
 
-const escapePattern = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-function redactor(terms) {
-  if (terms.length === 0) return (text) => text;
-  // Ids and branch names join words with dashes, so a term matches across any
-  // separator.
-  const pattern = new RegExp(
-    terms
-      .map((term) => term.trim().split(/[\s_-]+/).map(escapePattern).join("[\\s_-]+"))
-      .sort((a, b) => b.length - a.length)
-      .join("|"),
-    "gi",
-  );
-  return (text) => text.replace(pattern, "(name withheld)");
-}
-
 const markdownText = (text) => oneLine(text, 160).replace(/[\\`*_[\]<>|#]/g, "\\$&");
 
 // Every row is attributed to a project before it is shown, and a row of a
@@ -610,45 +610,57 @@ const markdownText = (text) => oneLine(text, 160).replace(/[\\`*_[\]<>|#]/g, "\\
 // project nobody put on it, including one added later.
 function renderPage(model, workspace) {
   const page = workspace.bearings;
-  const redact = redactor(page.redact);
   const bareId = (row) => (row.owner !== "(main)" && row.id.startsWith(`${row.owner}/`) ? row.id.slice(row.owner.length + 1) : row.id);
   const ownerOf = (row) => row.owner ?? (row.id.includes("/") ? row.id.slice(0, row.id.indexOf("/")) : "(main)");
   const facts = new Map(model.projects.map((row) => [`${row.owner}\n${row.id}`, row]));
-  let elsewhere = 0;
-  const rows = (list, render) => {
-    const lines = [];
-    for (const raw of list ?? []) {
+  const joined = (list) =>
+    (list ?? [])
       // The snapshot's own notices, such as (return-catchup), are not work.
-      if (raw.id.startsWith("(")) continue;
-      const row = { ...raw, owner: ownerOf(raw) };
-      const id = bareId(row);
-      const fact = facts.get(`${row.owner}\n${id}`);
+      .filter((row) => !row.id.startsWith("("))
+      .map((raw) => {
+        const row = { ...raw, owner: ownerOf(raw) };
+        const id = bareId(row);
+        return { row, id, fact: facts.get(`${row.owner}\n${id}`) };
+      });
+  // A mapping names a task of this home, never a secondmate's.
+  const decisionTask = ({ row, id }) =>
+    row.owner === "(main)" ? workspace.decisions.find((decision) => decision.fleet_task === id)?.task : undefined;
+  // Growing old does not answer a question the captain can still answer here.
+  const agedDecision = (item) => item.fact?.hold_bucket === "aged" && decisionTask(item) !== undefined;
+  const gates = joined(model.gates);
+  let elsewhere = 0;
+  const rows = (items, render) => {
+    const lines = [];
+    for (const item of items) {
+      const { row, id, fact } = item;
       const project = row.repo ?? fact?.repo;
       const policy = project && Object.hasOwn(page.projects, project) ? page.projects[project] : undefined;
       if (!policy) {
         elsewhere += 1;
         continue;
       }
-      const label = Object.hasOwn(page.labels, id) ? page.labels[id] : undefined;
+      const labelKey = row.owner === "(main)" ? id : `${row.owner}/${id}`;
+      const label = Object.hasOwn(page.labels, labelKey) ? page.labels[labelKey] : undefined;
       const shown = fact?.title ?? row.name ?? row.title ?? row.what;
       const title = label ?? (policy === "show" && isText(shown) ? shown : "(title withheld)");
-      lines.push(`- **${markdownText(redact(project))}** - ${markdownText(redact(title))}${render(row, id, policy)}`);
+      lines.push(`- **${markdownText(project)}** - ${markdownText(title)}${render(item, policy)}`);
     }
     return lines.length > 0 ? lines : ["Nothing right now."];
   };
   const section = (title, lines) => [`## ${title}`, "", ...lines, ""];
-  const decisionTask = (id) => workspace.decisions.find((decision) => decision.fleet_task === id)?.task;
   const body = [
     ...section(
       "Waiting for a decision",
-      rows(model.decisions_open, (_row, id) => (decisionTask(id) ? ` - answer by commenting on ${decisionTask(id)}` : "")),
+      rows([...joined(model.decisions_open), ...gates.filter(agedDecision)], (item) =>
+        decisionTask(item) ? ` - answer by commenting on ${decisionTask(item)}` : "",
+      ),
     ),
-    ...section("In progress", rows(model.in_flight, (row) => (isText(row.state) ? ` - ${markdownText(row.state)}` : ""))),
-    ...section("Up next", rows(model.gates, () => "")),
+    ...section("In progress", rows(joined(model.in_flight), ({ row }) => (isText(row.state) ? ` - ${markdownText(row.state)}` : ""))),
+    ...section("Up next", rows(gates.filter((item) => !agedDecision(item)), () => "")),
     ...section(
       "Recently finished",
-      rows(model.landed, (row, _id, policy) =>
-        policy === "show" && /^https:\/\/[^\s()<>]+$/.test(row.artifact ?? "") && redact(row.artifact) === row.artifact ? ` - ${row.artifact}` : "",
+      rows(joined(model.landed), ({ row }, policy) =>
+        policy === "show" && /^https:\/\/[^\s()<>]+$/.test(row.artifact ?? "") ? ` - ${row.artifact}` : "",
       ),
     ),
   ];
@@ -758,6 +770,19 @@ async function check(config) {
           const statuses = await orbit.list("list_task_statuses", { project_id: task.project_id });
           const target = TARGET_STATUS[decision.on_answer];
           if (!statuses.some((status) => status.name === target)) throw new Fault(`its project has no status named ${target}`);
+          const wrong = [];
+          const status = statuses.find(({ id }) => id === task.status_id)?.name;
+          if (isText(status) && status !== OPEN_STATUS) wrong.push(`its status is ${oneLine(status)}, not ${OPEN_STATUS}`);
+          if (Array.isArray(task.label_ids)) {
+            const labels = await orbit.list("list_labels", { project_id: task.project_id });
+            if (!labels.some(({ id, name }) => name === DECISION_LABEL && task.label_ids.includes(id))) {
+              wrong.push(`it does not have the label ${DECISION_LABEL}`);
+            }
+          }
+          if (Array.isArray(task.assignee_ids) && !task.assignee_ids.includes(workspace.captain_user_id)) {
+            wrong.push("it is not assigned to the captain");
+          }
+          if (wrong.length > 0) throw new Fault(wrong.join("; "));
           const mine = comments.filter((comment) => comment.author_service_account === null && comment.author_id === workspace.captain_user_id);
           return `${comments.length} comment(s), ${mine.length} by the captain, moves to ${target}`;
         });

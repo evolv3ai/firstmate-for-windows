@@ -80,6 +80,7 @@ bin/fm-procevent-orbit.sh arm
 ```
 
 [`docs/configuration.md`](../../../docs/configuration.md#orbit-decisions-and-bearings-pages-configorbitjson) owns its configuration, including the entry to add whenever a decision is put to the captain in Orbit.
+Create the Orbit task for a decision with status Ready for Human, the label Decision, and the captain's own Orbit user as assignee; `bin/fm-procevent-orbit.sh check` reports a mapped task that lacks one of them.
 
 For a "do X as soon as Y is true" request whose condition AND action are both genuinely exact and deterministic, register a condition->action watch instead of re-checking in conversational turns:
 
@@ -137,7 +138,7 @@ The crew-hosted recovery ordering and arm-and-acknowledge rule are owned by the 
 : A `quota` wake carries one terminal quota-check outcome: `bin/fm-procevent-quota.sh classify <result-file>` returns `low`, `exhausted`, `error`, or `unknown`. Report the provider and captured quota state, decide whether the active work should continue or move, then use the generic acknowledgement above. Re-arm explicitly if continued monitoring is needed.
 : An `orbit` wake carries one JSON notification per line, and `bin/fm-procevent-orbit.sh classify <result-file>` returns `answers` (every one is a recorded answer), `attention`, or `broken`.
   An `answer-recorded` or `answer-deferred` line is already in the backlog: act on what it decides, such as dispatching released work, and remove a settled decision's entry from `config/orbit.json`.
-  A `needs-handling` line was not recorded: read its `detail` and the captain's `words`, then record, defer or ask by hand, and update the Orbit task yourself.
+  A `needs-handling` line, such as a comment containing a question mark, was not recorded: read its `detail` and the captain's `words`, then record, defer or ask by hand, and update the Orbit task yourself.
   A `failure` line names a step that keeps failing and is still being retried; it is not repeated while it lasts.
   After `broken` the source has retired itself: repair what `detail` names, then arm it again.
   Use the generic acknowledgement above afterwards.
