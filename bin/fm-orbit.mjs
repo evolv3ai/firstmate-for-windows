@@ -642,7 +642,9 @@ function renderPage(model, workspace) {
       const labelKey = row.owner === "(main)" ? id : `${row.owner}/${id}`;
       const label = Object.hasOwn(page.labels, labelKey) ? page.labels[labelKey] : undefined;
       const shown = fact?.title ?? row.name ?? row.title ?? row.what;
-      const title = label ?? (policy === "show" && isText(shown) ? shown : "(title withheld)");
+      // The snapshot names a task without a title by its id.
+      const titled = isText(shown) && shown !== id && shown !== `${row.owner}/${id}`;
+      const title = label ?? (policy === "show" && titled ? shown : "(title withheld)");
       lines.push(`- **${markdownText(project)}** - ${markdownText(title)}${render(item, policy)}`);
     }
     return lines.length > 0 ? lines : ["Nothing right now."];

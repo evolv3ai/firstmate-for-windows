@@ -241,7 +241,7 @@ case_bearings_page() {
   edit_config --arg token "$(native "$FAKE/token.cjs")" '
     .workspaces[0].bearings = {page_id:"page-a", token_command:["node",$token,"docs-secret"],
       projects:{"open-app":"show","private-app":"hide"},
-      labels:{"priv-labelled":"Neutral title","mate/priv-mate":"Neutral mate title"}}
+      labels:{"priv-labelled":"Neutral title","mate/priv-mate":"Neutral mate title","id-labelled":"Neutral id title"}}
     | .workspaces[0].decisions += [{task:"Q-3",fleet_task:"q-aged",on_answer:"done"},{task:"Q-4",fleet_task:"q-dated",on_answer:"done"}]'
   cat > "$HOME_DIR/snapshot.json" <<'EOF'
 {"schema":"fm-bearings.v1",
@@ -254,6 +254,10 @@ case_bearings_page() {
               {"id":"mate/path-3","repo":"/home/mate/projects/open-app","name":"Mate path row","state":"working"},
               {"id":"mate/priv-labelled","repo":"private-app","name":"Elm Street 13","state":"parked"},
               {"id":"mate/priv-mate","repo":"private-app","name":"Elm Street 14","state":"working"},
+              {"id":"id-elm","repo":"open-app","name":"id-elm","state":"untitled"},
+              {"id":"mate/id-oak","repo":"open-app","name":"mate/id-oak","state":"mate-untitled"},
+              {"id":"mate/id-ash","repo":"open-app","name":"id-ash","state":"mate-bare"},
+              {"id":"id-labelled","repo":"open-app","name":"id-labelled","state":"working"},
               {"id":"priv-bare","repo":"private-app","name":"Oak Street 9","state":"blocked"}],
  "gates":[{"id":"(return-catchup)","title":"notice","owner":"(main)"},
           {"id":"q-aged","title":"Old question","owner":"(main)"},
@@ -283,9 +287,13 @@ EOF
   assert_contains "$page" "- **open-app** - Mate path row - working" "a secondmate's project given as a path was not matched by its name"
   assert_contains "$page" "- **private-app** - (title withheld) - paused" "a hidden project given as a Windows path was not matched by its name"
   assert_contains "$page" "- **private-app** - (title withheld) - blocked" "a hidden project's row is missing"
+  assert_contains "$page" "- **open-app** - (title withheld) - untitled" "a task without a title is not shown as untitled"
+  assert_contains "$page" "- **open-app** - (title withheld) - mate-untitled" "a secondmate's task without a title is not shown as untitled"
+  assert_contains "$page" "- **open-app** - (title withheld) - mate-bare" "a secondmate's task named by its bare id is not shown as untitled"
+  assert_contains "$page" "- **open-app** - Neutral id title - working" "a label did not replace a task id"
   assert_contains "$page" "- **open-app** - Shipped thing - https://example.com/pull/2" "finished work is missing"
   assert_contains "$page" "2 more items belong to projects this page does not list." "unlisted work must be counted"
-  for leak in "Street" "Trust" "trust" "Unattributed" "projects/" "secret detail" "reason with" "old" "priv-"; do
+  for leak in "Street" "Trust" "trust" "Unattributed" "projects/" "secret detail" "reason with" "old" "priv-" "id-"; do
     assert_not_contains "$page" "$leak" "the page shows something it must not"
   done
   orbit pages --snapshot "$HOME_DIR/snapshot.json"
