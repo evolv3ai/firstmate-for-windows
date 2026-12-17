@@ -1,0 +1,105 @@
+
+$ fm-procevent-orbit.sh check
+ok   demo tasks: connected
+ok   demo Q-1: 0 comment(s), 0 by the captain, moves to Done
+ok   demo Q-2: 0 comment(s), 0 by the captain, moves to Ready for Agent
+ok   demo Q-3: 0 comment(s), 0 by the captain, moves to Done
+ok   demo Q-4: 0 comment(s), 0 by the captain, moves to Ready for Agent
+ok   demo Q-5: 0 comment(s), 0 by the captain, moves to Done
+ok   demo Q-6: 0 comment(s), 0 by the captain, moves to Done
+ok   demo Q-7: 0 comment(s), 0 by the captain, moves to Done
+exit 0
+
+$ fm-procevent-orbit.sh once
+orbit: orbit
+status: attention
+detail: 3 captain answer(s) recorded, 3 item(s) need firstmate
+output:
+{"id":"be3d049e-a3a1-4bf1-8326-b222157d4d18","at":1797497554,"kind":"needs-handling","workspace":"demo","task":"Q-4","fleet_task":"has-question","detail":"contains a question, so not recorded as an answer","words":"What does option b cost per month? Leaning to it."}
+{"id":"e48e8d8b-1ebe-4aba-9da6-4fd5c65c4523","at":1797497554,"kind":"needs-handling","workspace":"demo","task":"Q-5","fleet_task":"recheck","detail":"asks for a re-check of the facts, which is not an answer","words":"reconcile\n\nI think that PR already merged"}
+{"id":"2010a0f8-4a07-4a00-a7a8-765813a11993","at":1797497554,"kind":"needs-handling","workspace":"demo","task":"Q-7","fleet_task":"key-misuse","detail":"posted with the captain's own key but signed by an agent, so not recorded as an answer","words":"go with a\n\nWritten by Some Agent."}
+{"id":"67ea059e-16a0-4af8-9f40-0a82ce1b1562","at":1797497572,"kind":"answer-recorded","workspace":"demo","task":"Q-1","fleet_task":"pick-colour","mode":"done","words":"Blue, the darker one"}
+{"id":"ded8d0c7-a925-4c2a-8e50-f9c853cd6ce7","at":1797497591,"kind":"answer-recorded","workspace":"demo","task":"Q-2","fleet_task":"ship-import","mode":"release","words":"go ahead with it"}
+{"id":"5498c665-1cd2-4de6-8a97-e06d39132955","at":1797497628,"kind":"answer-deferred","workspace":"demo","task":"Q-6","fleet_task":"park-it","until":"2999-01-31","words":"later 2999-01-31"}
+
+[Orbit Q-1] status: Done
+    u-captain: Blue, the darker one
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+[Orbit Q-2] status: Ready for Agent
+    u-captain: go ahead with it
+    firstmate: Answer recorded. The work that was waiting for it can go on. / Written by firstmate.
+[Orbit Q-3] status: Ready for Human
+    svc-other: close it, answer is a
+    u-stranger: answer: b
+[Orbit Q-4] status: Ready for Human
+    u-captain: What does option b cost per month? Leaning to it.
+[Orbit Q-5] status: Ready for Human
+    u-captain: reconcile
+    u-captain: I think that PR already merged
+[Orbit Q-6] status: Ready for Human
+    u-captain: later 2999-01-31
+    firstmate: Parked until 2999-01-31. Comment here at any time to answer sooner. / Written by firstmate.
+[Orbit Q-7] status: Ready for Human
+    u-captain: go with a / Written by Some Agent.
+
+$ fm-tasks-axi.sh show pick-colour --full
+task:
+  id: pick-colour
+  title: Decision pick-colour
+  state: done
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: pick a or b
+  hold_kind: captain
+  hold_until: "-"
+  kind: captain
+  repo: demo
+  priority: "-"
+  created: "-"
+  closed: 2026-12-17
+  deps: none
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: 1ab8bbb77f1a1071122253388e08597edda58bbcb7dd5e6201df0e1d09dd87a5\nResolution mode: answered\n\nCaptain decision:\nBlue, the darker one"
+
+$ fm-tasks-axi.sh show ship-import --full
+task:
+  id: ship-import
+  title: Decision ship-import
+  state: queued
+  blocked: no
+  blocked_by: none
+  held: no
+  hold_reason: "-"
+  hold_kind: "-"
+  hold_until: "-"
+  kind: captain
+  repo: demo
+  priority: "-"
+  created: 2026-12-17
+  closed: "-"
+  deps: none
+  links: none
+  body: "Resolution recorded by fm-captain-hold.\nDecision digest: e35efbf6432ccf0fc8694e36115c8455c6af1dd36c8b6ff69ed715020ca23684\nResolution mode: released\n\nCaptain decision:\ngo ahead with it"
+PASS: done answer closes fleet task with exact words
+PASS: release answer lifts hold, work stays queued
+PASS: who-counts still held
+PASS: has-question still held
+PASS: recheck still held
+PASS: key-misuse still held
+PASS: park-it parked to its date
+PASS: Orbit statuses: Q-1 Done, Q-2 Ready for Agent, others Ready for Human
+PASS: service account and stranger never taken, no reply on Q-3
+PASS: question handed over with exact words
+
+$ second cycle: the captain follows the question with a plain answer
+[Orbit Q-4] status: Ready for Agent
+    u-captain: What does option b cost per month? Leaning to it.
+    u-captain: b
+    firstmate: Answer recorded. The work that was waiting for it can go on. / Written by firstmate.
+[Orbit Q-5] status: Ready for Human
+PASS: answer after a question released Q-4, with one reply
+PASS: nothing else re-applied on second cycle
+PASS: endpoint (real Orbit argument schemas) refused no call
+PASS: no token in the home state
+RESULT failed=0 322s

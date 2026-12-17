@@ -1,0 +1,22 @@
+
+$ fm-procevent-orbit.sh check
+ok   demo tasks: connected
+FAIL demo Q-1: its status is Ready for Agent, not Ready for Human
+FAIL demo Q-2: it does not have the label Decision; it is not assigned to the captain
+ok   demo bearings page: readable
+exit 1
+PASS: misshapen tasks reported, non-zero
+PASS: check changed nothing
+PASS: only read calls
+
+$ fm-procevent-orbit.sh once   (the mapped fleet task c-two does not exist)
+orbit: orbit
+status: attention
+detail: 0 captain answer(s) recorded, 1 item(s) need firstmate
+output:
+{"id":"3fa652f0-f4cb-438f-9cfe-381753e9aad7","at":1797497364,"kind":"needs-handling","workspace":"demo","task":"Q-2","fleet_task":"c-two","detail":"the answer was refused: fm-captain-hold: captain-held task c-two is absent from this home's configured backlog (data directory /tmp/fm-orbit-live/wrongtask/data)","words":"go"}
+[Orbit Q-1] status: Ready for Agent
+[Orbit Q-2] status: Ready for Human
+    u-captain: go
+PASS: refused answer is not confirmed in Orbit
+RESULT failed=0 43s

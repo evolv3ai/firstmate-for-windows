@@ -1,0 +1,36 @@
+
+$ once   (cycle 1, Orbit down)
+
+$ once   (cycle 2, Orbit down)
+orbit: orbit
+status: attention
+detail: 0 captain answer(s) recorded, 1 item(s) need firstmate
+output:
+{"id":"370fdf09-4c19-4fd4-92f0-c4fb6a76945b","at":1797497384,"kind":"failure","scope":"workspace:demo","detail":"Orbit answered initialize with HTTP 503"}
+
+$ once   (cycle 3, Orbit down)
+orbit: orbit
+status: attention
+detail: 0 captain answer(s) recorded, 1 item(s) need firstmate
+output:
+{"id":"370fdf09-4c19-4fd4-92f0-c4fb6a76945b","at":1797497384,"kind":"failure","scope":"workspace:demo","detail":"Orbit answered initialize with HTTP 503"}
+PASS: one blip silent, then announced exactly once
+
+$ once   (Orbit back, but the reply's response is lost)
+orbit: orbit
+status: attention
+detail: 1 captain answer(s) recorded, 1 item(s) need firstmate
+output:
+{"id":"370fdf09-4c19-4fd4-92f0-c4fb6a76945b","at":1797497384,"kind":"failure","scope":"workspace:demo","detail":"Orbit answered initialize with HTTP 503"}
+{"id":"73c7c02e-c60a-4c4d-96a5-cb06f3a15628","at":1797497419,"kind":"answer-recorded","workspace":"demo","task":"Q-1","fleet_task":"flaky","mode":"done","words":"a"}
+[Orbit Q-1] status: Ready for Human
+    u-captain: a
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+PASS: answer recorded despite lost reply; status not yet moved
+
+$ once   (healthy)
+[Orbit Q-1] status: Done
+    u-captain: a
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+PASS: exactly one reply, moved to Done
+RESULT failed=0 95s

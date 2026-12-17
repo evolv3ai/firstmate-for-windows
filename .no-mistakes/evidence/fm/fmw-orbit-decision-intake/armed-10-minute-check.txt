@@ -1,0 +1,40 @@
+
+$ fm-procevent-orbit.sh arm
+registered: orbit (orbit)
+armed: orbit
+interval: 600s
+starts on the watcher's next cycle; or run: bin/fm-procevent.sh reconcile
+PASS: default interval is 10 minutes
+
+$ fm-procevent.sh reconcile   (what the watcher runs every cycle)
+reconciled: published=0 started=1 stopped=0 uncertain=0 failed=0
+--- captured result
+orbit: orbit
+status: answers
+detail: 1 captain answer(s) recorded, 0 item(s) need firstmate
+output:
+{"id":"843e8f5d-ec43-41c9-9c6a-6b942d63e322","at":1797497490,"kind":"answer-recorded","workspace":"demo","task":"Q-1","fleet_task":"first-call","mode":"done","words":"a"}
+--- wake queue
+1797497500	1	check	procevent:orbit:1	check: procevent orbit orbit 1
+PASS: answer collected unattended and firstmate woken
+
+$ fm-procevent.sh reconcile   (again, inside the 10 minutes)
+reconciled: published=1 started=1 stopped=0 uncertain=0 failed=0
+PASS: no early cycle inside the interval
+
+$ retire, then re-arm with the last cycle 580 s ago (clock record backdated)
+retired: orbit
+reconciled: published=1 started=1 stopped=0 uncertain=0 failed=0
+gap between cycles: 621s
+PASS: next cycle ran no sooner than 600 s after the last and took the new answer
+[Orbit Q-1] status: Done
+    u-captain: a
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+[Orbit Q-2] status: Done
+    u-captain: b
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+
+$ fm-procevent-orbit.sh retire
+retired: orbit
+PASS: retired
+RESULT failed=0 312s

@@ -1,0 +1,54 @@
+
+$ fm-procevent-orbit.sh once
+State of the fleet at 2026-12-17 08:51 UTC. Firstmate rewrites this page; changes made here are lost.
+
+## Waiting for a decision
+
+- **shop** - Pick the launch logo - answer by commenting on Q-1
+- **family** - A family errand
+- **shop** - Keep the old domain - answer by commenting on Q-2
+
+## In progress
+
+- **shop** - no-row - unknown
+- **shop** - Build the checkout - unknown
+- **family** - (title withheld) - unknown
+
+## Up next
+
+- **shop** - Add \[gift\] cards
+
+## Recently finished
+
+- **shop** - Cart page - https://example.com/o/shop/pull/4
+
+1 more item belongs to projects this page does not list.
+
+Written by firstmate.
+
+PASS: open decision with pointer
+PASS: aged decision still waiting, with pointer
+PASS: running task shown under its project
+PASS: running task known only by project path is listed under shop
+PASS: hidden project withheld, neutral label used
+PASS: unlisted project only counted
+PASS: queued and finished work shown
+PASS: no leak
+
+$ fm-afk-contract.sh enter, then a cycle with a new answer
+Away posture recorded at 2026-12-17T08:51:32Z: hold-for-return only. No phone channel is configured; anything that needs you waits for your return. Your away instructions are recorded verbatim; the away session will carry them out where it can, and anything it is unsure of, or that needs you, waits for your return. Destructive, irreversible, and security-sensitive actions are never pre-authorizable, whatever the words say. Expected return: not given. Spend cap: 4 concurrent workers.
+Away posture (recorded):
+  entered: 2026-12-17T08:51:32Z
+  expected return: not given
+  spend cap: 4 concurrent workers
+orbit: orbit
+status: answers
+detail: 1 captain answer(s) recorded, 0 item(s) need firstmate
+output:
+{"id":"76152ec9-994e-48c1-8dc5-8db6406890a6","at":1797497525,"kind":"answer-recorded","workspace":"demo","task":"Q-1","fleet_task":"logo-call","mode":"done","words":"the round one"}
+[Orbit Q-1] status: Done
+    u-captain: the round one
+    firstmate: Answer recorded. This decision is closed. / Written by firstmate.
+[Orbit Q-2] status: Ready for Human
+PASS: away: answer taken, page kept
+RESULT failed=0 191s
